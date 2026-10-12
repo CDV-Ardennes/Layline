@@ -13,6 +13,11 @@ interface AnswerStream
 {
     public function delta(ConversationId $conversationId, string $text): void;
 
+    /**
+     * The assistant is consulting a reference before answering ("Lecture du cas 81…").
+     */
+    public function lookup(ConversationId $conversationId, string $label): void;
+
     public function done(ConversationId $conversationId, ChatMessage $answer): void;
 
     public function error(ConversationId $conversationId): void;

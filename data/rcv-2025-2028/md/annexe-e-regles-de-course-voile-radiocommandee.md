@@ -4,18 +4,18 @@ partie: annexe-e
 source: annexe-e-regles-de-course-voile-radiocommandee.html
 ancres:
   - rcv-annexe-e
-  - rcv-e1-modifications-aux-definitions-a-la-te
+  - rcv-E1
   - rcv-E1.1
   - def-desempare
   - rcv-E1.2
   - rcv-E1.3
-  - rcv-e2-regles-supplementaires-en-course
+  - rcv-E2
   - rcv-E2.1
   - rcv-E2.2
   - rcv-E2.3
   - rcv-E2.4
   - rcv-E2.5
-  - rcv-e3-direction-d-une-course
+  - rcv-E3
   - rcv-E3.1
   - rcv-E3.2
   - rcv-E3.3
@@ -24,15 +24,15 @@ ancres:
   - rcv-E3.6
   - rcv-E3.7
   - rcv-E3.8
-  - rcv-e4-regles-du-chapitre-4
+  - rcv-E4
   - rcv-E4.1
   - rcv-E4.2
   - rcv-E4.3
   - rcv-E4.4
-  - rcv-e5-courses-avec-observateurs-et-umpires
+  - rcv-E5
   - rcv-E5.1
   - rcv-E5.2
-  - rcv-e6-reclamations-et-demandes-de-reparatio
+  - rcv-E6
   - rcv-E6.1
   - rcv-E6.2
   - rcv-E6.3
@@ -41,8 +41,8 @@ ancres:
   - rcv-E6.6
   - rcv-E6.7
   - rcv-E6.8
-  - rcv-e7-penalites
-  - rcv-e8-modifications-a-l-annexe-g-identifica
+  - rcv-E7
+  - rcv-E8
   - rcv-G1
   - rcv-G1.1
   - rcv-G1.2
@@ -52,13 +52,13 @@ ancres:
   - rcv-G1.6
   - rcv-G2
 ---
-# Annexe E – règles de course voile radiocommandée {#rcv-annexe-e}
+# Annexe E – Règles de course voile radiocommandée {#rcv-annexe-e}
 
 *Les courses de voile radiocommandée doivent être courues selon* Les Règles de Course à la Voile *modifiées par cette annexe.*
 
 *Note : des règles à des fins de développement pour la voile radio commandée en jugement direct sont disponibles sur les sites de World Sailing et de la FFVoile.*
 
-## E1. modifICations aux définitions, à la terminologie et aux règles des chapitres 1, 2 et 7 {#rcv-e1-modifications-aux-definitions-a-la-te}
+## E1. Modifications aux définitions, à la terminologie et aux règles des chapitres 1, 2 et 7 {#rcv-E1}
 
 #### E1.1 Définitions {#rcv-E1.1}
 
@@ -96,7 +96,7 @@ Le paragraphe Terminologie de l’Introduction est modifié comme suit :
 
 Les modifications aux instructions de course peuvent être communiquées oralement à tous les concurrents concernés, avant le signal d’avertissement de la course ou flotte concernée. Lorsqu’approprié, ces modifications doivent être confirmées par écrit.
 
-## E2. règles supplémentaires en course {#rcv-e2-regles-supplementaires-en-course}
+## E2. Règles supplémentaires en course {#rcv-E2}
 
 *La règle E2 s’applique uniquement pendant que les bateaux sont* ***en course***.
 
@@ -124,7 +124,7 @@ Si la longueur de l’antenne de l’émetteur est supérieure à 200 mm quand e
 
 La transmission de signaux radio qui créent des interférences avec le contrôle des autres bateaux est interdite. Un concurrent qui a enfreint cette règle ne doit pas *courir* à nouveau tant que le comité de course ne l’y a pas autorisé.
 
-## E3. direction d’une course {#rcv-e3-direction-d-une-course}
+## E3. Direction d’une course {#rcv-E3}
 
 #### E3.1 Zone de contrôle {#rcv-E3.1}
 
@@ -176,7 +176,7 @@ Quand le comité de course informe un bateau qu’il a enfreint la règle 30.3 o
 
 Le comité de course peut faire ou autoriser des arrangements raisonnables pour aider les concurrents handicapés à participer d’une façon aussi équitable que possible. Un bateau ou le concurrent le contrôlant qui bénéficie d’une telle aide, y compris de la part d’un *accompagnateur*, n’enfreint pas la règle 41.
 
-## E4. règles du Chapitre 4 {#rcv-e4-regles-du-chapitre-4}
+## E4. Règles du Chapitre 4 {#rcv-E4}
 
 #### E4.1 Règles du Chapitre 4 supprimées {#rcv-E4.1}
 
@@ -214,7 +214,7 @@ Un bateau peut effectuer une pénalité d’un tour quand il est susceptible d�
 
 La règle 46 est modifiée comme suit : « Le membre ou l’organisation qui a inscrit le bateau doit désigner le concurrent. Voir la règle 75 ».
 
-## E5. courses avec observateurs et umpires {#rcv-e5-courses-avec-observateurs-et-umpires}
+## E5. Courses avec observateurs et umpires {#rcv-E5}
 
 #### E5.1 Observateurs {#rcv-E5.1}
 
@@ -228,7 +228,7 @@ La règle 46 est modifiée comme suit : « Le membre ou l’organisation qui a i
 
 Les observateurs et les umpires doivent se tenir dans la zone de contrôle. Ils ne doivent pas utiliser d’aide ou dispositif qui leur donne un avantage visuel sur les concurrents.
 
-## E6. réclamations et demandes de réparation {#rcv-e6-reclamations-et-demandes-de-reparatio}
+## E6. Réclamations et demandes de réparation {#rcv-E6}
 
 #### E6.1 Recevabilité de la réclamation {#rcv-E6.1}
 
@@ -288,7 +288,7 @@ Ajouter une nouvelle règle 63.4(f) :
 
 (f) Quand la *réclamation* concerne une infraction présumée à une règle du Chapitre 2, 3 ou 4, tout témoin devra avoir été dans la zone de contrôle au moment de l’incident. Un témoin qui est concurrent, et qui n’officiait pas en tant qu’observateur, devra également avoir été programmé pour courir dans la flotte en question.
 
-## E7. pénalités {#rcv-e7-penalites}
+## E7. Pénalités {#rcv-E7}
 
 Quand un jury décide qu’un bateau qui est une *partie* dans l’instruction d’une réclamation a enfreint une *règle* autre qu’une règle du Chapitre 2, 3 ou 4, il doit soit
 
@@ -298,11 +298,11 @@ Quand un jury décide qu’un bateau qui est une *partie* dans l’instruction d
 
 Cependant, si le bateau a enfreint une règle de l’Annexe G ou la règle E8, le jury doit agir conformément à la règle G4.
 
-## E8. modifICations à l’Annexe G, identifICation sur les voiles {#rcv-e8-modifications-a-l-annexe-g-identifica}
+## E8. Modifications à l’Annexe G, identification sur les voiles {#rcv-E8}
 
 La règle G1, à l’exception du tableau des lettres de nationalité dans les voiles, et la règle G2 sont modifiées comme suit :
 
-### G1. bateaux de classe World Sailing et irsa {#rcv-G1}
+### G1. Bateaux de classe World Sailing et irsa {#rcv-G1}
 
 *La règle G1 s’applique à tous les bateaux d’une classe gérée ou reconnue par World Sailing ou par l’Association internationale de voile radiocommandée (IRSA).*
 
@@ -397,6 +397,6 @@ Quand la taille de la voile empêche le respect de la règle G1.4 ou G1.5, celle
 
 (e) la hauteur des numéros de voile doit être réduite à moins de 90 mm, mais pas moins de 80 mm, ou doit être omise sauf sur la plus grande voile.
 
-### G2. autres bateaux {#rcv-G2}
+### G2. Autres bateaux {#rcv-G2}
 
 Les autres bateaux doivent se conformer à la règle E8 sauf si les règles concernant l’attribution, le port et la taille des emblèmes, lettres et numéros ne soient modifiés par leur autorité nationale ou leur association de classe. Ces règles modifiées doivent, dans la mesure du possible, être conformes aux exigences ci-dessus.

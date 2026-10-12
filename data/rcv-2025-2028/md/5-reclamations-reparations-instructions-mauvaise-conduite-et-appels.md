@@ -36,7 +36,7 @@ ancres:
   - rcv-71
   - rcv-72
 ---
-# Chapitre 5 – réclamations, réparations, instructions, mauvaise conduite et appels {#rcv-chapitre-5}
+# Chapitre 5 – Réclamations, réparations, instructions, mauvaise conduite et appels {#rcv-chapitre-5}
 
 *Un formulaire de demande d’instruction et un formulaire de décision d’instruction sont disponibles sur les sites de World Sailing sur* [https://sailing.org/racingrules](https://sailing.org/racingrules) *et de la FFVoile sur* [https://arbitrage.ffvoile.fr](https://arbitrage.ffvoile.fr)
 

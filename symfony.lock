@@ -98,6 +98,18 @@
             "config/packages/ai_mistral_platform.yaml"
         ]
     },
+    "symfony/ai-postgres-store": {
+        "version": "0.14",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "0.1",
+            "ref": "2dc03e717a268169c6cb88e260a4cc860ade3c94"
+        },
+        "files": [
+            "config/packages/ai_postgres_store.yaml"
+        ]
+    },
     "symfony/asset-mapper": {
         "version": "8.1",
         "recipe": {

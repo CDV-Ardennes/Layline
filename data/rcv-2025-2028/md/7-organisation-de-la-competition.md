@@ -20,9 +20,9 @@ ancres:
   - rcv-91
   - rcv-92
 ---
-# Chapitre 7 – organisation de la compétition {#rcv-chapitre-7}
+# Chapitre 7 – Organisation de la compétition {#rcv-chapitre-7}
 
-### 85. ModifICations aux règles {#rcv-85}
+### 85. Modifications aux règles {#rcv-85}
 
 **85.1** Une modification à une *règle* doit spécifiquement faire référence à la *règle* et indiquer la modification. Une modification à une *règle* comprend un ajout ou la suppression de tout ou partie de cette *règle*.
 
@@ -44,7 +44,7 @@ ancres:
 > [!cas]
 > - **Cas 121** — La procédure à suivre pour modifier une règle de course pour une compétition est décrite en détail.
 
-### 86. ModifICations aux règles de course {#rcv-86}
+### 86. Modifications aux règles de course {#rcv-86}
 
 **86.1** Une règle de course ne doit pas être modifiée, sauf si la règle elle-même le permet, ou comme suit :
 
@@ -69,7 +69,7 @@ Une autorité organisatrice qui désire modifier une des règles listées en 86.
 > [!cas]
 > - **Cas 121** — La procédure à suivre pour modifier une règle de course pour une compétition est décrite en détail.
 
-### 87. ModifICations aux règles de classe {#rcv-87}
+### 87. Modifications aux règles de classe {#rcv-87}
 
 L’avis de course peut modifier une règle de classe seulement quand les règles de classe le permettent ou quand l’autorisation écrite de l’association de classe pour la modification est publiée au tableau officiel d’information.
 
@@ -92,7 +92,7 @@ Aucune prescription de la FFVoile ne doit être modifiée ou supprimée dans les
 > [!cas]
 > - **Cas 98** — Les règles listées dans la définition de Règle s’appliquent aux courses régies par Les Règles de Course à la Voile, que l’avis de course le mentionne explicitement ou non. Une règle dans l’avis de course ou les instructions de course, à condition qu’elle soit cohérente avec une prescription à la règle 88.2, peut modifier tout ou partie des prescriptions de l’autorité nationale. Généralement, l’avis de course ne peut modifier une règle de classe. Quand un bateau court sous un système de handicap ou de rating, les règles de ce système s’appliquent et tout ou partie de ses règles de classe peuvent s’appliquer également. Quand l’avis de course est en conflit avec les instructions de course, aucun ne prévaut sur l’autre.
 
-### 89. Autorité organisatrICe ; avis de course ; désignation des arbitres {#rcv-89}
+### 89. Autorité organisatrice ; avis de course ; désignation des arbitres {#rcv-89}
 
 #### 89.1 Autorité organisatrice {#rcv-89.1}
 

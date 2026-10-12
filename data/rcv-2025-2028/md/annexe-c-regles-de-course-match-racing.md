@@ -4,8 +4,8 @@ partie: annexe-c
 source: annexe-c-regles-de-course-match-racing.html
 ancres:
   - rcv-annexe-c
-  - rcv-c1-terminologie
-  - rcv-c2-modifications-aux-definitions-et-aux-
+  - rcv-C1
+  - rcv-C2
   - rcv-7
   - rcv-13
   - rcv-18
@@ -13,11 +13,11 @@ ancres:
   - rcv-18.2
   - rcv-18.3
   - rcv-31
-  - rcv-c3-signaux-de-course-et-modifications-au
+  - rcv-C3
   - rcv-C3.1
   - rcv-C3.3
-  - rcv-c4-exigences-avant-le-depart
-  - rcv-c5-signaux-faits-par-les-umpires
+  - rcv-C4
+  - rcv-C5
   - rcv-C6
   - rcv-C6.6
   - rcv-C7
@@ -28,7 +28,7 @@ ancres:
   - rcv-C10
   - rcv-C11
 ---
-# Annexe C – règles de course match racing {#rcv-annexe-c}
+# Annexe C – Règles de course match racing {#rcv-annexe-c}
 
 > [!note]
 > *Note du groupe de traduction : dans cette annexe, le mot anglais « umpire » désigne un arbitre sur l’eau chargé de juger directement les courses en match racing.*
@@ -37,11 +37,11 @@ ancres:
 
 *Note : un Avis de Course Type, des Instructions de Course Types et les Règles de Match Racing pour concurrents déficients visuels sont disponibles sur les sites de World Sailing et de la FFVoile.*
 
-## C1. Terminologie {#rcv-c1-terminologie}
+## C1. Terminologie {#rcv-C1}
 
 « Concurrent » signifie le skipper, l’équipe ou le bateau tel qu’approprié selon la compétition. « Flight » signifie deux ou plusieurs matchs lancés au cours de la même séquence de départs.
 
-## C2. modifICations aux définitions et aux règles des chapitres 1, 2, 3 et 4 {#rcv-c2-modifications-aux-definitions-et-aux-}
+## C2. Modifications aux définitions et aux règles des chapitres 1, 2, 3 et 4 {#rcv-C2}
 
 **C2.1** La définition de *Finir* est modifiée comme suit :
 
@@ -143,7 +143,7 @@ Pendant qu’il est *en course*, ni l’équipage ni aucune partie de la coque d
 
 (d) godiller : mouvement répété de la barre pour propulser le bateau vers l’avant.
 
-## C3. signaux de course et modifICations aux règles correspondantes {#rcv-c3-signaux-de-course-et-modifications-au}
+## C3. Signaux de course et modifications aux règles correspondantes {#rcv-C3}
 
 #### C3.1 Signaux de départ {#rcv-C3.1}
 
@@ -179,13 +179,13 @@ Les signaux pour donner le départ d’un match doivent être les suivants. Les 
 
 Le signal de course Pavillon ou voyant bleu ne doit pas être utilisé.
 
-## C4. exigences avant le départ {#rcv-c4-exigences-avant-le-depart}
+## C4. Exigences avant le départ {#rcv-C4}
 
 **C4.1** Au signal préparatoire d’un bateau, sa coque doit être entièrement à l’extérieur de la ligne perpendiculaire à la ligne de départ passant par la *marque* de départ, à l’extrémité de la ligne qui lui a été attribuée. Dans la liste d’appariement, le bateau inscrit sur le côté gauche se voit attribuer l’extrémité bâbord et doit arborer un pavillon bleu à sa poupe pendant qu’il est *en course*. L’autre bateau se voit attribuer l’extrémité tribord et doit arborer un pavillon jaune à sa poupe pendant qu’il est *en course*.
 
 **C4.2** Pendant la période des deux minutes suivant le signal préparatoire d’un bateau, sa coque doit franchir et dégager la ligne de départ, la première fois depuis le côté parcours vers le côté pré-départ.
 
-## C5. signaux faits par les umpires {#rcv-c5-signaux-faits-par-les-umpires}
+## C5. Signaux faits par les umpires {#rcv-C5}
 
 **C5.1** Un pavillon vert et blanc avec un signal sonore long signifie « Pas de pénalité ».
 
@@ -201,7 +201,7 @@ Le signal de course Pavillon ou voyant bleu ne doit pas être utilisé.
 
 **C5.7** Un pavillon ou voyant bleu ou jaune arboré depuis un bateau umpire signifie « Le bateau identifié a une pénalité en suspens ».
 
-### C6. réclamations et demandes de réparation par des bateaux {#rcv-C6}
+### C6. Réclamations et demandes de réparation par des bateaux {#rcv-C6}
 
 **C6.1** Un bateau peut réclamer contre un autre bateau
 
@@ -253,7 +253,7 @@ Le signal de course Pavillon ou voyant bleu ne doit pas être utilisé.
 
 **N1.10** Dans la règle N1.1, un umpire international peut être désigné membre du jury ou d’un de ses panels à la place d’un juge international.
 
-### C7. système de pénalité {#rcv-C7}
+### C7. Système de pénalité {#rcv-C7}
 
 **C7.1** **Règle supprimée**
 
@@ -295,7 +295,7 @@ La règle 44 est supprimée.
 
 (c) Le bateau umpire de chaque match doit montrer des pavillons ou des voyants bleus ou jaunes, chaque pavillon ou voyant indiquant une pénalité en suspens. Quand un bateau a effectué une pénalité ou qu’une pénalité a été annulée, un pavillon ou voyant doit être enlevé avec le signal sonore approprié. Le nombre de pénalités en suspens ne sera pas modifié si les umpires n’effectuent pas correctement un signal.
 
-### C8. pénalités à l’initiative des umpires {#rcv-C8}
+### C8. Pénalités à l’initiative des umpires {#rcv-C8}
 
 **C8.1** **Modifications aux règles**
 
@@ -321,7 +321,7 @@ il doit être pénalisé selon la règle C5.2, C5.3 ou C5.4.
 
 **C8.7** Quand les umpires du match, avec au moins un autre umpire, décident qu’un bateau a enfreint la règle 14 et qu’un dommage en a résulté, ils peuvent imposer une pénalité en points sans instruction. Le concurrent doit être informé de la pénalité dès que possible et, au moment où il en est ainsi informé, peut demander une instruction. Le jury doit alors procéder selon la règle C6.6. Toute pénalité décidée par le jury peut être supérieure à celle imposée par les umpires. Quand les umpires décident qu’une pénalité supérieure à un point est appropriée, ils doivent agir selon la règle C8.4.
 
-### C9. demandes de réparation ou de réouverture ; appels ; autres procédures {#rcv-C9}
+### C9. Demandes de réparation ou de réouverture ; appels ; autres procédures {#rcv-C9}
 
 **C9.1** Il ne doit y avoir ni demande de réparation ni appel d’une décision prise selon la règle C5, C6, C7 ou C8. La règle 63.7(b) est modifiée comme suit : « Une *partie* dans l’instruction ne peut pas demander de réouverture ».
 
@@ -358,7 +358,7 @@ il doit être pénalisé selon la règle C5.2, C5.3 ou C5.4.
 
 **C10.7** Quand un seul bateau dans un match n’*effectue* *pas le parcours* il doit être classé avec zéro point (sans instruction).
 
-### C11. égalités {#rcv-C11}
+### C11. Égalités {#rcv-C11}
 
 **C11.1** **Série de round robin**
 

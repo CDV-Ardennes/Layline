@@ -7,7 +7,7 @@ ancres:
   - rcv-J1
   - rcv-J2
 ---
-# Annexe J – avis de course et instructions de course {#rcv-annexe-j}
+# Annexe J – Avis de course et instructions de course {#rcv-annexe-j}
 
 *Voir les règles 89.2 et 90.2. Dans cette annexe, le terme « compétition » comprend une course ou une série de courses.*
 

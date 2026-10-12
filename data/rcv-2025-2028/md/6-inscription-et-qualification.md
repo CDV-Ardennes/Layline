@@ -54,7 +54,7 @@ Un bateau doit se conformer aux exigences de l’Annexe G régissant l’emblèm
 
 > [!annexe] [Annexe G](annexe-g-identification-sur-les-voiles.md)
 
-### 78. Conformité aux règles de classe ; certifICats {#rcv-78}
+### 78. Conformité aux règles de classe ; certificats {#rcv-78}
 
 **78.1** Pendant qu’un bateau est *en course*, son propriétaire et toute autre personne responsable doivent s’assurer que le bateau est maintenu en conformité avec ses règles de classe et que son certificat de jauge ou de rating, s’il existe, reste valide. De plus, le bateau doit également être conforme à d’autres moments précisés dans les règles de classe, l’avis de course ou les instructions de course. Quand une *règle* indique que la pénalité pour une infraction à une règle de classe peut être inférieure à la disqualification, la même pénalité s’applique pour une infraction à cette règle.
 

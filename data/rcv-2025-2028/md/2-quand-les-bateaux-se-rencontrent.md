@@ -32,7 +32,7 @@ ancres:
   - rcv-22
   - rcv-23
 ---
-# Chapitre 2 – quand les bateaux se rencontrent {#rcv-chapitre-2}
+# Chapitre 2 – Quand les bateaux se rencontrent {#rcv-chapitre-2}
 
 *Les* ***règles*** *du Chapitre 2 s’appliquent entre des bateaux qui naviguent dans ou près de la zone de course, et ont l’intention de* ***courir, sont* ***en course, ou ont été* ***en*** ***course. Cependant, un bateau qui n’est pas* ***en course*** *ne doit pas être pénalisé s’il enfreint une de ces règles, à l’exception de la règle 14 quand l’incident a causé une blessure ou un dommage sérieux, ou de la règle 23.1.*
 

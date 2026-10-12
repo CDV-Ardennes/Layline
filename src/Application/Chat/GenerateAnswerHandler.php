@@ -5,7 +5,9 @@ namespace App\Application\Chat;
 
 use App\Application\Chat\Message\GenerateAnswer;
 use App\Domain\Repository\ConversationRepository;
+use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerGenerator;
+use App\Domain\Service\Lookup;
 use App\Domain\ValueObject\Id\ConversationId;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -40,9 +42,16 @@ final class GenerateAnswerHandler
         $lastFlush = $this->now();
 
         try {
-            foreach ($this->generator->generate($conversation) as $chunk) {
-                $answer .= $chunk;
-                $buffer .= $chunk;
+            foreach ($this->generator->generate($conversation) as $event) {
+                if ($event instanceof Lookup) {
+                    $this->stream->lookup($id, $event->label);
+                    continue;
+                }
+                if (!$event instanceof AnswerChunk || '' === $event->text) {
+                    continue; // reasoning models also stream empty text chunks
+                }
+                $answer .= $event->text;
+                $buffer .= $event->text;
 
                 if (\strlen($buffer) >= self::FLUSH_SIZE || $this->now() - $lastFlush >= self::FLUSH_INTERVAL) {
                     $this->stream->delta($id, $buffer);

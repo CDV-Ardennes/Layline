@@ -20,7 +20,7 @@ ancres:
   - rcv-13
   - rcv-schemas-de-parcours
 ---
-# Annexe S – instructions de course types {#rcv-annexe-s}
+# Annexe S – Instructions de course types {#rcv-annexe-s}
 
 *Cette annexe s’applique uniquement si l’avis de course le précise.*
 
@@ -52,7 +52,7 @@ ancres:
 
 **2.2** Des instructions de course complémentaires (appelées ci-après « supplément ») seront publiées sur le tableau officiel d’information.
 
-### 3. ModifICations aux instructions de course {#rcv-3}
+### 3. Modifications aux instructions de course {#rcv-3}
 
 **3.1** Toute modification aux instructions de course sera publiée avant 08h00 le jour où elle entrera en vigueur, sauf si cette heure est modifiée dans le supplément. Toute modification au programme des courses sera publiée avant 20h00 la veille du jour où elle prendra effet.
 

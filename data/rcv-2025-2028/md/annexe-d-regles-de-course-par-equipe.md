@@ -21,14 +21,14 @@ ancres:
   - rcv-D4.5
   - rcv-D5
 ---
-# Annexe D – règles de course par équipe {#rcv-annexe-d}
+# Annexe D – Règles de course par équipe {#rcv-annexe-d}
 
 > [!note]
 > *Note du groupe de traduction : dans cette annexe, le mot anglais « umpire » désigne un arbitre sur l’eau chargé de juger directement les courses par équipes.*
 
 *Les courses par équipes doivent être courues selon* Les Règles de Course à la Voile *modifiées par cette annexe.*
 
-### D1. modifICations aux règles de course {#rcv-D1}
+### D1. Modifications aux règles de course {#rcv-D1}
 
 **D1.1** **Définitions et règles des Chapitres 2 et 4**
 
@@ -96,7 +96,7 @@ Un bateau peut effectuer une pénalité d’un tour quand il est susceptible d�
 
 (d) Il ne doit pas y avoir de pénalité pour une infraction à une règle du Chapitre 2 quand l’incident a lieu entre bateaux de la même équipe et qu’il n’y a pas de contact.
 
-### D2. courses jugées sur l’eau {#rcv-D2}
+### D2. Courses jugées sur l’eau {#rcv-D2}
 
 **D2.1** **Quand la règle D2 s’applique ; réparations et avaries**
 
@@ -192,7 +192,7 @@ une demi-victoire ou plus peut être déduite de son équipe, ou aucune pénalit
 
 **D3.4** L’équipe avec le plus petit total de points gagne la course. Si les totaux sont égaux, l’équipe n’ayant pas de première place gagne.
 
-### D4. classement d’une compétition {#rcv-D4}
+### D4. Classement d’une compétition {#rcv-D4}
 
 #### D4.1 Terminologie {#rcv-D4.1}
 
@@ -252,7 +252,7 @@ Les égalités dans une phase de round robin doivent être départagées en util
 
 (3) Dans un round qui n’a pas donné lieu à un classement, les équipes doivent être classées dans l’ordre de leurs places dans la phase précédente de la compétition, en classant séparément les équipes des différents groupes.
 
-### D5. avaries quand les bateaux sont fournis par l’autorité organisatrICe {#rcv-D5}
+### D5. Avaries quand les bateaux sont fournis par l’autorité organisatrice {#rcv-D5}
 
 **D5.1** La règle D5 s’applique quand les bateaux sont fournis par l’autorité organisatrice.
 

@@ -14,6 +14,8 @@
         "symfony/ai-agent": "^0.14.1",
         "symfony/ai-bundle": "^0.14.1",
         "symfony/ai-mistral-platform": "^0.14.0",
+        "symfony/ai-postgres-store": "^0.14.0",
+        "symfony/ai-store": "^0.14.0",
         "symfony/asset-mapper": "8.1.*",
         "symfony/clock": "8.1.*",
         "symfony/console": "8.1.*",
@@ -82,7 +84,9 @@
             "php bin/console doctrine:schema:drop -f --full-database",
             "php bin/console doctrine:migrations:migrate --no-interaction",
             "php bin/console messenger:setup-transports",
-            "php bin/console doctrine:fixtures:load --no-interaction"
+            "php bin/console doctrine:fixtures:load --no-interaction",
+            "php bin/console ai:store:setup ai.store.postgres.rcv",
+            "php bin/console ai:store:index rcv"
         ]
     },
     "conflict": {

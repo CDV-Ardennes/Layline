@@ -27,3 +27,40 @@ ai:
                     reasoning_effort: 'high'
             prompt:
                 file: '%kernel.project_dir%/config/prompt/referee.md'
+            # retrieval of cases and annexes (RAG), see src/Infrastructure/AI/Rag
+            tools:
+                - 'App\Infrastructure\AI\Rag\RechercherTool'
+                - 'App\Infrastructure\AI\Rag\LireCasTool'
+                - 'App\Infrastructure\AI\Rag\LireAnnexeTool'
+            max_tool_calls: 6
+
+    # Cases and annexes, embedded with mistral-embed (1024 dimensions) in pgvector.
+    # Fill: bin/console ai:store:setup ai.store.postgres.rcv && bin/console ai:store:index rcv
+    store:
+        postgres:
+            rcv:
+                dbal_connection: 'doctrine.dbal.default_connection'
+                table_name: 'ai_documents' # ai_ prefix: ignored by Doctrine (schema_filter in doctrine.yaml)
+                vector_field: 'embedding'
+                distance: 'cosine'
+                lang: 'french' # full-text part of the hybrid search
+                setup_options:
+                    vector_size: 1024
+                    index_method: 'hnsw'
+                    index_opclass: 'vector_cosine_ops'
+
+    vectorizer:
+        mistral:
+            platform: 'ai.platform.mistral'
+            model: 'mistral-embed'
+
+    indexer:
+        rcv:
+            loader: 'App\Infrastructure\AI\Rag\RcvDocumentLoader'
+            vectorizer: 'ai.vectorizer.mistral'
+            store: 'ai.store.postgres.rcv'
+
+    retriever:
+        rcv:
+            vectorizer: 'ai.vectorizer.mistral'
+            store: 'ai.store.postgres.rcv'

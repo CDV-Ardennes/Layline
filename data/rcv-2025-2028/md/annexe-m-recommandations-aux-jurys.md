@@ -13,13 +13,13 @@ ancres:
   - rcv-M7
   - rcv-M8
 ---
-# Annexe M – recommandations aux jurys {#rcv-annexe-m}
+# Annexe M – Recommandations aux jurys {#rcv-annexe-m}
 
 *Cette annexe n’est qu’une recommandation ; dans certaines circonstances, il peut être souhaitable de modifier ces procédures. Elle s’adresse essentiellement à la personne assurant la présidence* *du jury, mais peut également aider les juges, les secrétaires de jury, les comités de course et autres personnes concernées par des instructions.*
 
 Lors d’une instruction, le jury doit accorder une attention égale à tous les témoignages ; doit admettre qu’un témoignage honnête peut varier, et même être contradictoire en raison d’observations ou de souvenirs différents ; doit résoudre ces différences du mieux qu’il peut ; doit reconnaître qu’aucun bateau ou concurrent n’est coupable tant qu’une infraction à une *règle* n’a pas été établie à la satisfaction du jury ; et doit garder un esprit ouvert jusqu’à ce que tous les témoignages aient été entendus pour décider si un bateau ou un concurrent a enfreint une *règle*.
 
-### M1. préliminaires (pouvant être assurés par le secrétariat de course) {#rcv-M1}
+### M1. Préliminaires (pouvant être assurés par le secrétariat de course) {#rcv-M1}
 
 (a) Recevez la demande d’instruction.
 
@@ -119,7 +119,7 @@ Lors d’une instruction, le jury doit accorder une attention égale à tous les
 
 (b) Donnez à chaque *partie* qui le demande une copie de la décision. Classez la *réclamation* ou la demande de réparation dans les archives du jury.
 
-### M4. rouvrir une instruction (règle 63.7) {#rcv-M4}
+### M4. Rouvrir une instruction (règle 63.7) {#rcv-M4}
 
 **M4.1** Quand une *partie* a demandé, dans le temps limite, qu’une instruction soit rouverte, entendez la *partie* ayant fait la demande, regardez toute vidéo etc., et décidez s’il y a un nouvel élément significatif qui pourrait vous amener à modifier votre décision. Décidez si votre interprétation des *règles* peut avoir été erronée ; ayez l’esprit ouvert pour accepter l’éventualité d’une erreur de votre part. Si rien de tout ceci ne s’applique, refusez de rouvrir ; autrement, programmez une instruction.
 
@@ -131,11 +131,11 @@ Lors d’une instruction, le jury doit accorder une attention égale à tous les
 
 (c) si le jury apprend de quelque source que ce soit que l’élément n’était pas disponible pour les *parties* au moment de l’instruction initiale.
 
-### M5. pénalités discrétionnaires (règle 64) {#rcv-M5}
+### M5. Pénalités discrétionnaires (règle 64) {#rcv-M5}
 
 La règle 64 permet à un bateau qui a enfreint une *règle* sujette à une pénalité discrétionnaire, de se conformer à la sportivité et aux *règles* en signalant dans le temps limite de réclamation qu’il a enfreint la *règle*. Si le rapport n’inclut pas suffisamment de faits pour que le jury puisse décider de la pénalité à imposer, le jury peut interroger un représentant du bateau et tout témoin pour recueillir les faits qu’il juge appropriés. Il n’est pas nécessaire de mener une instruction pour recueillir ces faits. Notez que les directives relatives aux pénalités discrétionnaires sont disponibles sur les sites de World Sailing et de la FFVoile.
 
-### M6. mauvaise conduite (règle 69) {#rcv-M6}
+### M6. Mauvaise conduite (règle 69) {#rcv-M6}
 
 **M6.1** Une action selon cette règle n’est pas une *réclamation*, mais le jury donne ses allégations par écrit au concurrent avant l’instruction. L’instruction est conduite selon la règle 63 mais le jury doit comprendre au moins trois membres (règle 69.2(a)). La plus grande attention doit être accordée à la protection des droits du concurrent.
 

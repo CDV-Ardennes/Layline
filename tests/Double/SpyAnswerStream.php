@@ -17,6 +17,11 @@ final class SpyAnswerStream implements AnswerStream
         $this->events[] = ['delta', $text];
     }
 
+    public function lookup(ConversationId $conversationId, string $label): void
+    {
+        $this->events[] = ['lookup', $label];
+    }
+
     public function done(ConversationId $conversationId, ChatMessage $answer): void
     {
         $this->events[] = ['done', $answer->content];

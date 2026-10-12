@@ -7,6 +7,8 @@
 !bin
 !config
 !data/rcv-2025-2028/md
+!data/livre-des-cas-ws-2025-2028/cas
+data/livre-des-cas-ws-2025-2028/cas/images
 !migrations
 !public
 !src

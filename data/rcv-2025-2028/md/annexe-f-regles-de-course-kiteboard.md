@@ -8,8 +8,8 @@ ancres:
   - def-sauter
   - def-se-redresser
   - def-chavire
-  - rcv-f1-modifications-aux-regles-du-chapitre-
-  - rcv-f2-modifications-aux-regles-du-chapitre-
+  - rcv-F1
+  - rcv-F2
   - rcv-13
   - rcv-16
   - rcv-17
@@ -23,12 +23,12 @@ ancres:
   - rcv-section-d-preambule
   - rcv-21
   - rcv-22
-  - rcv-f3-modifications-aux-regles-du-chapitre-
+  - rcv-F3
   - rcv-26
   - rcv-29
   - rcv-30
   - rcv-36
-  - rcv-f4-modifications-aux-regles-du-chapitre-
+  - rcv-F4
   - rcv-41
   - rcv-42
   - rcv-42.1
@@ -37,23 +37,23 @@ ancres:
   - rcv-44
   - rcv-44.2
   - rcv-50
-  - rcv-f5-modifications-aux-regles-du-chapitre-
+  - rcv-F5
   - rcv-60
   - rcv-60.2
   - rcv-63
   - rcv-63.5
   - rcv-63.8
   - rcv-70
-  - rcv-f6-modifications-aux-regles-du-chapitre-
-  - rcv-f7-modifications-aux-regles-du-chapitre-
+  - rcv-F6
+  - rcv-F7
   - rcv-90
-  - rcv-f8-modifications-a-l-annexe-a
+  - rcv-F8
   - rcv-A1
   - rcv-A5
   - rcv-A10
-  - rcv-f9-modifications-a-l-annexe-g
+  - rcv-F9
 ---
-# Annexe F – règles de course kiteboard {#rcv-annexe-f}
+# Annexe F – Règles de course kiteboard {#rcv-annexe-f}
 
 > [!note]
 > *Note du groupe de traduction : dans cette annexe, le terme « flotteur » fait référence au terme « coque ».*
@@ -62,7 +62,7 @@ ancres:
 
 *Note : des liens vers les règles de kiteboard pour d’autres formats ou compétitions peuvent être trouvés sur le site de World Sailing.*
 
-## ModifICations aux définitions {#rcv-modifications-aux-definitions}
+## Modifications aux définitions {#rcv-modifications-aux-definitions}
 
 Les définitions *Bord*, *tribord* ou *bâbord*, *Finir*, *Obstacle*, *Obstacle continu*, *Place à la marque*, *Prendre le départ*, *Route libre derrière* et *route libre devant* ; *engagement*, *Sous le vent* et *Au vent* et *Zone* sont modifiées comme suit :
 
@@ -141,11 +141,11 @@ Un kiteboard est *chaviré* si
 
 (b) ses lignes sont emmêlées avec les lignes d’un autre kiteboard.
 
-## F1. modifICations aux règles du Chapitre 1 {#rcv-f1-modifications-aux-regles-du-chapitre-}
+## F1. Modifications aux règles du Chapitre 1 {#rcv-F1}
 
 *[Pas de modification.]*
 
-## F2. modifICations aux règles du Chapitre 2 {#rcv-f2-modifications-aux-regles-du-chapitre-}
+## F2. Modifications aux règles du Chapitre 2 {#rcv-F2}
 
 ### Préambule du Chapitre 2 {#preambule-du-chapitre-2}
 
@@ -242,7 +242,7 @@ La règle 22 est modifiée comme suit :
 
 **22.2** Un kiteboard qui *se redresse* doit *se maintenir à l’écart* d’un kiteboard qui ne fait pas de même.
 
-## F3. modifICations aux règles du Chapitre 3 {#rcv-f3-modifications-aux-regles-du-chapitre-}
+## F3. Modifications aux règles du Chapitre 3 {#rcv-F3}
 
 ### 26. Donner le départ des courses {#rcv-26}
 
@@ -275,7 +275,7 @@ La règle 36(b) est modifiée comme suit :
 
 (b) faire qu’un kiteboard soit pénalisé sauf selon la règle 2, 30.4 ou 69 ou selon la règle 14 quand il a causé une blessure, un dommage sérieux ou un enchevêtrement.
 
-## F4. modifICations aux règles du Chapitre 4 {#rcv-f4-modifications-aux-regles-du-chapitre-}
+## F4. Modifications aux règles du Chapitre 4 {#rcv-F4}
 
 ### 41. Aide extérieure {#rcv-41}
 
@@ -337,7 +337,7 @@ La règle 50.1(a) est modifiée comme suit :
 
 Les règles 45, 48.2, 49, 50.2, 51, 52, 54, 55 et 56.1 sont supprimées.
 
-## F5. modifICations aux règles du Chapitre 5 {#rcv-f5-modifications-aux-regles-du-chapitre-}
+## F5. Modifications aux règles du Chapitre 5 {#rcv-F5}
 
 ### 60. Reclamations {#rcv-60}
 
@@ -405,37 +405,37 @@ Ajouter une nouvelle règle 70.6 :
 
 **70.6** Les appels ne sont pas autorisés dans les disciplines et formats comprenant des séries éliminatoires.
 
-## F6. modifICations aux règles du Chapitre 6 {#rcv-f6-modifications-aux-regles-du-chapitre-}
+## F6. Modifications aux règles du Chapitre 6 {#rcv-F6}
 
 *[Pas de modification.]*
 
-## F7. modifICations aux règles du Chapitre 7 {#rcv-f7-modifications-aux-regles-du-chapitre-}
+## F7. Modifications aux règles du Chapitre 7 {#rcv-F7}
 
 ### 90. Comité de course ; instructions de course ; classement {#rcv-90}
 
 La dernière phrase de la règle 90.2(c) est modifiée comme suit : « Des instructions orales peuvent être données uniquement si la procédure est spécifiée dans les instructions de course ».
 
-## F8. modifICations à l’Annexe A {#rcv-f8-modifications-a-l-annexe-a}
+## F8. Modifications à l’Annexe A {#rcv-F8}
 
-### A1. nombre de courses ; classements généraux {#rcv-A1}
+### A1. Nombre de courses ; classements généraux {#rcv-A1}
 
 La règle A1 est modifiée comme suit :
 
 Le nombre de courses programmées et le nombre requis de courses ayant donné lieu à un classement pour constituer une série doivent être précisés dans l’avis de course ou les instructions de course. Si une compétition comprend plus d’une discipline ou d’un format, l’avis de course ou les instructions de course doivent préciser la façon dont les classements généraux doivent être calculés ; voir la règle 90.3(a).
 
-### A5. scores déterminés par le comité de course {#rcv-A5}
+### A5. Scores déterminés par le comité de course {#rcv-A5}
 
 La règle A5.2 est modifiée comme suit :
 
 **A5.2** Un kiteboard qui n’a pas *effectué le parcours***,** qui a abandonné ou qui a été disqualifié doit recevoir les points de la place d’arrivée correspondant au nombre de kiteboards inscrits dans la série plus un ou, dans une course d’une série éliminatoire, au nombre de kiteboards dans cette flotte.
 
-### A10. abréviations de scores {#rcv-A10}
+### A10. Abréviations de scores {#rcv-A10}
 
 Ajouter à la règle A10 :
 
 DCT Disqualification après avoir causé un enchevêtrement dans un incident.
 
-## F9. modifICations à l’Annexe G {#rcv-f9-modifications-a-l-annexe-g}
+## F9. Modifications à l’Annexe G {#rcv-F9}
 
 L’Annexe G est modifiée comme suit :
 

@@ -6,8 +6,8 @@ ancres:
   - rcv-annexe-b
   - def-chavire
   - def-contourner-ou-passer
-  - rcv-b1-modifications-aux-regles-du-chapitre-
-  - rcv-b2-modifications-aux-regles-du-chapitre-
+  - rcv-B1
+  - rcv-B2
   - rcv-13
   - rcv-16.1
   - rcv-17
@@ -17,18 +17,18 @@ ancres:
   - rcv-18.4
   - rcv-22
   - rcv-23
-  - rcv-b3-modifications-aux-regles-du-chapitre-
+  - rcv-B3
   - rcv-26
   - rcv-26.2
   - rcv-30
   - rcv-31
-  - rcv-b4-modifications-aux-regles-du-chapitre-
+  - rcv-B4
   - rcv-42
   - rcv-44
   - rcv-44.1
   - rcv-44.2
   - rcv-50
-  - rcv-b5-modifications-aux-regles-du-chapitre-
+  - rcv-B5
   - rcv-60
   - rcv-60.2
   - rcv-60.3
@@ -39,20 +39,20 @@ ancres:
   - rcv-63.4
   - rcv-63.6
   - rcv-70
-  - rcv-b6-modifications-aux-regles-du-chapitre-
+  - rcv-B6
   - rcv-78
-  - rcv-b7-modifications-aux-regles-du-chapitre-
+  - rcv-B7
   - rcv-90
-  - rcv-b8-modifications-a-l-annexe-a
+  - rcv-B8
   - rcv-A1
   - rcv-A2
   - rcv-A5
   - rcv-A8
-  - rcv-b9-modifications-a-l-annexe-g
+  - rcv-B9
   - rcv-G1
   - rcv-G1.3
 ---
-# Annexe B – règles de course en flotte windsurf {#rcv-annexe-b}
+# Annexe B – Règles de course en flotte windsurf {#rcv-annexe-b}
 
 > [!note]
 > *Note du groupe de traduction : le terme « flotteur » fait référence au terme « coque ».*
@@ -61,7 +61,7 @@ ancres:
 
 *Note : des liens vers les règles de windsurf pour d’autres formats ou compétitions peuvent être trouvés sur le site de World Sailing.*
 
-### ModifICations aux définitions {#modifications-aux-definitions}
+### Modifications aux définitions {#modifications-aux-definitions}
 
 Les définitions *Place à la marque* et *Bord*, *tribord* ou *bâbord* sont modifiées comme suit :
 
@@ -83,11 +83,11 @@ Une planche est *chavirée* quand elle n’est pas maitrisée parce que sa voile
 
 Une planche *contourne* ou *passe* une *marque* depuis le moment où sa *route normale* est de commencer à manœuvrer pour la contourner ou la passer jusqu’à ce que la *marque* ait été contournée ou passée.
 
-## B1. modifICations aux règles du Chapitre 1 {#rcv-b1-modifications-aux-regles-du-chapitre-}
+## B1. Modifications aux règles du Chapitre 1 {#rcv-B1}
 
 *[Pas de modifications.]*
 
-## B2. modifICations aux règles du Chapitre 2 {#rcv-b2-modifications-aux-regles-du-chapitre-}
+## B2. Modifications aux règles du Chapitre 2 {#rcv-B2}
 
 ### 13. Pendant le virement de bord {#rcv-13}
 
@@ -153,7 +153,7 @@ Ajouter une nouvelle règle 23.3 :
 
 **23.3** Dans la dernière minute avant son signal de départ, une planche doit avoir sa voile hors de l’eau et en position normale, sauf quand elle est *chavirée* accidentellement.
 
-## B3. modifICations aux règles du Chapitre 3 {#rcv-b3-modifications-aux-regles-du-chapitre-}
+## B3. Modifications aux règles du Chapitre 3 {#rcv-B3}
 
 ### 26. Donner le départ des courses {#rcv-26}
 
@@ -210,7 +210,7 @@ La règle 31 est modifiée comme suit :
 
 Une planche peut toucher une *marque* mais ne doit pas s’y tenir.
 
-## B4. modifICations aux règles du Chapitre 4 {#rcv-b4-modifications-aux-regles-du-chapitre-}
+## B4. Modifications aux règles du Chapitre 4 {#rcv-B4}
 
 ### 42. Propulsion {#rcv-42}
 
@@ -242,7 +242,7 @@ La règle 50.1(a) est modifiée comme suit :
 
 Les règles 45, 48.2, 49, 50.1(c), 50.2, 51, 52, 54, 55 et 56.1 sont supprimées.
 
-## B5. modifICations aux règles du Chapitre 5 {#rcv-b5-modifications-aux-regles-du-chapitre-}
+## B5. Modifications aux règles du Chapitre 5 {#rcv-B5}
 
 ### 60. Réclamations {#rcv-60}
 
@@ -300,27 +300,27 @@ Ajouter la nouvelle règle 70.3(e) :
 
 (e) prises dans une série éliminatoire qui qualifiera une planche pour participer à une étape ultérieure d’une compétition.
 
-## B6. modifICations aux règles du Chapitre 6 {#rcv-b6-modifications-aux-regles-du-chapitre-}
+## B6. Modifications aux règles du Chapitre 6 {#rcv-B6}
 
-### 78. Conformité aux règles de classe ; certifICats {#rcv-78}
+### 78. Conformité aux règles de classe ; certificats {#rcv-78}
 
 Ajouter à la règle 78.1 : « Lorsqu’ainsi prescrit par World Sailing, un dispositif daté et numéroté sur une planche et sa dérive, son aileron et son gréement doit servir de certificat de jauge ».
 
-## B7. modifICations aux règles du Chapitre 7 {#rcv-b7-modifications-aux-regles-du-chapitre-}
+## B7. Modifications aux règles du Chapitre 7 {#rcv-B7}
 
 ### 90. Comité de course ; instructions de course ; classement {#rcv-90}
 
 La dernière phrase de la règle 90.2(c) est modifiée comme suit : « Des instructions orales peuvent être données uniquement si la procédure est indiquée dans les instructions de course ».
 
-## B8. modifICations à l’Annexe A {#rcv-b8-modifications-a-l-annexe-a}
+## B8. Modifications à l’Annexe A {#rcv-B8}
 
-### A1. nombre de courses ; classements généraux {#rcv-A1}
+### A1. Nombre de courses ; classements généraux {#rcv-A1}
 
 La règle A1 est modifiée comme suit :
 
 Le nombre de courses programmées et le nombre requis de courses ayant donné lieu à un classement pour constituer une série doivent être précisés dans l’avis de course ou les instructions de course, voir la règle 90.3(a). Si une compétition comporte plus d’une discipline ou format, l’avis de course ou les instructions de course doivent préciser comment les classements généraux doivent être calculés.
 
-### A2. scores des séries {#rcv-A2}
+### A2. Scores des séries {#rcv-A2}
 
 La règle A2.1 est modifiée comme suit :
 
@@ -332,13 +332,13 @@ Le score de chaque planche dans une série doit être, sous réserve de la règl
 
 Cependant, l’avis de course ou les instructions de course peuvent indiquer des dispositions différentes. Si une planche a deux fois ou plus le même plus mauvais score, le(s) score(s) de la(des) course(s) courue(s) en premier dans la série doit(vent) être retiré(s). La planche avec le score le plus faible dans la série gagne et les autres doivent être classées en conséquence.
 
-### A5. scores déterminés par le comité de course {#rcv-A5}
+### A5. Scores déterminés par le comité de course {#rcv-A5}
 
 Ajouter une nouvelle règle A5.4 :
 
 **A5.4** Pour une course dans des séries éliminatoires qui qualifient une planche pour concourir à un stade ultérieur d’une compétition, une planche qui n’a pas *effectué le parcours*, qui a abandonné ou été disqualifiée doit recevoir les points correspondant au nombre de planches autorisées à concourir dans cette course.
 
-### A8. égalités dans une série {#rcv-A8}
+### A8. Égalités dans une série {#rcv-A8}
 
 La règle A8 est modifiée comme suit :
 
@@ -348,9 +348,9 @@ La règle A8 est modifiée comme suit :
 
 **A8.3** Si une égalité persiste encore entre deux planches ou plus, elles doivent être classées dans l’ordre de leurs scores dans la dernière course. Toute égalité restante doit être départagée en utilisant les scores des planches à égalité dans l’avant-dernière course et ainsi de suite jusqu’à ce que toutes les égalités soient départagées. Ces scores doivent être utilisés même si certains d’entre eux sont des scores retirés.
 
-## B9. modifICations à l’Annexe G {#rcv-b9-modifications-a-l-annexe-g}
+## B9. Modifications à l’Annexe G {#rcv-B9}
 
-### G1. planches de classe World Sailing {#rcv-G1}
+### G1. Planches de classe World Sailing {#rcv-G1}
 
 #### G1.3 Positionnement {#rcv-G1.3}
 

@@ -7,7 +7,10 @@ use App\Application\Chat\GenerateAnswerHandler;
 use App\Application\Chat\Message\GenerateAnswer;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\Role;
+use App\Domain\Service\AnswerChunk;
+use App\Domain\Service\AnswerEvent;
 use App\Domain\Service\AnswerGenerator;
+use App\Domain\Service\Lookup;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -104,20 +107,47 @@ final class GenerateAnswerHandlerTest extends TestCase
         self::assertCount(2, $this->conversation->history());
     }
 
-    /**
-     * @param iterable<string> $chunks
-     */
-    private function handle(iterable $chunks): void
+    public function testLookupsArePublishedRightAwayAndAreNotPartOfTheAnswer(): void
     {
-        $generator = new class($chunks) implements AnswerGenerator {
-            /** @param iterable<string> $chunks */
-            public function __construct(private readonly iterable $chunks)
+        $this->handle([new Lookup('Lecture du cas 81…'), 'Port ', new Lookup('Lecture de l’annexe C2.3…'), 'gives way.']);
+
+        self::assertSame(['lookup', 'Lecture du cas 81…'], $this->stream->events[0]);
+        self::assertContains(['lookup', 'Lecture de l’annexe C2.3…'], $this->stream->events);
+        self::assertSame('Port gives way.', $this->conversation->history()[1]->content);
+        self::assertSame(['done', 'Port gives way.'], end($this->stream->events));
+    }
+
+    public function testEmptyChunksAreNeverPublished(): void
+    {
+        $clock = $this->clock;
+        $chunks = (static function () use ($clock): \Generator {
+            $clock->sleep(0.2);
+            yield '';
+            $clock->sleep(0.2);
+            yield 'Port gives way.';
+        })();
+
+        $this->handle($chunks);
+
+        self::assertSame(['Port gives way.'], $this->stream->deltas());
+    }
+
+    /**
+     * @param iterable<string|AnswerEvent> $events plain strings stand for answer chunks
+     */
+    private function handle(iterable $events): void
+    {
+        $generator = new class($events) implements AnswerGenerator {
+            /** @param iterable<string|AnswerEvent> $events */
+            public function __construct(private readonly iterable $events)
             {
             }
 
             public function generate(Conversation $conversation): iterable
             {
-                return $this->chunks;
+                foreach ($this->events as $event) {
+                    yield \is_string($event) ? new AnswerChunk($event) : $event;
+                }
             }
         };
 

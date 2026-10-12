@@ -13,7 +13,7 @@ ancres:
 
 *Voir les règles 70.3(a) et 91(b). Cette annexe ne doit pas être modifiée par l’avis de course, les instructions de course ou les prescriptions nationales.*
 
-### N1. composition, désignation et organisation {#rcv-N1}
+### N1. Composition, désignation et organisation {#rcv-N1}
 
 **N1.1** Un jury international doit être composé de navigateurs expérimentés, ayant une excellente connaissance des règles de course et une grande expérience du jury. Il doit être indépendant du comité de course ou du comité technique, et ne pas comprendre de membres de ces derniers, et doit être désigné par l’autorité organisatrice sous réserve de l’approbation de l’autorité nationale si cela est requis (voir la règle 91(b)), ou de World Sailing selon la règle 89.2(c).
 
@@ -35,7 +35,7 @@ ancres:
 
 **N1.9** Si le jury ou le panel agit alors qu’il n’est pas correctement constitué, ses décisions peuvent être soumises à appel.
 
-### N2. responsabilités {#rcv-N2}
+### N2. Responsabilités {#rcv-N2}
 
 **N2.1** Un jury international est responsable de l’instruction et des décisions de toutes les *réclamations*, demandes de réparation et autres questions découlant des règles du Chapitre 5. Sur demande de l’autorité organisatrice, du comité de course ou du comité technique, il doit les conseiller et les assister pour toute question touchant directement à l’équité de la compétition.
 
@@ -47,13 +47,13 @@ ancres:
 
 **N2.3** Le jury doit aussi décider des questions qui lui sont soumises par l’autorité organisatrice, le comité de course ou le comité technique.
 
-### N3. procédures {#rcv-N3}
+### N3. Procédures {#rcv-N3}
 
 **N3.1** Les membres ne doivent pas être considérés comme ayant un *conflit d’intérêts* significatif (voir la règle 63.3) en raison de leur nationalité, de leur adhésion à un club ou pour d’autres raisons similaires. Par ailleurs, quand on étudie un *conflit d’intérêts* significatif comme requis par la règle 63.3, une attention particulière doit être accordée au fait que les décisions d’un jury international ne sont pas soumises à appel et que cela peut affecter la perception d’équité et minimiser un niveau de conflit qui est significatif. En cas de doute, l’instruction doit être menée comme autorisé par la règle N1.6.
 
 **N3.2** Si un panel ne peut trouver d’accord sur une décision, il peut ajourner et, dans ce cas, la personne assurant la présidence doit soumettre le cas à un panel correctement constitué, avec autant de membres que possible, qui peut être le jury au complet.
 
-### N4. mauvaise conduite (règle 69) {#rcv-N4}
+### N4. Mauvaise conduite (règle 69) {#rcv-N4}
 
 **N4.1** Le Code d’éthique de World Sailing contient des procédures qui s’appliquent à des compétitions internationales spécifiques, concernant la nomination d’une personne responsable de mener toute enquête. Ces procédures prévalent sur toute disposition conflictuelle de cette annexe.
 

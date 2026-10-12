@@ -13,11 +13,11 @@ ancres:
   - rcv-G4
   - rcv-G5
 ---
-# Annexe G – identification sur les voiles {#rcv-annexe-g}
+# Annexe G – Identification sur les voiles {#rcv-annexe-g}
 
 *Voir la règle 77.*
 
-### G1. bateaux de classe World Sailing {#rcv-G1}
+### G1. Bateaux de classe World Sailing {#rcv-G1}
 
 #### G1.1 Identification {#rcv-G1.1}
 
@@ -178,14 +178,14 @@ L’emblème de classe, les lettres de nationalité et les numéros de voile doi
 
 Les autres bateaux doivent se conformer aux règles de leur autorité nationale ou de leur association de classe concernant l’attribution, le port et la taille de l’emblème, des lettres et des numéros. Lesdites règles doivent, quand cela est possible, être conformes aux exigences ci-dessus.
 
-### G3. bateaux loués ou prêtés {#rcv-G3}
+### G3. Bateaux loués ou prêtés {#rcv-G3}
 
 Quand cela est indiqué dans l’avis de course ou les instructions de course, un bateau loué ou prêté pour une compétition peut arborer des lettres de nationalité ou un numéro de voile en contradiction avec ses règles de classe.
 
-### G4. avertissements et pénalités {#rcv-G4}
+### G4. Avertissements et pénalités {#rcv-G4}
 
 Quand un jury établit qu’un bateau a enfreint une règle de cette annexe, il doit soit l’avertir et lui laisser le temps de se mettre en conformité, soit le pénaliser.
 
-### G5. modifICations par les règles de classe {#rcv-G5}
+### G5. Modifications par les règles de classe {#rcv-G5}
 
 Les classes World Sailing peuvent modifier les règles de cette annexe, à condition que les modifications aient été préalablement approuvées par World Sailing.

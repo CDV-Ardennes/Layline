@@ -78,6 +78,17 @@ export default class extends Controller {
         this.eventSource?.close();
         this.eventSource = new EventSource(url);
 
+        this.eventSource.addEventListener('lookup', (event) => {
+            // shown until the first text of the answer arrives
+            const answer = this.#currentAnswer();
+            if (this.answerMarkdown === '') {
+                const label = document.createElement('span');
+                label.className = 'chat__lookup';
+                label.textContent = JSON.parse(event.data).label;
+                answer.replaceChildren(label);
+                this.#scroll();
+            }
+        });
         this.eventSource.addEventListener('delta', (event) => {
             const answer = this.#currentAnswer();
             this.answerMarkdown += JSON.parse(event.data).text;

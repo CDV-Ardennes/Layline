@@ -35,7 +35,7 @@ ancres:
   - rcv-55.4
   - rcv-56
 ---
-# Chapitre 4 – autres obligations en course {#rcv-chapitre-4}
+# Chapitre 4 – Autres obligations en course {#rcv-chapitre-4}
 
 *Les règles du Chapitre 4 s’appliquent uniquement à des bateaux* ***en course*** *sauf si la règle spécifie le contraire.*
 
@@ -322,7 +322,7 @@ Pour les besoins des règles 54 et 55 et de l’Annexe G, les définitions de «
 
 > [!annexe] [Annexe G](annexe-g-identification-sur-les-voiles.md)
 
-### 56. Signaux de brume et feux ; dispositifs de séparation du trafIC ; systèmes de « tracking » {#rcv-56}
+### 56. Signaux de brume et feux ; dispositifs de séparation du trafic ; systèmes de « tracking » {#rcv-56}
 
 **56.1** Quand il en est équipé, un bateau doit faire entendre les signaux de brume et montrer ses feux comme requis par le *Règlement International pour Prévenir les Abordages en Mer (RIPAM)* ou les règles gouvernementales applicables.
 

@@ -187,6 +187,11 @@ body {
     color: var(--muted);
 }
 
+.chat__lookup {
+    color: var(--muted);
+    font-style: italic;
+}
+
 .chat__message--error {
     color: var(--error);
 }

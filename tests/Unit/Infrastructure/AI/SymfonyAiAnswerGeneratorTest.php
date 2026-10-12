@@ -4,10 +4,16 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Infrastructure\AI;
 
 use App\Domain\Model\Conversation;
+use App\Domain\Service\AnswerChunk;
+use App\Domain\Service\Lookup;
 use App\Infrastructure\AI\SymfonyAiAnswerGenerator;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Agent\Agent;
+use Symfony\AI\Agent\AgentInterface;
+use Symfony\AI\Agent\Execution\Execution;
+use Symfony\AI\Agent\Execution\Update\Progress;
 use Symfony\AI\Platform\Message\AssistantMessage;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\Message\UserMessage;
@@ -15,6 +21,7 @@ use Symfony\AI\Platform\Model;
 use Symfony\AI\Platform\Result\Stream\Delta\TextDelta;
 use Symfony\AI\Platform\Result\Stream\Delta\ThinkingDelta;
 use Symfony\AI\Platform\Result\StreamResult;
+use Symfony\AI\Platform\Result\ToolCall;
 use Symfony\AI\Platform\Test\InMemoryPlatform;
 
 #[CoversClass(SymfonyAiAnswerGenerator::class)]
@@ -40,7 +47,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
 
         $chunks = [...new SymfonyAiAnswerGenerator(new Agent($platform, 'mistral-small-latest'))->generate($conversation)];
 
-        self::assertSame(['Windward boat ', 'keeps clear.'], $chunks);
+        self::assertEquals([new AnswerChunk('Windward boat '), new AnswerChunk('keeps clear.')], $chunks);
 
         self::assertInstanceOf(MessageBag::class, $input);
         $messages = $input->getMessages();
@@ -49,5 +56,52 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
         self::assertInstanceOf(AssistantMessage::class, $messages[1]);
         self::assertSame('Port gives way to starboard.', $messages[1]->asText());
         self::assertInstanceOf(UserMessage::class, $messages[2]);
+    }
+
+    /**
+     * @param array<string, mixed> $arguments
+     */
+    #[DataProvider('toolCalls')]
+    public function testToolCallsBecomeLookups(string $tool, array $arguments, string $label): void
+    {
+        $agent = new class(new ToolCall('call-1', $tool, $arguments)) implements AgentInterface {
+            public function __construct(private readonly ToolCall $call)
+            {
+            }
+
+            public function call(string|MessageBag|UserMessage $input, array $options = []): Execution
+            {
+                $call = $this->call;
+
+                return new Execution(static function () use ($call): \Generator {
+                    yield new Progress('model_request', 'Invoking model.');
+                    yield new Progress('tool_call', 'Executing tool.', $call);
+                    yield new Progress('delta', 'Received a streamed delta.', new ThinkingDelta('Je vérifie le cas…'));
+                    yield new Progress('delta', 'Received a streamed delta.', new TextDelta('Réponse.'));
+                }, true);
+            }
+
+            public function getName(): string
+            {
+                return 'referee';
+            }
+        };
+
+        $conversation = new Conversation();
+        $conversation->ask('Que dit le cas 81 ?');
+
+        self::assertEquals([new Lookup($label), new AnswerChunk('Réponse.')], [...new SymfonyAiAnswerGenerator($agent)->generate($conversation)]);
+    }
+
+    /**
+     * @return iterable<string, array{string, array<string, mixed>, string}>
+     */
+    public static function toolCalls(): iterable
+    {
+        yield 'case' => ['lire_cas', ['numero' => 81], 'Lecture du cas 81…'];
+        yield 'appendix rule' => ['lire_annexe', ['reference' => 'C2.3'], 'Lecture de l’annexe C2.3…'];
+        yield 'search in cases' => ['rechercher', ['requete' => 'marque', 'type' => 'cas'], 'Recherche dans le Livre des cas…'];
+        yield 'search in appendices' => ['rechercher', ['requete' => 'windsurf', 'type' => 'annexe'], 'Recherche dans les annexes…'];
+        yield 'search everywhere' => ['rechercher', ['requete' => 'marque'], 'Recherche dans le Livre des cas et les annexes…'];
     }
 }

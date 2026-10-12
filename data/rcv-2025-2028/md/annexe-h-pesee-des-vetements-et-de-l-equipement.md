@@ -5,7 +5,7 @@ source: annexe-h-pesee-des-vetements-et-de-l-equipement.html
 ancres:
   - rcv-annexe-h
 ---
-# Annexe H – pesée des vêtements et de l’équipement {#rcv-annexe-h}
+# Annexe H – Pesée des vêtements et de l’équipement {#rcv-annexe-h}
 
 *Voir la règle 50. Cette annexe ne doit pas être modifiée par l’avis de course, les instructions de course ou les prescriptions des autorités nationales.*
 

@@ -24,7 +24,7 @@ ancres:
   - rcv-36
   - rcv-37
 ---
-# Chapitre 3 – direction d’une course {#rcv-chapitre-3}
+# Chapitre 3 – Direction d’une course {#rcv-chapitre-3}
 
 ### 25. avis de course, Instructions de course et signaux {#rcv-25}
 

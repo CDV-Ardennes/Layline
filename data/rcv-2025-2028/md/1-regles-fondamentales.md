@@ -13,7 +13,7 @@ ancres:
   - rcv-5
   - rcv-6
 ---
-# Chapitre 1 – règles fondamentales {#rcv-chapitre-1}
+# Chapitre 1 – Règles fondamentales {#rcv-chapitre-1}
 
 ### 1. Sécurité {#rcv-1}
 
@@ -72,7 +72,7 @@ La décision d’un bateau de participer à une course ou de rester *en course* 
 > [!cas]
 > - **Cas 98** — Les règles listées dans la définition de Règle s’appliquent aux courses régies par Les Règles de Course à la Voile, que l’avis de course le mentionne explicitement ou non. Une règle dans l’avis de course ou les instructions de course, à condition qu’elle soit cohérente avec une prescription à la règle 88.2, peut modifier tout ou partie des prescriptions de l’autorité nationale. Généralement, l’avis de course ne peut modifier une règle de classe. Quand un bateau court sous un système de handicap ou de rating, les règles de ce système s’appliquent et tout ou partie de ses règles de classe peuvent s’appliquer également. Quand l’avis de course est en conflit avec les instructions de course, aucun ne prévaut sur l’autre.
 
-### 5. Règles régissant les autorités organisatrICes et les offICiels {#rcv-5}
+### 5. Règles régissant les autorités organisatrices et les officiels {#rcv-5}
 
 L’autorité organisatrice, un *comité* et les autres officiels de la course doivent être régis par les *règles* dans la conduite et les jugements de la compétition.
 

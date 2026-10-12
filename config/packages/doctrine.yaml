@@ -4,6 +4,8 @@ parameters:
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
+        # ai_* tables belong to Symfony AI stores (pgvector types unknown to Doctrine)
+        schema_filter: '~^(?!ai_)~'
 
         profiling_collect_backtrace: '%kernel.debug%'
     orm:

@@ -24,6 +24,12 @@ reset: ## Reset (or create) the database
 reset-test: ## Reset (or create) the test database
 	@$(DOCKER_COMPOSE) exec php composer reset-test
 
+.PHONY: rag-index
+rag-index: ## (Re)index cases and appendices into pgvector (Mistral embeddings), then restart the worker
+	@$(DOCKER_COMPOSE) exec php bin/console ai:store:setup ai.store.postgres.rcv
+	@$(DOCKER_COMPOSE) exec php bin/console ai:store:index rcv
+	@$(DOCKER_COMPOSE) restart worker
+
 .PHONY: cli
 cli: ## Open a CLI in the PHP container. If you need this it means that I fucked up this Makefile.
 	@$(DOCKER_COMPOSE) exec php bash
