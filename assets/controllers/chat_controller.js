@@ -26,6 +26,7 @@ export default class extends Controller {
 
     disconnect() {
         this.eventSource?.close();
+        this.#stopProgress();
     }
 
     submitOnEnter(event) {
@@ -47,6 +48,7 @@ export default class extends Controller {
         this.answer = this.#append('assistant', '');
         this.answerMarkdown = '';
         this.answer.classList.add('chat__message--pending');
+        this.#startProgress(this.answer, 'Envoi de la question…');
         this.inputTarget.value = '';
 
         try {
@@ -60,6 +62,7 @@ export default class extends Controller {
             }
 
             const data = await response.json();
+            this.#progressStep('En attente de l’assistant…');
             if (!this.askUrlValue) {
                 // First question: the server created the conversation
                 this.askUrlValue = `${data.url}/messages`;
@@ -78,19 +81,19 @@ export default class extends Controller {
         this.eventSource?.close();
         this.eventSource = new EventSource(url);
 
-        this.eventSource.addEventListener('lookup', (event) => {
-            // shown until the first text of the answer arrives
+        this.eventSource.addEventListener('progress', (event) => {
+            // what the assistant is doing, until the first text of the answer arrives
             const answer = this.#currentAnswer();
             if (this.answerMarkdown === '') {
-                const label = document.createElement('span');
-                label.className = 'chat__lookup';
-                label.textContent = JSON.parse(event.data).label;
-                answer.replaceChildren(label);
-                this.#scroll();
+                if (!this.progress) {
+                    this.#startProgress(answer, null);
+                }
+                this.#progressStep(JSON.parse(event.data).label);
             }
         });
         this.eventSource.addEventListener('delta', (event) => {
             const answer = this.#currentAnswer();
+            this.#stopProgress();
             this.answerMarkdown += JSON.parse(event.data).text;
             renderMarkdown(answer, this.answerMarkdown);
             this.#scroll();
@@ -98,6 +101,7 @@ export default class extends Controller {
         this.eventSource.addEventListener('done', (event) => {
             // The full answer also covers deltas published before we subscribed
             const answer = this.#currentAnswer();
+            this.#stopProgress();
             renderMarkdown(answer, JSON.parse(event.data).content);
             answer.classList.remove('chat__message--pending');
             this.answer = null;
@@ -131,7 +135,71 @@ export default class extends Controller {
         return item;
     }
 
+    /*
+     * Progress panel shown in the pending answer: completed steps, current step, elapsed time.
+     */
+    #startProgress(answer, firstStep) {
+        this.#stopProgress();
+
+        const panel = document.createElement('div');
+        panel.className = 'chat__progress';
+        panel.setAttribute('role', 'status');
+        panel.innerHTML = `
+            <ol class="chat__steps"></ol>
+            <p class="chat__current">
+                <span class="chat__spinner" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="chat__label"></span>
+                <span class="chat__elapsed"></span>
+            </p>
+            <p class="chat__hint" hidden>La consultation du Livre des cas ou des annexes peut prendre une à deux minutes.</p>`;
+        answer.replaceChildren(panel);
+
+        const started = Date.now();
+        this.progress = {
+            panel,
+            steps: panel.querySelector('.chat__steps'),
+            label: panel.querySelector('.chat__label'),
+            elapsed: panel.querySelector('.chat__elapsed'),
+            hint: panel.querySelector('.chat__hint'),
+            timer: setInterval(() => {
+                const seconds = Math.round((Date.now() - started) / 1000);
+                this.progress.elapsed.textContent = `${seconds} s`;
+                this.progress.hint.hidden = seconds < 45;
+            }, 1000),
+        };
+        if (firstStep) {
+            this.#progressStep(firstStep);
+        }
+    }
+
+    #progressStep(label) {
+        if (!this.progress) {
+            return;
+        }
+        const previous = this.progress.label.textContent;
+        if (previous === label) {
+            return;
+        }
+        if (previous) {
+            const done = document.createElement('li');
+            done.textContent = previous.replace(/…$/, '');
+            this.progress.steps.append(done);
+        }
+        this.progress.label.textContent = label;
+        this.#scroll();
+    }
+
+    #stopProgress() {
+        if (!this.progress) {
+            return;
+        }
+        clearInterval(this.progress.timer);
+        this.progress.panel.remove();
+        this.progress = null;
+    }
+
     #fail() {
+        this.#stopProgress();
         const answer = this.#currentAnswer();
         answer.textContent = 'Désolé, la réponse n’a pas pu être générée. Veuillez réessayer.';
         answer.classList.remove('chat__message--pending');

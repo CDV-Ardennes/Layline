@@ -31,9 +31,9 @@ final class MercureAnswerStream implements AnswerStream
         $this->publish($conversationId, 'delta', ['text' => $text]);
     }
 
-    public function lookup(ConversationId $conversationId, string $label): void
+    public function progress(ConversationId $conversationId, string $label): void
     {
-        $this->publish($conversationId, 'lookup', ['label' => $label]);
+        $this->publish($conversationId, 'progress', ['label' => $label]);
     }
 
     public function done(ConversationId $conversationId, ChatMessage $answer): void

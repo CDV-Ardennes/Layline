@@ -8,6 +8,7 @@ use App\Domain\Repository\ConversationRepository;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Reasoning;
 use App\Domain\ValueObject\Id\ConversationId;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -43,8 +44,8 @@ final class GenerateAnswerHandler
 
         try {
             foreach ($this->generator->generate($conversation) as $event) {
-                if ($event instanceof Lookup) {
-                    $this->stream->lookup($id, $event->label);
+                if ($event instanceof Lookup || $event instanceof Reasoning) {
+                    $this->stream->progress($id, $event->label);
                     continue;
                 }
                 if (!$event instanceof AnswerChunk || '' === $event->text) {

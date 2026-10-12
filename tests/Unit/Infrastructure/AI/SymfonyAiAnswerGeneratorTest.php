@@ -6,6 +6,7 @@ namespace App\Tests\Unit\Infrastructure\AI;
 use App\Domain\Model\Conversation;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Reasoning;
 use App\Infrastructure\AI\SymfonyAiAnswerGenerator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -47,7 +48,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
 
         $chunks = [...new SymfonyAiAnswerGenerator(new Agent($platform, 'mistral-small-latest'))->generate($conversation)];
 
-        self::assertEquals([new AnswerChunk('Windward boat '), new AnswerChunk('keeps clear.')], $chunks);
+        self::assertEquals([new Reasoning('Analyse de la situation…'), new AnswerChunk('Windward boat '), new AnswerChunk('keeps clear.')], $chunks);
 
         self::assertInstanceOf(MessageBag::class, $input);
         $messages = $input->getMessages();
@@ -62,7 +63,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
      * @param array<string, mixed> $arguments
      */
     #[DataProvider('toolCalls')]
-    public function testToolCallsBecomeLookups(string $tool, array $arguments, string $label): void
+    public function testReasoningAndToolCallsBecomeProgress(string $tool, array $arguments, string $label): void
     {
         $agent = new class(new ToolCall('call-1', $tool, $arguments)) implements AgentInterface {
             public function __construct(private readonly ToolCall $call)
@@ -76,8 +77,10 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
                 return new Execution(static function () use ($call): \Generator {
                     yield new Progress('model_request', 'Invoking model.');
                     yield new Progress('tool_call', 'Executing tool.', $call);
+                    yield new Progress('model_request', 'Invoking model.');
                     yield new Progress('delta', 'Received a streamed delta.', new ThinkingDelta('Je vérifie le cas…'));
                     yield new Progress('delta', 'Received a streamed delta.', new TextDelta('Réponse.'));
+                    yield new Progress('model_request', 'Invoking model.'); // once writing, no more progress
                 }, true);
             }
 
@@ -90,7 +93,10 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
         $conversation = new Conversation();
         $conversation->ask('Que dit le cas 81 ?');
 
-        self::assertEquals([new Lookup($label), new AnswerChunk('Réponse.')], [...new SymfonyAiAnswerGenerator($agent)->generate($conversation)]);
+        self::assertEquals(
+            [new Reasoning('Analyse de la situation…'), new Lookup($label), new Reasoning('Analyse des textes consultés…'), new AnswerChunk('Réponse.')],
+            [...new SymfonyAiAnswerGenerator($agent)->generate($conversation)],
+        );
     }
 
     /**

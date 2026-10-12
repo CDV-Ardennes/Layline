@@ -11,6 +11,7 @@ use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerEvent;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Reasoning;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -107,12 +108,13 @@ final class GenerateAnswerHandlerTest extends TestCase
         self::assertCount(2, $this->conversation->history());
     }
 
-    public function testLookupsArePublishedRightAwayAndAreNotPartOfTheAnswer(): void
+    public function testProgressIsPublishedRightAwayAndIsNotPartOfTheAnswer(): void
     {
-        $this->handle([new Lookup('Lecture du cas 81…'), 'Port ', new Lookup('Lecture de l’annexe C2.3…'), 'gives way.']);
+        $this->handle([new Reasoning('Analyse de la situation…'), new Lookup('Lecture du cas 81…'), 'Port ', new Lookup('Lecture de l’annexe C2.3…'), 'gives way.']);
 
-        self::assertSame(['lookup', 'Lecture du cas 81…'], $this->stream->events[0]);
-        self::assertContains(['lookup', 'Lecture de l’annexe C2.3…'], $this->stream->events);
+        self::assertSame(['progress', 'Analyse de la situation…'], $this->stream->events[0]);
+        self::assertSame(['progress', 'Lecture du cas 81…'], $this->stream->events[1]);
+        self::assertContains(['progress', 'Lecture de l’annexe C2.3…'], $this->stream->events);
         self::assertSame('Port gives way.', $this->conversation->history()[1]->content);
         self::assertSame(['done', 'Port gives way.'], end($this->stream->events));
     }

@@ -8,6 +8,7 @@ use App\Domain\Model\Role;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Reasoning;
 use Symfony\AI\Agent\AgentInterface;
 use Symfony\AI\Agent\Execution\Update\Progress;
 use Symfony\AI\Platform\Message\Message;
@@ -36,17 +37,24 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
             });
         }
 
+        $lookups = 0;
+        $writing = false;
         foreach ($this->agent->call($messages, ['stream' => true]) as $update) {
             if (!$update instanceof Progress) {
                 continue;
             }
             $payload = $update->getPayload();
-            if ('delta' === $update->getStage() && $payload instanceof TextDelta) {
-                yield new AnswerChunk($payload->getText());
+            if ('model_request' === $update->getStage() && !$writing) {
+                // the model reasons before writing, first on the question, then on what it has read
+                yield new Reasoning(0 === $lookups ? 'Analyse de la situation…' : 'Analyse des textes consultés…');
             } elseif ('tool_call' === $update->getStage() && $payload instanceof ToolCall) {
+                ++$lookups;
                 yield new Lookup(self::label($payload));
+            } elseif ('delta' === $update->getStage() && $payload instanceof TextDelta) {
+                $writing = $writing || '' !== $payload->getText();
+                yield new AnswerChunk($payload->getText());
             }
-            // reasoning (ThinkingDelta) and model requests are not shown
+            // the reasoning itself (ThinkingDelta) is not shown
         }
     }
 
