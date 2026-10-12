@@ -6,6 +6,7 @@
 !assets
 !bin
 !config
+!data/rcv-2025-2028/md
 !migrations
 !public
 !src

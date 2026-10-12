@@ -1,3 +1,225 @@
+:root {
+    --bg: #f5f7fa;
+    --fg: #1b2430;
+    --muted: #5b6676;
+    --accent: #0b5cad;
+    --user-bg: #0b5cad;
+    --user-fg: #fff;
+    --assistant-bg: #fff;
+    --border: #d8dee6;
+    --error: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #11161d;
+        --fg: #e6ebf1;
+        --muted: #9aa5b4;
+        --accent: #5ea3ec;
+        --user-bg: #1f5d9c;
+        --assistant-bg: #1a212b;
+        --border: #2b3542;
+        --error: #f97066;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    max-width: 48rem;
+    height: 100dvh;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.chat__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat__header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.chat__header p {
+    flex: 1;
+    margin: 0;
+    color: var(--muted);
+}
+
+.chat__header a {
+    color: var(--accent);
+}
+
+.chat__messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin: 0;
+    padding: 1rem 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.chat__message {
+    max-width: 85%;
+    padding: .625rem .875rem;
+    border-radius: .75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat__message--user {
+    align-self: flex-end;
+    background: var(--user-bg);
+    color: var(--user-fg);
+}
+
+.chat__message--assistant {
+    align-self: flex-start;
+    background: var(--assistant-bg);
+    border: 1px solid var(--border);
+    white-space: normal; /* rendered Markdown, see assets/markdown.js */
+}
+
+/* Markdown inside assistant messages */
+.chat__message--assistant > :first-child {
+    margin-top: 0;
+}
+
+.chat__message--assistant > :last-child {
+    margin-bottom: 0;
+}
+
+.chat__message--assistant :is(p, ul, ol, blockquote, pre, table) {
+    margin: 0 0 .625rem;
+}
+
+.chat__message--assistant :is(h1, h2, h3, h4, h5, h6) {
+    margin: .875rem 0 .375rem;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.chat__message--assistant :is(ul, ol) {
+    padding-left: 1.25rem;
+}
+
+.chat__message--assistant li + li {
+    margin-top: .25rem;
+}
+
+.chat__message--assistant blockquote {
+    padding-left: .75rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+}
+
+.chat__message--assistant code {
+    padding: .1rem .3rem;
+    border-radius: .25rem;
+    background: var(--bg);
+    font-size: .875em;
+}
+
+.chat__message--assistant pre {
+    padding: .625rem;
+    border-radius: .5rem;
+    background: var(--bg);
+    overflow-x: auto;
+}
+
+.chat__message--assistant pre code {
+    padding: 0;
+    background: none;
+}
+
+.chat__message--assistant table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.chat__message--assistant :is(th, td) {
+    padding: .25rem .5rem;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.chat__message--assistant hr {
+    margin: .75rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+.chat__message--assistant a {
+    color: var(--accent);
+}
+
+.chat__message--pending:empty::after {
+    content: '…';
+    color: var(--muted);
+}
+
+.chat__message--error {
+    color: var(--error);
+}
+
+.chat__form {
+    display: flex;
+    gap: .5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.chat__form textarea {
+    flex: 1;
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: var(--assistant-bg);
+    color: inherit;
+    font: inherit;
+    resize: none;
+}
+
+.chat__form button {
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: .5rem;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.chat__form button:disabled {
+    opacity: .5;
+    cursor: wait;
 }

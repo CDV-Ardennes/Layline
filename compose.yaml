@@ -1,13 +1,16 @@
 services:
   php:
-    image: ${IMAGE_PREFIX:-cvvfcm/iarbitre/}app:${APP_VERSION:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/cdv-ardennes/iarbitre/}php:${APP_VERSION:-latest}
     depends_on: [ database ]
     restart: unless-stopped
-    environment:
+    environment: &php-environment
       SERVER_NAME: ${SERVER_NAME:-localhost}
       APP_SECRET: ${APP_SECRET:-!ChangeMe!}
       DATABASE_URL: '${DATABASE_URL:-postgresql://${DATABASE_USER:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_DB:-app}?serverVersion=18&charset=utf8}'
       MERCURE_JWT_SECRET: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
+      MERCURE_ISSUER: ${MERCURE_ISSUER:-https://localhost}
+      MERCURE_URL: ${MERCURE_URL:-http://php/.well-known/mercure}
+      MERCURE_PUBLIC_URL: ${MERCURE_PUBLIC_URL:-https://${SERVER_NAME:-localhost}/.well-known/mercure}
     build:
       context: .
       target: app
@@ -24,9 +27,19 @@ services:
         published: ${HTTP3_PORT:-443}
         protocol: udp
 
+  worker:
+    image: ${IMAGE_PREFIX:-ghcr.io/cdv-ardennes/iarbitre/}php:${APP_VERSION:-latest}
+    depends_on:
+      php:
+        condition: service_healthy
+    restart: unless-stopped
+    environment: *php-environment
+    command: [ 'bin/console', 'messenger:consume', 'async', '--time-limit=3600', '--memory-limit=256M' ]
+    healthcheck:
+      disable: true
+
   database:
-    image: postgres:18-trixie
-    volumes: [ 'database-data:/var/lib/postgresql' ]
+    image: pgvector/pgvector:pg18-trixie
     healthcheck:
       test: [ "CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}" ]
       timeout: 5s

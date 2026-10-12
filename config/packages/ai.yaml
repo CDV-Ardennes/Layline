@@ -1,0 +1,29 @@
+ai:
+    platform:
+        # see https://github.com/symfony/ai/tree/main/src/platform#platform-bridges
+        mistral:
+            api_key: '%env(MISTRAL_API_KEY)%'
+
+    model:
+        # models newer than the Mistral bridge's catalog (symfony/ai-mistral-platform ModelCatalog)
+        mistral:
+            mistral-large-4:
+                class: 'Symfony\AI\Platform\Bridge\Mistral\Mistral'
+                capabilities: ['input-messages', 'output-text', 'output-streaming', 'tool-calling', 'thinking']
+
+    agent:
+        # see https://symfony.com/doc/current/ai/bundles/ai-bundle.html
+        referee:
+            platform: 'ai.platform.mistral'
+            model:
+                # Reasoning model (thinking is not streamed to users), declared in ai.model above.
+                # Fallback if unavailable: 'magistral-medium-latest' (alias of Medium 3.5, with thinking).
+                # Not 'mistral-large-latest': it points to mistral-large-2512, which can't reason.
+                name: 'mistral-large-4'
+                options:
+                    # below Mistral's default (0.7): factual answers, while keeping a natural tone
+                    temperature: 0.4
+                    # without it the model answers directly, without reasoning
+                    reasoning_effort: 'high'
+            prompt:
+                file: '%kernel.project_dir%/config/prompt/referee.md'

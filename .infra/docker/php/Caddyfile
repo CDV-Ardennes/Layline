@@ -50,8 +50,15 @@
 
 	mercure {
 		name mercure
-		publisher_jwt  {env.CADDY_MERCURE_JWT_SECRET}
-		subscriber_jwt {env.CADDY_MERCURE_JWT_SECRET}
+		issuer {$MERCURE_ISSUER:https://localhost} {
+			publisher {
+				jwt {env.MERCURE_JWT_SECRET}
+			}
+			subscriber {
+				jwt {env.MERCURE_JWT_SECRET}
+			}
+		}
+		resource_identifier {$MERCURE_PUBLIC_URL:https://localhost/.well-known/mercure}
 		{$MERCURE_EXTRA_DIRECTIVES}
 	}
 }

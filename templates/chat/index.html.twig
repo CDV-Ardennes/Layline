@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}iArbitre{% endblock %}
+
+{% block body %}
+    <main class="chat"
+          data-controller="chat"
+          data-chat-hub-url-value="{{ mercure() }}"
+          data-chat-start-url-value="{{ path('chat_start') }}"
+          {% if conversation %}
+              data-chat-ask-url-value="{{ path('chat_ask', {id: conversation.id}) }}"
+              data-chat-topic-value="conversations/{{ conversation.id }}"
+          {% endif %}
+    >
+        <header class="chat__header">
+            <h1>iArbitre</h1>
+            <p>Assistant des arbitres de voile</p>
+            <a href="{{ path('chat_new') }}">Nouvelle conversation</a>
+        </header>
+
+        <ol class="chat__messages" data-chat-target="messages" aria-live="polite">
+            {% for message in conversation ? conversation.history : [] %}
+                <li class="chat__message chat__message--{{ message.role.value }}">{{ message.content }}</li>
+            {% endfor %}
+        </ol>
+
+        <form class="chat__form" data-action="chat#ask">
+            <label for="question" class="visually-hidden">Votre question</label>
+            <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="3" required
+                      placeholder="Posez votre question sur les Règles de course à la voile…"
+                      data-action="keydown.enter->chat#submitOnEnter"></textarea>
+            <button type="submit" data-chat-target="submit">Envoyer</button>
+        </form>
+    </main>
+{% endblock %}

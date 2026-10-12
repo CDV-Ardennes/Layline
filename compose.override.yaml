@@ -16,6 +16,15 @@ services:
       - '.:/app:rw'
       - './.infra/docker/php/conf.d/symfony.dev.ini:/usr/local/etc/php/conf.d/symfony.ini:ro'
 
+  worker:
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: true
+      XDEBUG_MODE: off
+    volumes:
+      - '.:/app:rw'
+      - './.infra/docker/php/conf.d/symfony.dev.ini:/usr/local/etc/php/conf.d/symfony.ini:ro'
+
   database:
     ports:
       - target: 5432
