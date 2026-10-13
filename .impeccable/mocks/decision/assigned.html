@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:#1d232b;background:#fff}
+.band{height:72px;background:#123a6b;color:#fff;display:flex;align-items:center;gap:20px;padding:0 48px}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:#123a6b;font:600 13px "Barlow Condensed";display:grid;place-items:center}
+.band h1{margin:0;font-size:22px}.band small{opacity:.75;font-size:14px}
+.band .sp{flex:1}.band .meta{font:500 16px "Barlow Condensed";letter-spacing:.04em;opacity:.85}
+.band button{border:1.5px solid #fff;background:none;color:#fff;font:600 15px inherit;padding:9px 16px;border-radius:6px}
+.sheet{width:1000px;margin:0 auto;display:grid;grid-template-columns:120px 1fr;height:828px}
+.colhead{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;border-bottom:2px solid #2f6fb5;font:600 13px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:#2f6fb5}
+.colhead span{padding:10px 16px}.colhead span+span{border-left:1px solid #2f6fb5}
+.m{border-right:1px solid #2f6fb5;padding:18px 16px;font:600 20px "Barlow Condensed";color:#123a6b;font-variant-numeric:tabular-nums}
+.m .ref{display:block;margin-top:8px;font-size:15px;background:#e8f0fa;border-left:3px solid #2f6fb5;padding:2px 6px}
+.e{padding:18px 28px;border-bottom:1px solid #c9d8ea}
+.q{font-weight:700;font-size:18px}.who{font:600 13px "Barlow Condensed";letter-spacing:.1em;color:#5b6676;text-transform:uppercase}
+.a p{margin:.5em 0}.a b{background:#fff3b8;padding:0 3px}
+.src{font-size:14px;color:#5b6676;border-top:1px dashed #9fb6d3;padding-top:8px;margin-top:10px}
+.log{list-style:none;padding:0;margin:6px 0 0;font:500 15px "Barlow Condensed";color:#123a6b}
+.log li{border-left:3px solid #2f6fb5;padding-left:8px;margin:3px 0}.log li.pend{border-left-style:dashed;color:#5b6676}
+.comp{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;border-top:2px solid #123a6b;margin-top:auto}
+.comp .m{font-size:16px;color:#5b6676}.comp .in{display:flex;gap:12px;padding:16px 0 16px 28px}
+.comp textarea{flex:1;height:56px;border:1.5px solid #2f6fb5;border-radius:6px;font:inherit;padding:14px}
+.comp button{background:#d7261e;color:#fff;border:0;border-radius:6px;font:700 17px inherit;padding:0 28px}
+.wrap{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;align-content:start}
+</style></head><body>
+<header class="band"><div class="logo">CDV 08</div><div><h1>iArbitre</h1><small>Assistant des arbitres de voile · RCV 2025-2028</small></div><div class="sp"></div><span class="meta">FEUILLE DU 13/10/2026</span><button>Nouvelle feuille</button></header>
+<main class="sheet">
+<div class="colhead"><span>Heure · Réf.</span><span>Question et décision</span></div>
+<div class="wrap">
+<div class="m">14:32</div><div class="e"><div class="who">Jury</div><div class="q">Bâbord amure entre dans la zone en route libre derrière, tribord vire à l’intérieur au contact. Qui pénaliser ?</div></div>
+<div class="m">14:33<span class="ref">RCV 18.3</span><span class="ref">RCV 13</span><span class="ref">Cas 133</span></div>
+<div class="e a"><p>Tribord a viré de bord dans la zone : la <b>règle 18.3</b> s’applique. Tant qu’il vire, il doit se tenir à l’écart (<b>règle 13</b>) et ne peut prétendre à la place à la marque.</p><p>Si bâbord a dû modifier sa route pour éviter le contact, tribord enfreint 18.3. Bâbord, exonéré par 43.1(b), n’est pas pénalisé.</p><div class="src">Sources : RCV 18.3 ; RCV 13 ; Livre des cas, cas 133</div></div>
+<div class="m">14:36</div><div class="e"><div class="who">Comité de course</div><div class="q">Vent minimum pour lancer une course en ILCA ?</div>
+<ul class="log"><li>14:36 Recherche dans les documents</li><li>14:36 Lecture — Recommandations course en flotte 4.6</li><li class="pend">Rédaction de la réponse… 12 s</li></ul></div>
+</div>
+<div class="comp"><div class="m">14:37</div><div class="in"><textarea placeholder="Posez votre question sur les règles de course…"></textarea><button>Envoyer</button></div></div>
+</main></body></html>

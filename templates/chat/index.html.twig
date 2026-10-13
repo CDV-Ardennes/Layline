@@ -2,8 +2,49 @@
 
 {% block title %}iArbitre{% endblock %}
 
+{% set roles = {
+    jury: {label: 'Jury', questions: [
+        'Un bateau touche une marque puis effectue un tour : est-ce suffisant ?',
+        'Peut-on accepter une vidéo d’un concurrent comme preuve ?',
+        'Quelle pénalité pour des insultes envers un juge ?',
+    ]},
+    'comite-course': {label: 'Comité de course', questions: [
+        'Vent minimum pour lancer une course en ILCA ?',
+        'Que signifie le pavillon U au signal préparatoire ?',
+        '12 nœuds du nord, courant 2 nœuds vers l’ouest : orientation de la ligne ?',
+    ]},
+    'comite-technique': {label: 'Comité technique', questions: [
+        'Quelles règles encadrent les contrôles d’équipement pendant une épreuve ?',
+        'Un bateau peut-il remplacer une voile endommagée sans autorisation ?',
+        'Un défaut de jauge découvert après la course : quelle procédure ?',
+    ]},
+    organisateur: {label: 'Organisateur', questions: [
+        'Rédige l’avis de course d’une régate de grade 5C en dériveurs.',
+        'Rédige les IC types habitable pour une épreuve de grade 4.',
+        'Quelles clauses sont obligatoires dans un avis de course ?',
+    ]},
+} %}
+
 {% block body %}
-    <main class="chat"
+    {% set composer %}
+        <form class="composer{{ conversation ? '' : ' composer--home' }}" data-chat-target="form" data-action="chat#ask">
+            <div class="composer__margin">
+                <label for="question" class="visually-hidden">Votre question</label>
+                <time data-chat-target="clock" aria-hidden="true">{{ 'now'|date('H:i', 'Europe/Paris') }}</time>
+            </div>
+            <div class="composer__row">
+                <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="2" required
+                          placeholder="Posez votre question sur les règles de course…"
+                          data-action="keydown.enter->chat#submitOnEnter"></textarea>
+                <button type="submit" data-chat-target="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    <span class="composer__send">Envoyer</span>
+                </button>
+            </div>
+        </form>
+    {% endset %}
+
+    <main class="chat{{ conversation ? '' : ' chat--home' }}"
           data-controller="chat"
           data-chat-hub-url-value="{{ mercure() }}"
           data-chat-start-url-value="{{ path('chat_start') }}"
@@ -12,24 +53,74 @@
               data-chat-topic-value="conversations/{{ conversation.id }}"
           {% endif %}
     >
-        <header class="chat__header">
-            <h1>iArbitre</h1>
-            <p>Assistant des arbitres de voile</p>
-            <a href="{{ path('chat_new') }}">Nouvelle conversation</a>
+        <header class="band">
+            <a class="band__brand" href="{{ path('chat_new') }}">
+                <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="Comité Départemental de Voile des Ardennes" width="44" height="44">
+                <span>
+                    <span class="band__name">iArbitre</span>
+                    <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
+                </span>
+            </a>
+            <p class="band__date">Feuille du {{ (conversation ? conversation.createdAt : 'now')|date('d/m/Y', 'Europe/Paris') }}</p>
+            <a class="band__new" href="{{ path('chat_new') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Nouvelle<span class="band__long"> feuille</span>
+            </a>
         </header>
 
-        <ol class="chat__messages" data-chat-target="messages" aria-live="polite">
-            {% for message in conversation ? conversation.history : [] %}
-                <li class="chat__message chat__message--{{ message.role.value }}">{{ message.content }}</li>
-            {% endfor %}
-        </ol>
+        {% if not conversation %}
+            <div class="home" data-chat-target="home">
+                <section class="home__hero" aria-labelledby="home-title">
+                    <h1 id="home-title">Une question de règle, de procédure ou de rédaction ?</h1>
+                    <p>RCV 2025-2028, Livre des cas World Sailing, prescriptions FFVoile et documents de l’arbitrage. Chaque réponse cite ses sources.</p>
+                    {{ composer }}
+                </section>
 
-        <form class="chat__form" data-action="chat#ask">
-            <label for="question" class="visually-hidden">Votre question</label>
-            <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="3" required
-                      placeholder="Posez votre question sur les Règles de course à la voile…"
-                      data-action="keydown.enter->chat#submitOnEnter"></textarea>
-            <button type="submit" data-chat-target="submit">Envoyer</button>
-        </form>
+                <section class="home__roles" aria-label="Questions pour commencer">
+                    {% for key, role in roles %}
+                        <div class="home__role">
+                            <h2 id="role-{{ key }}">{{ role.label }}</h2>
+                            <ul aria-labelledby="role-{{ key }}">
+                                {% for question in role.questions %}
+                                    <li>
+                                        <button type="button" data-action="chat#suggest">
+                                            <span>{{ question|replace({' ?': ' ?', ' :': ' :'}) }}</span>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endfor %}
+                </section>
+
+                <p class="home__note">Les réponses s’appuient sur les textes officiels, mais restent générées : vérifiez toujours la règle citée avant de décider.</p>
+            </div>
+        {% endif %}
+
+        <div class="sheet" data-chat-target="sheet" {{ conversation ? '' : 'hidden' }}>
+            <div class="sheet__heads" aria-hidden="true">
+                <span>Heure · Réf.</span>
+                <span>Question et décision</span>
+            </div>
+
+            <div class="sheet__scroll">
+                <ol class="sheet__entries" data-chat-target="messages" aria-live="polite" aria-label="Questions et réponses">
+                    {% for message in conversation ? conversation.history : [] %}
+                        <li class="entry entry--{{ message.role.value }}">
+                            <div class="entry__margin">
+                                <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('H:i', 'Europe/Paris') }}</time>
+                                <span class="entry__kind">{{ message.role.value == 'user' ? 'Question' : 'Réponse' }}</span>
+                            </div>
+                            <div class="entry__body">{{ message.content }}</div>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            {% if conversation %}
+                {{ composer }}
+            {% endif %}
+        </div>
     </main>
 {% endblock %}

@@ -1,0 +1,39 @@
+{
+  "title": "Page d’accueil iArbitre",
+  "question": "Trois structures pour l’accueil, dans le monde « Feuille de course ». Choisir, orienter ou relancer.",
+  "options": [
+    {
+      "id": "flags",
+      "label": "Tableau des signaux",
+      "kicker": "THE ROLL",
+      "thesis": "The home opens on the race signals board: real flags as tappable questions, the composer as one big field above them.",
+      "palette": ["#123a6b", "#ffffff", "#2f6fb5", "#c8201a", "#fff0a3"],
+      "materials": ["real RCV flag images", "ruled sheet", "form-blue band"],
+      "viewport": "Blue band; big question field with red send; a ruled grid of 12 race-signal flags (Aperçu, P, I, U, Z, Pavillon noir, X, Premier substitut, N, S, C, L) each asking « Que signifie… ? »; a row of role shortcuts below.",
+      "risk": "Signals favour race committee; jury and organisers need the role row to find their entry.",
+      "html": ".impeccable/mocks/home/flags.html"
+    },
+    {
+      "id": "band",
+      "label": "Question en tête",
+      "thesis": "The form-blue band grows into the whole first half: one large question field inside it, then four role columns side by side instead of tabs.",
+      "palette": ["#123a6b", "#ffffff", "#c4d6ee", "#c8201a", "#2f6fb5"],
+      "materials": ["drenched form blue", "white field", "ruled columns"],
+      "viewport": "Top 55% is form blue with « Une question de règle ? » and a white 2-line field + red Envoyer; below, four ruled columns (Jury, Comité de course, Comité technique, Organisateur) with three questions each.",
+      "risk": "Closest to the familiar AI start screen; distinction rests on the band and the ruled columns.",
+      "html": ".impeccable/mocks/home/band.html"
+    },
+    {
+      "id": "index",
+      "label": "Sommaire des textes",
+      "thesis": "The home is the table of contents of what iArbitre knows: RCV parts, annexes, case book, referee documents, AC/IC templates, each with a sample question.",
+      "palette": ["#ffffff", "#123a6b", "#2f6fb5", "#cbdaec", "#c8201a"],
+      "materials": ["rulebook contents page", "tabular figures", "ruled rows"],
+      "viewport": "Composer at top under the band; a two-column contents list: « Partie 2 — Quand les bateaux se rencontrent · règles 10 à 24 → Exemple : … », Annexes, Livre des cas (128 cas), Documents de l’arbitrage, Modèles AC/IC (Rédiger).",
+      "risk": "Reads as navigation to pages that do not exist; every row must only pre-fill a question.",
+      "html": ".impeccable/mocks/home/index.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true
+}

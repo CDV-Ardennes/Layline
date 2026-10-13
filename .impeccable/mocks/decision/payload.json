@@ -1,0 +1,128 @@
+{
+  "title": "Monde visuel du chat iArbitre",
+  "question": "Le tirage a désigné « Feuille de course ». Garder, prendre une alternative, ou relancer.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Feuille de course",
+      "kicker": "THE ROLL",
+      "lineage": "Race committee timing sheet / livre de bord du comité",
+      "thesis": "Each exchange is logged like an entry on the committee's race sheet: time, question, ruling, references.",
+      "palette": ["#ffffff", "#123a6b", "#2f6fb5", "#1d232b", "#d7261e", "#f2c200"],
+      "materials": ["printed form-blue rules on white", "graphite ink", "red correction stamp"],
+      "viewport": "Form-blue header band (iArbitre + CDV Ardennes logo slot, Nouvelle feuille); a two-column sheet: 96px margin column with time + cited rule chips, entry column with question/answer; composer is the next blank row.",
+      "risk": "If the form rules get heavy it reads as paperwork; must stay a clean chat with a margin, not a ledger costume.",
+      "raised": [
+        {"from": "challenger-console", "raise": "Hairline seams instead of shadows; tabular figures for every time, rule number and duration."},
+        {"from": "challenger-crouwel", "raise": "One strict column grid: margin column and entry column align across every message, empty state and composer."},
+        {"from": "challenger-zoo", "raise": "Colour commits at page scale: the form-blue header band and margin own whole regions, not a lone accent."},
+        {"from": "challenger-spectrum", "raise": "Progress steps are logged in the margin with times; state is line form (solid done, dashed in progress), readable in glare and by colour-blind users."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "label": "Pavillons du code",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "International Code of Signals flag chart (RCV Signaux de course)",
+      "thesis": "Referees know the flag chart by heart: its saturated primaries and blocky geometry become the shell.",
+      "palette": ["#ffffff", "#0a3d91", "#d4161c", "#ffd200", "#111111"],
+      "materials": ["flat bunting colour", "quartered and bordered flag geometry"],
+      "viewport": "White sheet, a header striped like flag bunting; each role tab carries a flag-like quartered swatch; answers in a clean column.",
+      "risk": "Most familiar sailing reading; decorative flag shapes can be confused with real race signals shown in answers.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-orienteering",
+      "label": "Carte de parcours",
+      "verdict": "competitive",
+      "lineage": "Orienteering map, fused with the race course chart",
+      "thesis": "The conversation is a course: each question a numbered mark, the active leg in course purple over chart blue.",
+      "palette": ["#ffffff", "#cfe6f5", "#8a3fa0", "#6b4a2b", "#1d232b"],
+      "materials": ["chart water tints", "purple course line", "numbered mark circles"],
+      "viewport": "Thin purple course line down the left joining numbered mark circles (one per question); answers beside each mark; legend table for sources.",
+      "case": "Strong identification for race committee; loses on clarity: a chat is not spatial.",
+      "risk": "Map metaphor is heavy on phone; purple line competes with rule citations.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-orienteering.html"
+    },
+    {
+      "id": "challenger-tabs",
+      "label": "RCV à onglets",
+      "verdict": "competitive",
+      "lineage": "Tabbed reference manual, fused with the referee's tabbed rulebook",
+      "thesis": "Like a referee's RCV with coloured tabs: one hue per part, cited rules appear as tabs on the fore edge.",
+      "palette": ["#f7f7f4", "#e05a1c", "#f2c200", "#2f9e4a", "#1c8a8a", "#2a4fbf", "#7a3fb0"],
+      "materials": ["section-hue board", "milk acetate leaves", "stepped tab rail"],
+      "viewport": "Answer column on a light leaf; right fore-edge rail with one tab per RCV part (1–7, Annexes, Cas, Documents), cited parts extended.",
+      "case": "Referees really tab their rulebook; loses on clarity since the rail implies browsing the app does not offer.",
+      "risk": "Seven hues is busy on a phone; the tab rail is navigation without a destination yet.",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-tabs.html"
+    },
+    {
+      "id": "challenger-console",
+      "label": "Console sombre",
+      "verdict": "declined",
+      "lineage": "Dark-first developer console",
+      "thesis": "Graphite panels separated by hairlines.",
+      "palette": ["#1b1e22", "#2a2f36", "#7cc4ff"],
+      "materials": ["graphite", "hairline seams"],
+      "viewport": "Dark panels tiling the screen.",
+      "case": "Referees are not developers; dark-first fails in sunlight on the water.",
+      "risk": "Unreadable in glare.",
+      "kept": "Hairline seams and tabular figures."
+    },
+    {
+      "id": "challenger-crouwel",
+      "label": "Grille Crouwel",
+      "verdict": "declined",
+      "lineage": "Wim Crouwel grid specimen",
+      "thesis": "Letterforms built on a visible grid.",
+      "palette": ["#ffffff", "#9cc3ff", "#111111"],
+      "materials": ["construction grid"],
+      "viewport": "Monumental grid type.",
+      "case": "Poster logic, no tie to referees.",
+      "risk": "Display type steals room from answers.",
+      "kept": "One strict column grid across the whole surface."
+    },
+    {
+      "id": "challenger-zoo",
+      "label": "Plan de zoo",
+      "verdict": "declined",
+      "lineage": "Zoo and gardens guide map",
+      "thesis": "Flat colour lobes divide the page.",
+      "palette": ["#8ed462", "#f5f1e4", "#ff705d"],
+      "materials": ["flat colour"],
+      "viewport": "Swelling colour lobes.",
+      "case": "Playful tone wrong for rulings.",
+      "risk": "Undermines authority.",
+      "kept": "Colour committed at page scale."
+    },
+    {
+      "id": "challenger-spectrum",
+      "label": "Rail spectral",
+      "verdict": "declined",
+      "lineage": "Emission-line spectrogram rail",
+      "thesis": "State carried by line form, not hue.",
+      "palette": ["#2a2c2e", "#e8e4da", "#f5c400"],
+      "materials": ["charcoal continuum", "hairlines"],
+      "viewport": "Ticks on one rail.",
+      "case": "Abstract; referees cannot read it.",
+      "risk": "Opaque.",
+      "kept": "State as line form: solid done, dashed pending."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "label": "Chat IA standard",
+    "thesis": "The familiar AI chat, executed with care.",
+    "palette": ["#ffffff", "#111827", "#0b5cad"],
+    "materials": ["centred column", "rounded bubbles", "suggestion chips"],
+    "viewport": "Centred column, user bubbles right, answers left, suggestion chips above a sticky composer.",
+    "risk": "Indistinguishable from any chatbot by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

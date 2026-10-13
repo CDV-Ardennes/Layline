@@ -36,7 +36,9 @@ final class ChatControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('[data-controller="chat"]');
-        self::assertCount(0, $crawler->filter('.chat__message'));
+        self::assertCount(0, $crawler->filter('.entry'));
+        self::assertCount(4, $crawler->filter('.home__role'));
+        self::assertCount(1, $crawler->filter('.home form.composer'));
     }
 
     public function testAskingAFirstQuestionStartsAConversationAndQueuesTheAnswer(): void
@@ -99,7 +101,7 @@ final class ChatControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSame(
             ['What is rule 10?', 'Port gives way to starboard.'],
-            $crawler->filter('.chat__message')->each(static fn ($node) => $node->text()),
+            $crawler->filter('.entry__body')->each(static fn ($node) => $node->text()),
         );
         self::assertSelectorExists(\sprintf('[data-chat-topic-value="conversations/%s"]', $conversation->id));
     }

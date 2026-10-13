@@ -1,11 +1,11 @@
 import { Controller } from '@hotwired/stimulus';
-import { renderMarkdown } from '../markdown.js';
+import { renderMarkdown, sources } from '../markdown.js';
 
 /*
  * Sends questions to the server and renders the answer streamed through Mercure.
  */
 export default class extends Controller {
-    static targets = ['messages', 'input', 'submit'];
+    static targets = ['messages', 'input', 'submit', 'clock', 'home', 'sheet', 'form'];
     static values = {
         hubUrl: String,
         startUrl: String,
@@ -15,18 +15,29 @@ export default class extends Controller {
 
     connect() {
         // history is rendered by Twig as raw Markdown text
-        this.messagesTarget.querySelectorAll('.chat__message--assistant').forEach((message) => {
-            renderMarkdown(message, message.textContent);
+        this.messagesTarget.querySelectorAll('.entry--assistant').forEach((entry) => {
+            const body = this.#body(entry);
+            renderMarkdown(body, body.textContent);
+            this.#showReferences(entry);
         });
+        if (this.messagesTarget.children.length > 0) {
+            this.#scroll();
+        }
 
         if (this.topicValue) {
             this.#subscribe(this.topicValue);
         }
+
+        // the composer is the next row of the sheet: it shows the time of the next entry
+        this.clockTimer = setInterval(() => {
+            this.clockTarget.textContent = clock(new Date());
+        }, 15000);
     }
 
     disconnect() {
         this.eventSource?.close();
         this.#stopProgress();
+        clearInterval(this.clockTimer);
     }
 
     submitOnEnter(event) {
@@ -34,6 +45,12 @@ export default class extends Controller {
             event.preventDefault();
             this.element.querySelector('form').requestSubmit();
         }
+    }
+
+    // empty sheet: a suggested question is asked as is
+    suggest(event) {
+        this.inputTarget.value = event.currentTarget.textContent.trim();
+        this.element.querySelector('form').requestSubmit();
     }
 
     async ask(event) {
@@ -44,10 +61,11 @@ export default class extends Controller {
         }
 
         this.#setBusy(true);
+        this.#leaveHome();
         this.#append('user', question);
         this.answer = this.#append('assistant', '');
         this.answerMarkdown = '';
-        this.answer.classList.add('chat__message--pending');
+        this.answer.classList.add('entry--pending');
         this.#startProgress(this.answer, 'Envoi de la question…');
         this.inputTarget.value = '';
 
@@ -95,15 +113,16 @@ export default class extends Controller {
             const answer = this.#currentAnswer();
             this.#stopProgress();
             this.answerMarkdown += JSON.parse(event.data).text;
-            renderMarkdown(answer, this.answerMarkdown);
+            renderMarkdown(this.#body(answer), this.answerMarkdown);
             this.#scroll();
         });
         this.eventSource.addEventListener('done', (event) => {
             // The full answer also covers deltas published before we subscribed
             const answer = this.#currentAnswer();
             this.#stopProgress();
-            renderMarkdown(answer, JSON.parse(event.data).content);
-            answer.classList.remove('chat__message--pending');
+            renderMarkdown(this.#body(answer), JSON.parse(event.data).content);
+            this.#showReferences(answer);
+            answer.classList.remove('entry--pending');
             this.answer = null;
             this.#setBusy(false);
             this.#scroll();
@@ -125,14 +144,70 @@ export default class extends Controller {
         return this.answer;
     }
 
+    /*
+     * An entry of the sheet: margin (time, kind, cited references), then the question or the answer.
+     */
     #append(role, content) {
         const item = document.createElement('li');
-        item.className = `chat__message chat__message--${role}`;
-        item.textContent = content;
+        item.className = `entry entry--${role} entry--new`;
+        item.addEventListener('animationend', () => item.classList.remove('entry--new'), { once: true });
+
+        const margin = document.createElement('div');
+        margin.className = 'entry__margin';
+        const time = document.createElement('time');
+        const now = new Date();
+        time.dateTime = now.toISOString();
+        time.textContent = clock(now);
+        const kind = document.createElement('span');
+        kind.className = 'entry__kind';
+        kind.textContent = role === 'user' ? 'Question' : 'Réponse';
+        margin.append(time, kind);
+
+        const body = document.createElement('div');
+        body.className = 'entry__body';
+        body.textContent = content;
+
+        item.append(margin, body);
         this.messagesTarget.append(item);
         this.#scroll();
 
         return item;
+    }
+
+    // first question: the home page gives way to the sheet, the question field becomes its last row
+    #leaveHome() {
+        if (!this.hasHomeTarget) {
+            return;
+        }
+        // the form lives in the home page until then: move it out before removing the home page
+        const form = this.formTarget;
+        form.classList.remove('composer--home');
+        this.sheetTarget.append(form);
+        this.homeTarget.remove();
+        this.sheetTarget.hidden = false;
+        this.element.classList.remove('chat--home');
+    }
+
+    #body(entry) {
+        return entry.querySelector('.entry__body');
+    }
+
+    // the references of the "Sources :" line, repeated in the margin
+    #showReferences(entry) {
+        const references = sources(this.#body(entry), this.#body(entry).querySelectorAll('mark.rule'));
+        entry.querySelector('.entry__refs')?.remove();
+        if (references.length === 0) {
+            return;
+        }
+        const list = document.createElement('ul');
+        list.className = 'entry__refs';
+        list.setAttribute('aria-label', 'Références citées');
+        references.slice(0, 6).forEach((reference) => {
+            const chip = document.createElement('li');
+            chip.textContent = reference;
+            list.append(chip);
+        });
+        entry.querySelector('.entry__margin').append(list);
     }
 
     /*
@@ -147,18 +222,19 @@ export default class extends Controller {
         panel.innerHTML = `
             <ol class="chat__steps"></ol>
             <p class="chat__current">
-                <span class="chat__spinner" aria-hidden="true"><span></span><span></span><span></span></span>
+                <time></time>
                 <span class="chat__label"></span>
                 <span class="chat__elapsed"></span>
             </p>
             <p class="chat__hint" hidden>La consultation du Livre des cas ou des annexes peut prendre une à deux minutes.</p>`;
-        answer.replaceChildren(panel);
+        this.#body(answer).replaceChildren(panel);
 
         const started = Date.now();
         this.progress = {
             panel,
             steps: panel.querySelector('.chat__steps'),
             label: panel.querySelector('.chat__label'),
+            time: panel.querySelector('.chat__current time'),
             elapsed: panel.querySelector('.chat__elapsed'),
             hint: panel.querySelector('.chat__hint'),
             timer: setInterval(() => {
@@ -182,10 +258,15 @@ export default class extends Controller {
         }
         if (previous) {
             const done = document.createElement('li');
-            done.textContent = previous.replace(/…$/, '');
+            const time = document.createElement('time');
+            time.textContent = this.progress.time.textContent;
+            const text = document.createElement('span');
+            text.textContent = previous.replace(/…$/, '');
+            done.append(time, text);
             this.progress.steps.append(done);
         }
         this.progress.label.textContent = label;
+        this.progress.time.textContent = clock(new Date(), true);
         this.#scroll();
     }
 
@@ -201,9 +282,10 @@ export default class extends Controller {
     #fail() {
         this.#stopProgress();
         const answer = this.#currentAnswer();
-        answer.textContent = 'Désolé, la réponse n’a pas pu être générée. Veuillez réessayer.';
-        answer.classList.remove('chat__message--pending');
-        answer.classList.add('chat__message--error');
+        this.#body(answer).textContent = 'La réponse n’a pas pu être générée. Reposez votre question ; si l’erreur persiste, rechargez la page.';
+        answer.querySelector('.entry__kind').textContent = 'Erreur';
+        answer.classList.remove('entry--pending');
+        answer.classList.add('entry--error');
         this.answer = null;
         this.#setBusy(false);
     }
@@ -217,6 +299,11 @@ export default class extends Controller {
     }
 
     #scroll() {
-        this.messagesTarget.lastElementChild?.scrollIntoView({ block: 'end' });
+        window.scrollTo({ top: document.documentElement.scrollHeight });
     }
+}
+
+// "14:32", as the margin of the sheet shows it
+function clock(date, seconds = false) {
+    return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) });
 }
