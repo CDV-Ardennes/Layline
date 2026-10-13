@@ -27,7 +27,7 @@ final class RcvDocumentLoader implements LoaderInterface
     public function load(?string $source = null, array $options = []): iterable
     {
         foreach ($this->corpus->cases() as $case) {
-            $content = \sprintf("%s\nRègles : %s\n\n%s", $case->reference(), implode(', ', $case->rules), $case->markdown);
+            $content = \sprintf("%s\nRègles : %s\n\n%s", $case->reference(), implode(', ', $case->rules), self::withoutImages($case->markdown));
 
             yield $this->document('cas:'.$case->number, $content, [
                 'type' => 'cas',
@@ -40,7 +40,7 @@ final class RcvDocumentLoader implements LoaderInterface
         }
 
         foreach ($this->corpus->annexSections() as $section) {
-            $content = $section->annexTitle."\n\n".$section->markdown;
+            $content = $section->annexTitle."\n\n".self::withoutImages($section->markdown);
 
             yield $this->document('annexe:'.$section->source.'#'.$section->anchor, $content, [
                 'type' => 'annexe',
@@ -51,6 +51,14 @@ final class RcvDocumentLoader implements LoaderInterface
                 'source' => $section->source,
             ]);
         }
+    }
+
+    /**
+     * Image URLs carry no meaning for embeddings nor full-text search.
+     */
+    private static function withoutImages(string $markdown): string
+    {
+        return trim((string) preg_replace('/^!\[[^\]]*\]\([^)]*\)\n*/m', '', $markdown));
     }
 
     /**

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\AI;
 
+use App\Infrastructure\Media\MediaUrls;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Cache\CacheInterface;
 
@@ -18,6 +19,10 @@ final class RcvPrompt
         #[Autowire('%kernel.project_dir%/data/rcv-2025-2028/md')]
         private readonly string $directory,
         private readonly CacheInterface $cache,
+        private readonly MediaUrls $media,
+        /** directory the image paths of the files are relative to, from data/ */
+        #[Autowire('rcv-2025-2028')]
+        private readonly string $mediaBase = 'rcv-2025-2028',
     ) {
     }
 
@@ -25,7 +30,7 @@ final class RcvPrompt
     {
         $files = $this->files();
         // the key changes with the files, so edits are picked up without clearing the cache
-        $key = 'rcv_prompt_'.md5(implode('|', array_map(static fn (string $file): string => $file.':'.filemtime($file), $files)));
+        $key = 'rcv_prompt_v2_'.md5(implode('|', array_map(static fn (string $file): string => $file.':'.filemtime($file), $files)));
 
         return $this->cache->get($key, fn (): string => $this->build($files));
     }
@@ -66,7 +71,7 @@ final class RcvPrompt
                 },
                 $markdown,
             );
-            $parts[] = trim($markdown);
+            $parts[] = trim($this->media->resolve($markdown, $this->mediaBase));
         }
 
         return implode("\n\n", $parts);

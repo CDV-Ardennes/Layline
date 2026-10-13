@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -19,7 +20,7 @@ final class RcvDocumentLoaderTest extends TestCase
      */
     private function load(): array
     {
-        return [...new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md'))->load()];
+        return [...new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load()];
     }
 
     public function testOneDocumentPerCaseAndPerAppendixRule(): void
@@ -43,6 +44,7 @@ final class RcvDocumentLoaderTest extends TestCase
         self::assertStringStartsWith('Quand un bateau ayant droit', $metadata['resume']);
         self::assertStringStartsWith("Cas 81\nRègles : Règle 18.2(a)(2), Règle 18.2(b)", $case->getContent());
         self::assertSame($case->getContent(), $metadata->getText(), 'full text is searchable');
+        self::assertStringNotContainsString('![', $case->getContent(), 'no image URL in what is embedded');
     }
 
     public function testAppendixDocumentsAreIntroducedByTheirAppendix(): void

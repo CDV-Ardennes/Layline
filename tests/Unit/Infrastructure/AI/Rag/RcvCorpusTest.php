@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -17,7 +18,7 @@ final class RcvCorpusTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->corpus = new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md');
+        $this->corpus = new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create());
     }
 
     public function testItReadsTheCasesByNumber(): void
@@ -30,7 +31,7 @@ final class RcvCorpusTest extends TestCase
         self::assertSame(['Règle 18.2(a)(2)', 'Règle 18.2(b)'], $case->rules);
         self::assertStringStartsWith('Quand un bateau ayant droit', $case->summary);
         self::assertStringStartsWith('# Cas 81', $case->markdown);
-        self::assertStringNotContainsString('![', $case->markdown);
+        self::assertStringContainsString('![Cas 81 – schéma](/media/livre-des-cas-ws-2025-2028/cas/images/cas-081-1.png)', $case->markdown);
         self::assertStringNotContainsString('page:', $case->markdown);
         self::assertNull($this->corpus->case(16));
     }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\RcvPrompt;
 use App\Infrastructure\AI\RcvPromptInputProcessor;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -19,7 +20,7 @@ final class RcvPromptInputProcessorTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->processor = new RcvPromptInputProcessor(new RcvPrompt(__DIR__.'/../../../Fixtures/rcv-md', new ArrayAdapter()));
+        $this->processor = new RcvPromptInputProcessor(new RcvPrompt(__DIR__.'/../../../Fixtures/rcv-md', new ArrayAdapter(), TestMediaUrls::create()));
     }
 
     public function testItProvidesTheRcvTemplateVariable(): void

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
@@ -24,7 +25,7 @@ final class RechercherToolTest extends TestCase
     {
         $vectorizer = new KeywordVectorizer();
         $store = new Store();
-        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md'))->load();
+        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load();
         $store->add($vectorizer->vectorize([...$documents]));
 
         $this->tool = new RechercherTool(new RcvSearch($store, $vectorizer));

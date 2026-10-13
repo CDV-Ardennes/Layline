@@ -15,3 +15,6 @@ ancres:
 > - **Cas 2** — Résumé du cas 2.
 
 > [!annexe] [Annexe B](annexe-b-regles-de-course-en-flotte-windsurf.md)
+
+> [!animation] RCV 18.2a Animations
+> - Bleu engagé à l’intérieur ![animation](animations/0a1b2c.gif)

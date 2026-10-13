@@ -24,6 +24,10 @@ reset: ## Reset (or create) the database
 reset-test: ## Reset (or create) the test database
 	@$(DOCKER_COMPOSE) exec php composer reset-test
 
+.PHONY: media-import
+media-import: ## Upload the images of data/ (RCV, case book) to the media storage (S3 / s3mock)
+	@$(DOCKER_COMPOSE) exec php bin/console app:media:import
+
 .PHONY: rag-index
 rag-index: ## (Re)index cases and appendices into pgvector (Mistral embeddings), then restart the worker
 	@$(DOCKER_COMPOSE) exec php bin/console ai:store:setup ai.store.postgres.rcv

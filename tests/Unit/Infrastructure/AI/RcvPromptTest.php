@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\RcvPrompt;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -15,7 +16,7 @@ final class RcvPromptTest extends TestCase
 
     public function testItConcatenatesTheCorePagesInOrderWithoutFrontMatter(): void
     {
-        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter())->content();
+        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter(), TestMediaUrls::create())->content();
 
         self::assertStringStartsWith('# Définitions {#rcv-definitions}', $content);
         self::assertLessThan(strpos($content, '# Chapitre 2'), strpos($content, '# Définitions'));
@@ -25,7 +26,7 @@ final class RcvPromptTest extends TestCase
 
     public function testItLeavesTheAppendicesOut(): void
     {
-        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter())->content();
+        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter(), TestMediaUrls::create())->content();
 
         self::assertStringNotContainsString('jamais dans le prompt', $content);
         self::assertStringContainsString('> [!annexe] [Annexe B]', $content);
@@ -33,17 +34,24 @@ final class RcvPromptTest extends TestCase
 
     public function testItReducesCaseCalloutsToTheirNumbers(): void
     {
-        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter())->content();
+        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter(), TestMediaUrls::create())->content();
 
         self::assertStringContainsString("> [!cas] Cas 59, 81\n", $content."\n");
         self::assertStringContainsString("> [!cas] Cas 2\n", $content);
         self::assertStringNotContainsString('Résumé du cas', $content);
     }
 
+    public function testImagesPointToTheMediaRoute(): void
+    {
+        $content = new RcvPrompt(self::FIXTURES, new ArrayAdapter(), TestMediaUrls::create())->content();
+
+        self::assertStringContainsString('![animation](/media/rcv-2025-2028/animations/0a1b2c.gif)', $content);
+    }
+
     public function testItIsCached(): void
     {
         $cache = new ArrayAdapter();
-        $prompt = new RcvPrompt(self::FIXTURES, $cache);
+        $prompt = new RcvPrompt(self::FIXTURES, $cache, TestMediaUrls::create());
 
         $first = $prompt->content();
 
@@ -56,6 +64,6 @@ final class RcvPromptTest extends TestCase
     {
         $this->expectException(\RuntimeException::class);
 
-        new RcvPrompt(sys_get_temp_dir().'/no-rcv-here', new ArrayAdapter())->content();
+        new RcvPrompt(sys_get_temp_dir().'/no-rcv-here', new ArrayAdapter(), TestMediaUrls::create())->content();
     }
 }

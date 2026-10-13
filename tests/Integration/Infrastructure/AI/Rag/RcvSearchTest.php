@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Infrastructure\AI\Rag;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
@@ -29,7 +30,7 @@ final class RcvSearchTest extends KernelTestCase
         $this->store->setup(['vector_size' => 1024, 'index_method' => 'hnsw', 'index_opclass' => 'vector_cosine_ops']);
 
         $vectorizer = new KeywordVectorizer();
-        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md'))->load();
+        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load();
         $this->store->add($vectorizer->vectorize([...$documents]));
 
         $this->search = new RcvSearch($this->store, $vectorizer);
@@ -44,7 +45,7 @@ final class RcvSearchTest extends KernelTestCase
     public function testIndexingTwiceDoesNotDuplicate(): void
     {
         $vectorizer = new KeywordVectorizer();
-        $this->store->add($vectorizer->vectorize([...new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md'))->load()]));
+        $this->store->add($vectorizer->vectorize([...new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load()]));
 
         self::assertSame(5, $this->store->count());
     }

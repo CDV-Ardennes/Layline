@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\AI\Rag;
 
+use App\Infrastructure\Media\MediaUrls;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
@@ -10,6 +11,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  */
 final class RcvCorpus
 {
+    /** directories the image paths of the files are relative to, from data/ (keys of the media storage) */
+    private const string CASES_MEDIA = 'livre-des-cas-ws-2025-2028/cas';
+    private const string RULES_MEDIA = 'rcv-2025-2028';
+
     /** @var array<int, CaseDocument>|null */
     private ?array $cases = null;
     /** @var list<AnnexSection>|null */
@@ -20,6 +25,7 @@ final class RcvCorpus
         private readonly string $casesDirectory,
         #[Autowire('%kernel.project_dir%/data/rcv-2025-2028/md')]
         private readonly string $rulesDirectory,
+        private readonly MediaUrls $media,
     ) {
     }
 
@@ -40,7 +46,8 @@ final class RcvCorpus
             }
             preg_match_all('/^  - "(.+)"$/m', $frontMatter, $rules);
             preg_match('/^> (.+)$/m', $body, $summary);
-            $markdown = trim((string) preg_replace('/^!\[[^\]]*\]\([^)]*\)\n*/m', '', $body));
+            // images stay, as URLs of the media route (case diagrams)
+            $markdown = trim($this->media->resolve($body, self::CASES_MEDIA));
 
             $this->cases[(int) $number[1]] = new CaseDocument((int) $number[1], $rules[1], $summary[1] ?? '', $markdown, basename($file));
         }
@@ -78,7 +85,8 @@ final class RcvCorpus
                 if (!preg_match('/^#{2,4} (.+) \{#([^}]+)\}$/m', $part, $heading)) {
                     continue;
                 }
-                $this->sections[] = new AnnexSection($annex, $title[1], $heading[1], $heading[2], trim($part), basename($file));
+                $markdown = trim($this->media->resolve($part, self::RULES_MEDIA));
+                $this->sections[] = new AnnexSection($annex, $title[1], $heading[1], $heading[2], $markdown, basename($file));
             }
         }
 

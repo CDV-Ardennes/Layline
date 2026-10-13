@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
+use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\LireAnnexeTool;
 use App\Infrastructure\AI\Rag\LireCasTool;
 use App\Infrastructure\AI\Rag\RcvCorpus;
@@ -19,7 +20,7 @@ final class ReadToolsTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->corpus = new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md');
+        $this->corpus = new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create());
     }
 
     public function testReadingACase(): void
