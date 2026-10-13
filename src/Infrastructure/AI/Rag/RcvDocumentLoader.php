@@ -9,16 +9,21 @@ use Symfony\AI\Store\Document\TextDocument;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Feeds the "rcv" indexer: one document per case, one document per appendix rule.
+ * Feeds the "rcv" indexer: one document per case, one document per appendix rule, one or more
+ * documents per section of the referee documents (long sections are split into parts).
  *
  * Ids are stable (UUID v5), so indexing again updates the documents instead of duplicating them.
  */
 final class RcvDocumentLoader implements LoaderInterface
 {
     private const string NAMESPACE = '2f1f0c4e-5d8a-4c3e-9a51-7b3d6e0a9c11';
+    /** words of a part of a long section: embeddings of a whole chapter say little */
+    private const int PART_WORDS = 450;
 
-    public function __construct(private readonly RcvCorpus $corpus)
-    {
+    public function __construct(
+        private readonly RcvCorpus $corpus,
+        private readonly DocumentCorpus $documents,
+    ) {
     }
 
     /**
@@ -51,6 +56,49 @@ final class RcvDocumentLoader implements LoaderInterface
                 'source' => $section->source,
             ]);
         }
+
+        foreach ($this->documents->sections() as $section) {
+            $context = implode("\n", [$section->documentTitle, ...$section->breadcrumb]);
+            foreach (self::parts(self::withoutImages($section->markdown)) as $i => $part) {
+                yield $this->document('document:'.$section->reference.'#'.$i, $context."\n\n".$part, [
+                    'type' => 'document',
+                    'reference' => $section->reference,
+                    'document' => $section->document,
+                    'titre' => $section->title,
+                    'statut' => $section->standing(),
+                    'roles' => $section->roles,
+                    'avertissement' => $section->warning,
+                    'partie' => $i + 1,
+                    'source' => $section->source,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * A long section cut at paragraphs into parts of about PART_WORDS words, each one starting with the
+     * section heading; none for a section without text.
+     *
+     * @return list<string>
+     */
+    private static function parts(string $markdown): array
+    {
+        [$heading, $body] = array_pad(explode("\n", $markdown, 2), 2, '');
+        if ('' === trim($body)) {
+            return []; // a chapter heading directly followed by its first section: nothing to search
+        }
+        $parts = [];
+        $current = '';
+        foreach (preg_split('/\n{2,}/', trim($body)) ?: [] as $paragraph) {
+            if ('' !== $current && preg_match_all('/\S+/', $current.' '.$paragraph) > self::PART_WORDS) {
+                $parts[] = $current;
+                $current = '';
+            }
+            $current = '' === $current ? $paragraph : $current."\n\n".$paragraph;
+        }
+        $parts[] = $current;
+
+        return array_map(static fn (string $part): string => trim($heading."\n\n".$part), $parts);
     }
 
     /**

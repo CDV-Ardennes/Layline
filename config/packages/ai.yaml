@@ -27,14 +27,18 @@ ai:
                     reasoning_effort: 'high'
             prompt:
                 file: '%kernel.project_dir%/config/prompt/referee.md'
-            # retrieval of cases and annexes (RAG), see src/Infrastructure/AI/Rag
+            # retrieval of cases, annexes and referee documents (RAG), see src/Infrastructure/AI/Rag,
+            # and race management computations, see src/Infrastructure/AI/RaceManagement
             tools:
                 - 'App\Infrastructure\AI\Rag\RechercherTool'
                 - 'App\Infrastructure\AI\Rag\LireCasTool'
                 - 'App\Infrastructure\AI\Rag\LireAnnexeTool'
-            max_tool_calls: 6
+                - 'App\Infrastructure\AI\Rag\LireDocumentTool'
+                - 'App\Infrastructure\AI\RaceManagement\TempsCibleTool'
+                - 'App\Infrastructure\AI\RaceManagement\EffetCourantTool'
+            max_tool_calls: 8
 
-    # Cases and annexes, embedded with mistral-embed (1024 dimensions) in pgvector.
+    # Cases, annexes and referee documents (data/divers/md), embedded with mistral-embed (1024 dimensions) in pgvector.
     # Fill: bin/console ai:store:setup ai.store.postgres.rcv && bin/console ai:store:index rcv
     store:
         postgres:

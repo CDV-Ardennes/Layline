@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
 use App\Tests\Double\TestMediaUrls;
+use App\Infrastructure\AI\Rag\DocumentCorpus;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
@@ -25,7 +26,10 @@ final class RechercherToolTest extends TestCase
     {
         $vectorizer = new KeywordVectorizer();
         $store = new Store();
-        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load();
+        $documents = new RcvDocumentLoader(
+            new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()),
+            new DocumentCorpus(DocumentCorpusTest::FIXTURES, TestMediaUrls::create()),
+        )->load();
         $store->add($vectorizer->vectorize([...$documents]));
 
         $this->tool = new RechercherTool(new RcvSearch($store, $vectorizer));
@@ -57,5 +61,41 @@ final class RechercherToolTest extends TestCase
     public function testAnUnknownTypeSearchesEverywhere(): void
     {
         self::assertStringContainsString('Cas 81', ($this->tool)('marque zone', 'n’importe quoi'));
+    }
+
+    public function testDocumentSectionsComeWithTheirStandingAndHowToReadThem(): void
+    {
+        $result = ($this->tool)('pavillon noir première procédure', 'document');
+
+        self::assertStringStartsWith('1. Directives CCA – Départ sous pavillon noir (Directive FFVoile, 2026-01)', $result);
+        self::assertStringContainsString('Lors d’une première procédure de départ', $result);
+        self::assertStringNotContainsString('{#', $result, 'the extract starts after the heading');
+        self::assertStringContainsString('→ lire_document("Directives CCA – Départ sous pavillon noir")', $result);
+    }
+
+    public function testOldDocumentsShowTheirWarning(): void
+    {
+        self::assertStringContainsString("\n   Avertissement : Texte de 2007", ($this->tool)('équipements de sécurité directeur de course', 'document'));
+    }
+
+    public function testPartsOfALongSectionAreListedOnce(): void
+    {
+        self::assertSame(1, substr_count(($this->tool)('témoin preuves instruction', 'document'), 'Manuel du juge F.4.9'.' – Témoins'));
+    }
+
+    public function testTheRoleKeepsOnlyDocumentsWrittenForIt(): void
+    {
+        $result = ($this->tool)('jury instruction vidéo témoins classements', 'document', 'comite-technique');
+
+        self::assertStringContainsString('Directives CCA', $result);
+        self::assertStringNotContainsString('Manuel du juge', $result);
+    }
+
+    public function testTheTypeKeepsOnlyCases(): void
+    {
+        $result = ($this->tool)('marque zone vent', 'cas');
+
+        self::assertStringNotContainsString('lire_document', $result);
+        self::assertStringNotContainsString('lire_annexe', $result);
     }
 }

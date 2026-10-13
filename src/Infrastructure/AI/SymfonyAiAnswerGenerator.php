@@ -65,10 +65,14 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
         return match ($call->getName()) {
             'lire_cas' => \sprintf('Lecture du cas %s…', $arguments['numero'] ?? ''),
             'lire_annexe' => \sprintf('Lecture de l’annexe %s…', $arguments['reference'] ?? ''),
+            'lire_document' => \sprintf('Lecture de %s…', $arguments['reference'] ?? 'un document'),
+            'temps_cible' => 'Calcul du temps de course…',
+            'effet_courant' => 'Calcul de l’effet du courant…',
             'rechercher' => match ($arguments['type'] ?? null) {
                 'cas' => 'Recherche dans le Livre des cas…',
                 'annexe' => 'Recherche dans les annexes…',
-                default => 'Recherche dans le Livre des cas et les annexes…',
+                'document' => 'Recherche dans les documents de l’arbitrage…',
+                default => 'Recherche dans les cas, les annexes et les documents…',
             },
             default => 'Recherche…',
         };

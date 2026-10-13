@@ -1,0 +1,41 @@
+classe;source;vent;pres;portant;largue
+ILCA 7;olympique;5-8;19;16;14.5
+ILCA 7;olympique;8-12;17;12;9.5
+ILCA 7;olympique;12-15;16;9;6
+ILCA 7;olympique;15+;16.5;7;5.5
+ILCA 6;olympique;5-8;21;17;15
+ILCA 6;olympique;8-12;18;12.5;10
+ILCA 6;olympique;12-15;16.5;9.5;6
+ILCA 6;olympique;15+;17;7;5.5
+470 Mixte;olympique;5-8;19;16;12
+470 Mixte;olympique;8-12;17;11;8
+470 Mixte;olympique;12-15;12.5;9;6
+470 Mixte;olympique;15+;11.5;8;6
+49er;olympique;5-8;15;10;8
+49er;olympique;8-12;12;7;5.5
+49er;olympique;12-15;9.5;5.5;4.5
+49er;olympique;15+;10;5.5;4
+49erFX;olympique;5-8;16;12;9
+49erFX;olympique;8-12;13;8;6.5
+49erFX;olympique;12-15;10.5;6.5;5.5
+49erFX;olympique;15+;10;6;4.5
+Nacra 17;olympique;5-8;12;6;
+Nacra 17;olympique;8-12;8.5;4.5;
+Nacra 17;olympique;12-15;7;3;
+Nacra 17;olympique;15+;7;3;
+420;jeunes;5-8;15;11;8
+420;jeunes;8-12;13;10;7
+420;jeunes;12-15;11;7.5;5
+420;jeunes;15+;10;6.5;5.5
+29er;jeunes;5-8;30;15;12
+29er;jeunes;8-12;15;7.5;8
+29er;jeunes;12-15;12;6;6
+29er;jeunes;15+;10;5;6
+ILCA 7 jeunes;jeunes;5-8;20;17;12
+ILCA 7 jeunes;jeunes;8-12;18.5;12;9
+ILCA 7 jeunes;jeunes;12-15;15.5;9.5;6.5
+ILCA 7 jeunes;jeunes;15+;14.5;8.5;6
+ILCA 6 jeunes;jeunes;5-8;22;18;13
+ILCA 6 jeunes;jeunes;8-12;20;14;10
+ILCA 6 jeunes;jeunes;12-15;16.5;9.5;7.5
+ILCA 6 jeunes;jeunes;15+;15.5;8.5;6.5

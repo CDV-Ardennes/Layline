@@ -108,6 +108,10 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
         yield 'appendix rule' => ['lire_annexe', ['reference' => 'C2.3'], 'Lecture de l’annexe C2.3…'];
         yield 'search in cases' => ['rechercher', ['requete' => 'marque', 'type' => 'cas'], 'Recherche dans le Livre des cas…'];
         yield 'search in appendices' => ['rechercher', ['requete' => 'windsurf', 'type' => 'annexe'], 'Recherche dans les annexes…'];
-        yield 'search everywhere' => ['rechercher', ['requete' => 'marque'], 'Recherche dans le Livre des cas et les annexes…'];
+        yield 'search in documents' => ['rechercher', ['requete' => 'vidéo', 'type' => 'document'], 'Recherche dans les documents de l’arbitrage…'];
+        yield 'search everywhere' => ['rechercher', ['requete' => 'marque'], 'Recherche dans les cas, les annexes et les documents…'];
+        yield 'document section' => ['lire_document', ['reference' => 'Manuel du juge F.4.8'], 'Lecture de Manuel du juge F.4.8…'];
+        yield 'target time' => ['temps_cible', ['classe' => 'ILCA 7'], 'Calcul du temps de course…'];
+        yield 'current' => ['effet_courant', ['vent_noeuds' => 12.0], 'Calcul de l’effet du courant…'];
     }
 }

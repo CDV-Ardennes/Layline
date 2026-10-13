@@ -4,10 +4,12 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Infrastructure\AI\Rag;
 
 use App\Tests\Double\TestMediaUrls;
+use App\Infrastructure\AI\Rag\DocumentCorpus;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
 use App\Tests\Double\KeywordVectorizer;
+use App\Tests\Unit\Infrastructure\AI\Rag\DocumentCorpusTest;
 use Symfony\AI\Store\ManagedStoreInterface;
 use Symfony\AI\Store\StoreInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -30,10 +32,17 @@ final class RcvSearchTest extends KernelTestCase
         $this->store->setup(['vector_size' => 1024, 'index_method' => 'hnsw', 'index_opclass' => 'vector_cosine_ops']);
 
         $vectorizer = new KeywordVectorizer();
-        $documents = new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load();
-        $this->store->add($vectorizer->vectorize([...$documents]));
+        $this->store->add($vectorizer->vectorize([...self::loader()->load()]));
 
         $this->search = new RcvSearch($this->store, $vectorizer);
+    }
+
+    private static function loader(): RcvDocumentLoader
+    {
+        return new RcvDocumentLoader(
+            new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()),
+            new DocumentCorpus(DocumentCorpusTest::FIXTURES, TestMediaUrls::create()),
+        );
     }
 
     protected function tearDown(): void
@@ -45,9 +54,9 @@ final class RcvSearchTest extends KernelTestCase
     public function testIndexingTwiceDoesNotDuplicate(): void
     {
         $vectorizer = new KeywordVectorizer();
-        $this->store->add($vectorizer->vectorize([...new RcvDocumentLoader(new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()))->load()]));
+        $this->store->add($vectorizer->vectorize([...self::loader()->load()]));
 
-        self::assertSame(5, $this->store->count());
+        self::assertSame(13, $this->store->count());
     }
 
     public function testItFindsByMeaningAndByExactWords(): void
@@ -68,5 +77,25 @@ final class RcvSearchTest extends KernelTestCase
             self::assertSame('cas', $metadata['type']);
         }
         self::assertNotEmpty($this->search->search('marque zone vent route', 'cas'));
+    }
+
+    public function testItFiltersDocumentsByRole(): void
+    {
+        $references = static fn (array $results): array => array_map(static fn ($metadata) => $metadata['reference'], $results);
+
+        $forJury = $references($this->search->search('jury instruction témoins classements vent', 'document', 10, 'jury'));
+        $forTechnicalCommittee = $references($this->search->search('jury instruction témoins classements vent', 'document', 10, 'comite-technique'));
+
+        self::assertContains('Manuel du juge F.4.9', $forJury);
+        self::assertNotContains('Manuel du juge F.4.9', $forTechnicalCommittee);
+        self::assertContains('Directives CCA – Vérifier les classements', $forTechnicalCommittee);
+    }
+
+    public function testARoleDoesNotHideCasesNorAppendices(): void
+    {
+        $types = array_map(static fn ($metadata) => $metadata['type'], $this->search->search('marque zone vent route', null, 10, 'comite-technique'));
+
+        self::assertContains('cas', $types);
+        self::assertNotContains('document', array_slice($types, 0, 1), 'documents for other roles are filtered out, not cases');
     }
 }

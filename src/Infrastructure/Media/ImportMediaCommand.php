@@ -17,7 +17,7 @@ use Symfony\Component\Finder\Finder;
 #[AsCommand('app:media:import', 'Upload the images of the RCV and of the case book to the media storage (S3)')]
 final class ImportMediaCommand
 {
-    public const array DIRECTORIES = ['rcv-2025-2028', 'livre-des-cas-ws-2025-2028/cas/images'];
+    public const array DIRECTORIES = ['rcv-2025-2028', 'livre-des-cas-ws-2025-2028/cas/images', 'divers/images'];
     private const string IMAGES = '/\.(png|jpe?g|gif|webp)$/i';
 
     public function __construct(
