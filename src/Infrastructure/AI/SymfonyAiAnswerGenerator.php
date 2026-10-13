@@ -68,6 +68,8 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
             'lire_document' => \sprintf('Lecture de %s…', $arguments['reference'] ?? 'un document'),
             'temps_cible' => 'Calcul du temps de course…',
             'effet_courant' => 'Calcul de l’effet du courant…',
+            'champs_modele' => \sprintf('Lecture du modèle %s…', $arguments['modele'] ?? ''),
+            'generer_modele' => \sprintf('Rédaction à partir du modèle %s…', $arguments['modele'] ?? ''),
             'rechercher' => match ($arguments['type'] ?? null) {
                 'cas' => 'Recherche dans le Livre des cas…',
                 'annexe' => 'Recherche dans les annexes…',

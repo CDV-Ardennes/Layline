@@ -15,6 +15,7 @@ final readonly class DocumentSection
      * @param string|null  $parent     reference of the parent section, null at the top of the document
      * @param list<string> $breadcrumb headings of the parent sections, outermost first
      * @param list<string> $roles      jury, comite-course, comite-technique
+     * @param string       $key        anchor of the heading without the document prefix: "F.4.8", "preambule"
      */
     public function __construct(
         public string $document,
@@ -32,6 +33,7 @@ final readonly class DocumentSection
         public string $date,
         public ?string $warning,
         public string $source,
+        public string $key,
     ) {
     }
 

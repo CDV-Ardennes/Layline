@@ -12,11 +12,24 @@ avertissement: ~
 ---
 # Instructions de course types 2025-2028 – Dériveurs, catamarans, quillards
 
+## En-tête {#ic-type-vl-entete}
+
+INSTRUCTIONS DE COURSE (IC)
+
+{{Nom de la compétition}}
+
+{{Dates complètes}}
+
+{{Lieu}}
+
+{{Autorité Organisatrice}}
+
+{{Grade}}
+
+> [!note-organisateur]
+> Modèle d’instructions de course (IC) de la FFVoile pour la voile légère (dériveurs, catamarans, quillards), mis à jour en juillet 2026, « version avec champs, à compléter ». Les valeurs entre `{{…}}` sont à compléter ou à choisir par l’organisateur ; les callouts « note-organisateur » sont des indications à l’organisateur, à effacer dans les IC publiées.
+
 ## Préambule {#ic-type-vl-preambule}
-
-Modèle d’instructions de course (IC) de la FFVoile pour la voile légère (dériveurs, catamarans, quillards), mis à jour en juillet 2026, « version avec champs, à compléter ». Les valeurs entre `{{…}}` sont à compléter ou à choisir par l’organisateur ; les callouts « note-organisateur » sont des indications à l’organisateur, à effacer dans les IC publiées.
-
-En-tête à compléter : {{Nom de la compétition}}, {{Dates complètes}}, {{Lieu}}, {{Autorité Organisatrice}}, {{Grade}}.
 
 La mention [NP] (No Protest) dans une règle des instructions de course (IC) signifie qu’un bateau ne peut pas réclamer contre un autre bateau pour avoir enfreint cette règle. Ceci modifie la RCV 60.1.
 
@@ -61,7 +74,12 @@ Des modifications à une instruction de course peuvent être faites sur l’eau 
 
 ### 3.1 Tableau officiel d’information {#ic-type-vl-3.1}
 
-Les avis aux concurrents seront affichés sur le tableau officiel d’information dont l’emplacement est {{emplacement}} ou mis en ligne à l’adresse {{URL complète}}.
+**Option 1** : Les avis aux concurrents seront affichés sur le tableau officiel d’information dont l’emplacement est {{emplacement}}.
+
+**Option 2** : Les avis aux concurrents seront mis en ligne sur le tableau officiel d’information à l’adresse {{URL complète}}.
+
+> [!note-organisateur]
+> Choisir l’une des options : emplacement du tableau officiel d’information ou mise en ligne (mettre l’URL complète).
 
 ## 4 Code de conduite [DP] [NP] {#ic-type-vl-4}
 
@@ -221,8 +239,9 @@ Pour {{nom des classes}}, la RCV 44.1 est modifiée de sorte que la pénalité d
 
 L’annexe P s’applique, modifiée comme suit :
 
-- 15.2.1 Pour {{nom des classes}}, la RCV P2.1 est modifiée de sorte que la pénalité de deux tours est remplacée par la pénalité d’un tour.
-- 15.2.2 La RCV P2.3 ne s’applique pas et la RCV P2.2 s’applique à toute pénalité après la première.
+**15.2.1** Pour {{nom des classes}}, la RCV P2.1 est modifiée de sorte que la pénalité de deux tours est remplacée par la pénalité d’un tour.
+
+**15.2.2** La RCV P2.3 ne s’applique pas et la RCV P2.2 s’applique à toute pénalité après la première.
 
 > [!note-organisateur]
 > Supprimer si non utilisé.
@@ -402,4 +421,26 @@ Les détritus peuvent être placés à bord des bateaux officiels ou accompagnat
 Des prix seront distribués {{description des prix}}.
 
 > [!note-organisateur]
-> Reprendre l’avis de course ; si différence, le signaler. Les IC se terminent par la liste des arbitres désignés (président du comité de course, président du comité technique, président du jury) et par les annexes ZONES DE COURSE et PARCOURS.
+> Reprendre l’avis de course ; si différence, le signaler.
+
+## Arbitres désignés {#ic-type-vl-arbitres}
+
+Président du comité de course : {{nom}}
+
+Président du comité technique : {{nom}}
+
+Président du jury : {{nom}}
+
+## Annexe ZONES DE COURSE {#ic-type-vl-zones}
+
+{{carte marine décrivant l’emplacement des zones de course et les zones qui sont des obstacles}}
+
+> [!note-organisateur]
+> Carte marine décrivant l’emplacement des zones de course. Préciser les zones qui sont des obstacles. Reprendre l’avis de course.
+
+## Annexe PARCOURS {#ic-type-vl-parcours}
+
+{{description des parcours}}
+
+> [!note-organisateur]
+> Description des parcours incluant les angles approximatifs entre les bords, l’ordre de passage des marques et leur côté requis.

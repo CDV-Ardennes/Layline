@@ -68,7 +68,7 @@ final class DocumentCorpus
 
             $parents = []; // level => [reference, heading]
             foreach (preg_split('/^(?=#{2,4} .+ \{#[^}]+\}$)/m', $body) ?: [] as $part) {
-                if (!preg_match('/^(#{2,4}) (.+) \{#[^}]+\}$/m', $part, $heading)) {
+                if (!preg_match('/^(#{2,4}) (.+) \{#([^}]+)\}$/m', $part, $heading)) {
                     continue; // title and text before the first section
                 }
                 $level = \strlen($heading[1]);
@@ -94,6 +94,7 @@ final class DocumentCorpus
                     (string) $meta['date'],
                     isset($meta['avertissement']) ? (string) $meta['avertissement'] : null,
                     basename($file),
+                    (string) preg_replace('/^'.preg_quote($meta['document'].'-', '/').'/', '', $heading[3]),
                 );
                 $parents[$level] = [$reference, $heading[2]];
             }
@@ -167,6 +168,20 @@ final class DocumentCorpus
         }
 
         return $documents;
+    }
+
+    /**
+     * Slug of a document named loosely: "IC type VL", "ic vl", "ic-type-vl".
+     */
+    public function document(string $name): ?string
+    {
+        foreach ($this->documentsMatching($name) as [$document, $rest]) {
+            if ('' === $rest) {
+                return $document;
+            }
+        }
+
+        return null;
     }
 
     /**

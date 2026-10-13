@@ -12,11 +12,24 @@ avertissement: ~
 ---
 # Avis de course type 2025-2028 – Dériveurs, quillards, catamarans
 
+## En-tête {#ac-type-vl-entete}
+
+AVIS DE COURSE
+
+{{nom complet de la compétition}}
+
+{{autorité organisatrice}}
+
+{{grade}}
+
+{{dates, du contrôle de l’équipement, de la jauge ou de la course d’entraînement jusqu’à la dernière course ou la cérémonie de clôture}}
+
+{{lieu : la ville ou le plan d’eau}}
+
+> [!note-organisateur]
+> Modèle d’avis de course (AC) de la FFVoile pour la voile légère (dériveurs, quillards, catamarans), version mise à jour en septembre 2025. Les valeurs entre `{{…}}` sont à compléter ou à choisir par l’organisateur ; les callouts « note-organisateur » sont des indications à l’organisateur, à effacer dans l’AC publié.
+
 ## Préambule {#ac-type-vl-preambule}
-
-Modèle d’avis de course (AC) de la FFVoile pour la voile légère (dériveurs, quillards, catamarans), version mise à jour en septembre 2025. Les valeurs entre `{{…}}` sont à compléter ou à choisir par l’organisateur ; les callouts « note-organisateur » sont des indications à l’organisateur, à effacer dans l’AC publié.
-
-En-tête à compléter : {{nom complet de la compétition}}, {{autorité organisatrice}}, {{grade}}, {{dates, du contrôle de l’équipement, de la jauge ou de la course d’entraînement jusqu’à la dernière course ou la cérémonie de clôture}}, {{lieu : la ville ou le plan d’eau}}.
 
 La mention [NP] dans une règle signifie qu’un bateau ne peut pas réclamer (No Protest) contre un autre bateau pour avoir enfreint cette règle. Cela modifie la RCV 60.1.
 
@@ -33,7 +46,7 @@ La FFVoile rappelle que les manifestations sportives sont avant tout un espace d
 
 A ce titre, il est demandé aux concurrents, aux concurrentes, aux accompagnateurs et aux accompagnatrices de se comporter en toutes circonstances, à terre comme sur l’eau, de façon courtoise et respectueuse indépendamment de l’origine, du genre ou de l’orientation sexuelle des autres participants et participantes.
 
-**Avertissement et sensibilisation plantes aquatiques (plans d’eau intérieurs)** – paragraphe optionnel :
+## Avertissement et sensibilisation plantes aquatiques (plans d’eau intérieurs) {#ac-type-vl-plantes}
 
 De plus en plus de plantes exotiques aquatiques sont transportées. Une fois installées dans nos milieux aquatiques, leur prolifération engendre des impacts sur nos pratiques, sur la biodiversité et sur la santé, n’y participez pas !
 
@@ -46,9 +59,9 @@ De plus en plus de plantes exotiques aquatiques sont transportées. Une fois ins
 
 ## 1 Règles {#ac-type-vl-1}
 
-La compétition est régie par les documents listés en 1.1 à 1.4.
-
 ### 1.1 Règles de Course à la Voile {#ac-type-vl-1.1}
+
+La compétition est régie par
 
 - les règles telles que définies dans Les Règles de Course à la Voile.
 
@@ -58,6 +71,7 @@ La compétition est régie par les documents listés en 1.1 à 1.4.
 
 > [!note-organisateur]
 > À utiliser en cas de besoin et si des inscriptions d’autres pays sont attendues. Sinon enlever.
+> L’annexe « Prescriptions of the Fédération Française de Voile (FFVoile) » (traduction anglaise des prescriptions fédérales, à supprimer en l’absence de concurrents non francophones attendus) n’est pas reproduite ici : voir le document des prescriptions de la FFVoile.
 
 ### 1.3 Règlements fédéraux {#ac-type-vl-1.3}
 
@@ -86,19 +100,23 @@ Quand la règle 20 s’applique, un bateau peut indiquer son besoin de place pou
 
 ### 1.7 Modifications de règles {#ac-type-vl-1.7}
 
-La RCV {{numéro}} est modifiée comme suit : {{règle modifiée}}.
+**Option 1** : La RCV {{numéro}} est modifiée comme suit : {{règle modifiée}}.
+
+**Option 2** : {{règle modifiée}} Ceci modifie la RCV {{numéro}}.
 
 > [!note-organisateur]
 > Un certain nombre de paragraphes dans l’AC modifient une règle dans un autre document, par exemple les RCV ou les règles de classe. Il vaut mieux les placer dans le paragraphe concerné de l’AC. Cependant, si certains ne trouvent pas leur place, listez-les ici.
-> La RCV 85.1 exige une référence spécifique à une règle modifiée. Le paragraphe de l’AC peut donc commencer par « La RCV <numéro> est modifiée comme suit : … » ou se terminer par « Ceci modifie la RCV <numéro> ». Regardez également les RCV 86 et 87 pour être sûr que le changement de règle est autorisé. Pour un changement de règle dans les RCV :
-> Option 1 : « La RCV <numéro> est modifiée comme suit : <règle modifiée>. »
-> Option 2 : « <règle modifiée>. Ceci modifie la RCV <numéro>. »
+> La RCV 85.1 exige une référence spécifique à une règle modifiée. Le paragraphe de l’AC peut donc commencer par « La RCV <numéro> est modifiée comme suit : … » ou il peut se terminer par « Ceci modifie la RCV <numéro> ». Il y a des exemples spécifiques dans ce guide. Regardez également les RCV 86 et 87 pour être sûr que le changement de règle est autorisé.
+> Pour un changement de règle dans les RCV, choisir l’une des options.
 
 ## 2 Instructions de course (IC) {#ac-type-vl-2}
 
 ### 2.1 Disponibilité des IC {#ac-type-vl-2.1}
 
 Les IC seront disponibles après {{heure}} le {{date}} à {{lieu}}.
+
+> [!note-organisateur]
+> Insérer l’heure, la date et le lieu.
 
 ### 2.2 Publication des IC {#ac-type-vl-2.2}
 
@@ -117,9 +135,12 @@ Le tableau officiel d’information en ligne est consultable à l’adresse {{UR
 
 [DP] [NP] {{Pendant qu’il est en course | À partir du premier signal d’avertissement jusqu’à la fin de la dernière course du jour}}, sauf en cas d’urgence, un bateau ne doit ni émettre ni recevoir de données vocales ou de données qui ne sont pas disponibles pour tous les bateaux.
 
+> [!note-organisateur]
+> Choisir.
+
 ## 4 Admissibilité et inscription {#ac-type-vl-4}
 
-Conformément à la RCV 76.1, les organisateurs refuseront ou annuleront l’inscription de tous concurrents de nationalité ou arborant la nationalité russe ou biélorusse et la participation de bateaux dont le propriétaire ou le gestionnaire est un individu ou une entité russe ou biélorusse.
+Conformément à la RCV 76.1, les organisateurs refuseront ou annuleront l’inscription de tous concurrents de nationalité ou arborant la nationalité Russes ou Biélorusses et la participation de bateaux dont le propriétaire ou le gestionnaire est un individu ou une entité Russe ou Biélorusse.
 
 ### 4.1 Bateaux admissibles {#ac-type-vl-4.1}
 
@@ -128,33 +149,51 @@ Conformément à la RCV 76.1, les organisateurs refuseront ou annuleront l’ins
 **Option 2** : La compétition est ouverte à tous les bateaux en intersérie {{dériveurs | quillards | catamarans}}, à l’exception des {{classes non admissibles}}.
 
 > [!note-organisateur]
-> Insérer la ou les classes et toutes les conditions d’admissibilité.
+> Choisir l’une des options. Insérer la ou les classes et toutes les conditions d’admissibilité.
 
 ### 4.2 Documents exigibles à l’inscription {#ac-type-vl-4.2}
 
+Documents exigibles à l’inscription :
+
 **4.2.1 Option grade 5** :
 
-- (a) Pour chaque concurrent majeur, être en possession d’une licence temporaire FFVoile ou Club FFVoile mention « compétition » ou « pratiquant ». Pour chaque concurrent mineur, être en possession d’une licence Club FFVoile mention « compétition » valide, ou d’une licence temporaire FFVoile ou d’une licence Club FFVoile mention « adhésion » ou « pratiquant » accompagnée de l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur.
-- (b) Pour chaque concurrent n’étant pas en possession d’une licence FFVoile, qu’il soit étranger ou de nationalité française résidant à l’étranger : un justificatif d’appartenance à une autorité nationale membre de World Sailing ; un justificatif d’assurance valide en responsabilité civile avec une couverture minimale de deux millions d’euros ; pour les mineurs, l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur.
-- (c) Une autorisation parentale pour tout concurrent mineur.
+- (a) Pour chaque concurrent majeur, être en possession d’une Licence temporaire FFVoile ou Club FFVoile mention « compétition » ou « pratiquant ».
+  Pour chaque concurrent mineur, être en possession :
+  - d’une licence Club FFVoile mention « compétition » valide,
+  - ou d’une licence temporaire FFVoile ou d’une licence Club FFVoile mention « adhésion » ou « pratiquant » accompagnée de l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur.
+- (b) Pour chaque concurrent n’étant pas en possession d’une Licence FFVoile, qu’il soit étranger ou de nationalité française résidant à l’étranger :
+  - un justificatif d’appartenance à une Autorité Nationale membre de World Sailing.
+  - un justificatif d’assurance valide en responsabilité civile avec une couverture minimale de deux millions d’Euros.
+  - pour les mineurs, l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur.
+- (c) une autorisation parentale pour tout concurrent mineur.
 
 **4.2.1 Option grade 4 et supérieurs** :
 
-- (a) Pour chaque concurrent, être en possession d’une licence Club FFVoile mention « compétition » valide, ou d’une licence temporaire ou Club FFVoile mention « adhésion » ou « pratiquant » accompagnée, pour les mineurs, de l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur et, pour les majeurs, d’un certificat médical de non-contre-indication à la pratique de la voile en compétition datant de moins d’un an.
-- (b) Pour chaque concurrent n’étant pas en possession d’une licence Club FFVoile, qu’il soit étranger ou de nationalité française résidant à l’étranger : un justificatif d’appartenance à une autorité nationale membre de World Sailing ; un justificatif d’assurance valide en responsabilité civile avec une couverture minimale de deux millions d’euros ; pour les mineurs, l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur ou, pour les majeurs, un certificat médical de non-contre-indication à la pratique de la voile en compétition datant de moins d’un an (rédigés en français ou en anglais).
+- (a) Pour chaque concurrent, être en possession :
+  - d’une licence Club FFVoile mention « compétition » valide,
+  - ou d’une licence temporaire ou Club FFVoile mention « adhésion » ou « pratiquant » accompagnée :
+    - pour les mineurs, de l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur ;
+    - pour les majeurs, d’un certificat médical de non-contre-indication à la pratique de la voile en compétition datant de moins d’un an.
+- (b) Pour chaque concurrent n’étant pas en possession d’une Licence Club FFVoile, qu’il soit étranger ou de nationalité française résidant à l’étranger :
+  - un justificatif d’appartenance à une Autorité Nationale membre de World Sailing.
+  - un justificatif d’assurance valide en responsabilité civile avec une couverture minimale de deux millions d’Euros.
+  - pour les mineurs, l’attestation du renseignement d’un questionnaire relatif à l’état de santé du sportif mineur ou, pour les majeurs, un certificat médical de non-contre-indication à la pratique de la voile en compétition datant de moins d’un an (rédigés en français ou en anglais).
 - (c) Une autorisation parentale pour tout concurrent mineur.
 
 **4.2.2 Pour le bateau** :
 
-- le certificat de jauge ou de rating valide quand une règle exige sa présentation ;
+- le certificat de jauge ou de rating valide quand une règle exige sa présentation.
 - si nécessaire, l’autorisation de port de publicité.
 
 > [!note-organisateur]
-> Enlever la partie non utilisée (grade 5 ou grade 4 et supérieurs). Attention : la licence temporaire n’est pas autorisée s’il y a délivrance d’un titre de champion (départemental, ligue, France…), ainsi que pour les sélectives correspondantes.
+> Choisir l’une des options : enlever la partie non utilisée (grade 5 ou grade 4 et supérieurs). Attention : la licence temporaire n’est pas autorisée s’il y a délivrance d’un titre de champion (départemental, ligue, France…), ainsi que pour les sélectives correspondantes.
 
 ### 4.3 Inscription par formulaire {#ac-type-vl-4.3}
 
 Les bateaux admissibles peuvent s’inscrire en remplissant le formulaire d’inscription et en l’envoyant, avec les droits requis, à {{adresse}} jusqu’au {{date}}.
+
+> [!note-organisateur]
+> Insérer l’adresse et la date de clôture des inscriptions.
 
 ### 4.4 Inscription en ligne {#ac-type-vl-4.4}
 
@@ -171,6 +210,9 @@ Pour être considéré comme inscrit à la compétition, un bateau doit s’acqu
 
 Les inscriptions tardives seront acceptées selon les conditions suivantes : {{conditions}}.
 
+> [!note-organisateur]
+> Insérer les conditions.
+
 ### 4.7 Nombre de bateaux {#ac-type-vl-4.7}
 
 Les restrictions suivantes sur le nombre de bateaux s’appliquent : {{restrictions}}.
@@ -186,12 +228,15 @@ Les droits sont les suivants :
 
 | Classe | Droits d’inscription jusqu’au {{date}} | Droits après le {{date}} |
 |---|---|---|
-| {{classe}} | {{montant}} | {{montant}} |
+| {{classe 1}} | {{montant}} | {{montant}} |
+
+> [!note-organisateur]
+> Insérer tous les droits requis pour courir.
 
 {{Sont inclus : description}}
 
 > [!note-organisateur]
-> Insérer tous les droits requis pour courir. Dans « description », inclure les points tels que les festivités comprises en cas de tarif unique les englobant.
+> Dans « description », inclure les points tels que les festivités comprises en cas de tarif unique les englobant.
 
 ### 5.2 Autres frais {#ac-type-vl-5.2}
 
@@ -213,6 +258,9 @@ Autres frais : {{description}} {{montant}}.
 
 [DP] [NP] L’autorité organisatrice peut fournir des dossards que les concurrents sont tenus de porter comme autorisé par le Code de Publicité de World Sailing.
 
+> [!note-organisateur]
+> Voir le Code de Publicité de World Sailing et le Règlement de Publicité de la FFVoile.
+
 ## 7 Séries qualificatives et séries finales {#ac-type-vl-7}
 
 La compétition {{peut consister | consistera}} en une série qualificative et une série finale.
@@ -224,11 +272,16 @@ La compétition {{peut consister | consistera}} en une série qualificative et u
 
 ### 8.1 Programme à terre {#ac-type-vl-8.1}
 
+Programme à terre :
+
 Confirmation d’inscription :
 
 | Date | De | À |
 |---|---|---|
 | {{date}} | {{heure}} | {{heure}} |
+
+> [!note-organisateur]
+> Insérer date et heures.
 
 Autre :
 
@@ -241,12 +294,16 @@ Autre :
 
 ### 8.2 Contrôles de l’équipement et jauge {#ac-type-vl-8.2}
 
-Contrôles de l’équipement et jauge : {{jour, date}}, de {{heure}} à {{heure}}.
+Contrôles de l’équipement et jauge :
+
+Jour et date {{jour, date}}, de {{heure}} à {{heure}}.
 
 > [!note-organisateur]
-> Utiliser un tableau le cas échéant, sinon supprimer.
+> Insérer le jour, la date et les heures, utiliser un tableau le cas échéant. Sinon supprimer.
 
 ### 8.3 Jours de course {#ac-type-vl-8.3}
+
+Jours de course :
 
 | Date | {{classe}} | {{classe}} |
 |---|---|---|
@@ -260,22 +317,31 @@ Contrôles de l’équipement et jauge : {{jour, date}}, de {{heure}} à {{heure
 
 ### 8.4 Nombre de courses {#ac-type-vl-8.4}
 
+Nombre de courses :
+
 | Classe | Courses par jour | Maximum par jour |
 |---|---|---|
+| {{classe}} | {{nombre}} | {{nombre}} |
 | {{classe}} | {{nombre}} | {{nombre}} |
 
 Une ou plusieurs courses supplémentaires peuvent être disputées si la classe est en retard sur le programme sans excéder le nombre de courses maximum par jour.
 
+> [!note-organisateur]
+> Insérer les classes et les nombres.
+
 ### 8.5 Heure du premier signal d’avertissement {#ac-type-vl-8.5}
 
 L’heure du signal d’avertissement {{de la course d’entraînement | de la première course [chaque jour]}} est prévue à {{heure}}.
+
+> [!note-organisateur]
+> Choisir. Insérer l’heure et utiliser un tableau le cas échéant.
 
 ### 8.6 Dernier signal d’avertissement {#ac-type-vl-8.6}
 
 Le dernier jour de course programmé, aucun signal d’avertissement ne sera fait après {{heure}}.
 
 > [!note-organisateur]
-> Il est utile pour les concurrents de connaître cette heure avant la compétition.
+> Il est utile pour les concurrents de connaître cette heure avant la compétition. Insérer l’heure.
 
 ## 9 Contrôle de l’équipement {#ac-type-vl-9}
 
@@ -310,7 +376,7 @@ L’équipement suivant {{peut être | sera}} contrôlé ou mesuré : {{liste}}.
 Les vêtements et l’équipement d’un concurrent ne doivent pas peser plus de {{nombre}} kilogrammes, comme autorisé par la RCV 50.1(b).
 
 > [!note-organisateur]
-> À utiliser quand un changement de ce poids est souhaité. Si rien de prévu, enlever cet article.
+> À utiliser quand un changement de ce poids est souhaité. Spécifier le nombre. Si rien de prévu, enlever cet article.
 
 ## 11 Lieu {#ac-type-vl-11}
 
@@ -319,14 +385,14 @@ Les vêtements et l’équipement d’un concurrent ne doivent pas peser plus de
 L’Annexe A fournit le plan du lieu de la compétition.
 
 > [!note-organisateur]
-> Fournir une carte ou un plan (parking, mise à l’eau, place au port, inscription… afin de faciliter l’arrivée des concurrents).
+> Fournir une carte ou un plan (voir Annexe A).
 
 ### 11.2 Zones de course {#ac-type-vl-11.2}
 
 L’Annexe B indique l’emplacement des zones de course.
 
 > [!note-organisateur]
-> Fournir une carte ou un plan (joindre si possible un extrait de carte).
+> Fournir une carte ou un plan (voir Annexe B).
 
 ## 12 Les parcours {#ac-type-vl-12}
 
@@ -340,7 +406,7 @@ Le parcours à effectuer sera le suivant : {{description}}.
 Pour la ou les classes {{noms}}, la RCV 44.1 est modifiée de sorte que la pénalité de deux tours est remplacée par la pénalité d’un tour.
 
 > [!note-organisateur]
-> Si rien de prévu, enlever cet article.
+> Insérer la ou les classes. Si rien de prévu, enlever cet article.
 
 ## 14 Classement {#ac-type-vl-14}
 
@@ -357,6 +423,9 @@ Le système de classement est le suivant : {{description}}.
 ### 14.2 Nombre de courses pour valider {#ac-type-vl-14.2}
 
 {{nombre}} courses validées sont nécessaires pour valider la compétition.
+
+> [!note-organisateur]
+> Insérer le nombre.
 
 ### 14.3 Courses retirées {#ac-type-vl-14.3}
 
@@ -393,12 +462,12 @@ La règle A5.3 s’applique.
 
 [DP] [NP] Les bateaux accompagnateurs doivent avoir à bord :
 
-- des gilets de sauvetage (mini 50N) portés en permanence par toutes les personnes à bord ;
-- une VHF ;
-- un couteau ;
-- une ancre et une ligne de mouillage adaptée ;
-- un bout de remorquage flottant de 10 mm de diamètre et de 15 m de long ;
-- un dispositif de coupe-circuit en cas de chute qui doit être connecté au pilote tant que le moteur est en marche.
+- Des gilets de sauvetage (mini 50N) portés en permanence par toutes les personnes à bord
+- Une VHF
+- Un couteau
+- Une ancre et une ligne de mouillage adaptée
+- Un bout de remorquage flottant de 10mm de diamètre et de 15m de long
+- Un dispositif de coupe circuit en cas de chute qui doit être connecté au pilote tant que le moteur est en marche.
 
 Les pilotes des bateaux accompagnateurs doivent se conformer à toute demande des arbitres ou des représentants de l’autorité organisatrice, particulièrement celles concernant l’assistance.
 
@@ -422,11 +491,11 @@ Les bateaux accompagnateurs doivent respecter les règles de navigation en vigue
 
 ### 18.1 Droit à l’image {#ac-type-vl-18.1}
 
-Droit à l’image et à l’apparence : en participant à cette compétition, le concurrent et ses représentants légaux autorisent l’AO, la FFVoile et leurs sponsors à utiliser gracieusement son image et son nom, à montrer à tout moment (pendant et après la compétition) des photos en mouvement ou statiques, des films ou enregistrements télévisuels, et autres reproductions de lui-même prises lors de la compétition, et ce sur tout support et pour toute utilisation liée à la promotion de leurs activités.
+Droit à l’image et à l’apparence : En participant à cette compétition, le concurrent et ses représentants légaux autorisent l’AO, la FFVoile et leurs sponsors à utiliser gracieusement son image et son nom, à montrer à tout moment (pendant et après la compétition) des photos en mouvement ou statiques, des films ou enregistrements télévisuels, et autres reproductions de lui-même prises lors de la compétition, et ce sur tout support et pour toute utilisation liée à la promotion de leurs activités.
 
 ### 18.2 Données personnelles {#ac-type-vl-18.2}
 
-Utilisation des données personnelles des participants : en participant à cette compétition, le concurrent et ses représentants légaux consentent et autorisent la FFVoile, ainsi que l’autorité organisatrice, à utiliser et stocker gracieusement leurs données personnelles pour une durée allant jusqu’à un an après la fin de la présente compétition. Il est précisé que les données sportives, notamment les résultats à la compétition susvisée, sont stockées pendant 30 ans à compter de la compétition. Elles sont uniquement destinées aux services fédéraux, aux organes déconcentrés (ligues et comités départementaux et club dans lequel la licence a été prise), et aux prestataires aux fins de dispense de nos services (prestataires techniques de gestion des données sportives). Conformément au Règlement Général sur la Protection des Données (RGPD), tout concurrent ayant communiqué des données personnelles à la FFVoile peut exercer son droit d’accès aux données le concernant, les faire rectifier et, selon les situations, les supprimer, les limiter, et s’y opposer, en contactant le délégué à la protection des données de la FFVoile ou par courrier au siège social de la Fédération Française de Voile en précisant que la demande est relative aux données personnelles.
+Utilisation des données personnelles des participants : En participant à cette compétition, le concurrent et ses représentants légaux consentent et autorisent la FFVoile, ainsi que l’autorité organisatrice à utiliser et stocker gracieusement leurs données personnelles pour une durée allant jusqu’à un an après la fin de la présente compétition. Il est précisé que les données sportives, notamment les résultats à la compétition susvisée, sont stockées pendant 30 ans à compter de la compétition. Elles sont uniquement destinées aux services fédéraux, aux organes déconcentrés (Ligues et Comités départementaux et club dans lequel la licence a été prise), et aux prestataires aux fins de dispense de nos services (prestataires techniques de gestion des données sportives). Conformément au Règlement Général sur la Protection des Données (RGPD), tout concurrent ayant communiqué des données personnelles à la FFVoile peut exercer son droit d’accès aux données le concernant, les faire rectifier et, selon les situations, les supprimer, les limiter, et s’y opposer, en contactant dpo@ffvoile.fr ou par courrier au siège social de la Fédération Française de Voile en précisant que la demande est relative aux données personnelles.
 
 ## 19 Établissement des risques {#ac-type-vl-19}
 
@@ -441,23 +510,18 @@ Les prix seront distribués comme suit : {{description}}.
 
 ## 21 Informations complémentaires {#ac-type-vl-21}
 
-Pour plus d’informations, contacter {{coordonnées}}.
+Pour plus d’informations, contacter {{description}}.
 
 > [!note-organisateur]
-> L’AC se termine par une annexe en anglais reprenant les prescriptions de la FFVoile (à supprimer en l’absence de concurrents non francophones attendus), l’Annexe A (plan du lieu de la régate) et l’Annexe B (zone de course).
+> Insérer les coordonnées nécessaires.
 
-## Version simplifiée 5C-5B {#ac-type-vl-simplifie}
+## Annexe A : Lieu de la régate {#ac-type-vl-annexe-a}
 
-La FFVoile publie aussi un « AC type simplifié 2025-2028 régates 5C-5B » pour la voile légère (version mars 2025). C’est un sous-ensemble de l’AC type VL : les clauses conservées gardent leur numéro (la numérotation reste liée aux IC types), les autres sont supprimées.
+{{plan du lieu de la régate}}
 
-Clauses conservées : préambule et prévention des incivilités, 1.1 à 1.5, 2.1, 2.2, 3.1, 3.2, 4 (avec 4.1 en deux options, 4.2.1 grade 5 seulement, 4.2.2, 4.3 à 4.6), 5.1, 5.2, 8.1, 8.3, 8.6, 9.1, 9.3, 9.5, 11.1, 11.2, 12, 13, 14.2, 14.3, 15.1, 15.2, 16, 18.1, 18.2, 19, 20, 21, annexes A et B.
+> [!note-organisateur]
+> Avec parking, mise à l’eau, place au port, inscription… afin de faciliter l’arrivée des concurrents.
 
-Clauses supprimées : 1.6 (signal de la règle 20), 1.7 (rédaction des modifications de règles), 4.7 (restrictions du nombre de bateaux), 6 (publicité), 7 (séries qualificatives et finales), 8.2 (contrôles de l’équipement), 8.4 (nombre de courses, fusionné dans le tableau 8.3), 8.5 (heure du signal d’avertissement, fusionnée dans le tableau 8.3), 9.2, 9.4, 10 (vêtements et équipement), 14.1 (système de classement), 14.4 (règle A5.3), 17 (emplacement), et l’annexe des prescriptions en anglais.
+## Annexe B : Zone de course {#ac-type-vl-annexe-b}
 
-Clauses modifiées :
-
-- 3.2 : la période est fixée à « pendant qu’il est en course » (pas de choix).
-- 4.2.1 : seule l’option grade 5 est donnée.
-- 8.3 : un seul tableau par date avec l’heure du 1er signal d’avertissement, le nombre de courses par jour et le maximum par jour.
-- 12 : le parcours est « {{parcours construit et/ou côtier}} ».
-- 14.3 : une seule formule à deux paliers : (a) moins de {{nombre}} courses validées, total des scores ; (b) {{nombre}} courses ou plus, total à l’exclusion du plus mauvais score.
+{{joindre si possible un extrait de carte}}

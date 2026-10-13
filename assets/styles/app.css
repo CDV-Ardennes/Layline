@@ -197,6 +197,29 @@ body {
     max-width: 16rem;
 }
 
+/* Copy / download bar of a drafted notice of race or sailing instructions (assets/markdown.js) */
+.chat__document-actions {
+    display: flex;
+    gap: .5rem;
+    margin: .5rem 0 .25rem;
+}
+
+.chat__document-actions button {
+    padding: .25rem .75rem;
+    border: 1px solid var(--accent);
+    border-radius: .5rem;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: .875rem;
+    cursor: pointer;
+}
+
+.chat__message--assistant pre:has(> code.language-markdown) {
+    max-height: 24rem;
+    white-space: pre-wrap;
+}
+
 /* Progress panel of a pending answer (assets/controllers/chat_controller.js) */
 .chat__progress {
     color: var(--muted);
