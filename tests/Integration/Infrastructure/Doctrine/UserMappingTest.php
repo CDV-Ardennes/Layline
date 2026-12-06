@@ -6,7 +6,6 @@ namespace App\Tests\Integration\Infrastructure\Doctrine;
 use App\Domain\Model\User;
 use App\Infrastructure\Doctrine\Type\EmailType;
 use App\Infrastructure\Doctrine\Type\UserIdType;
-use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaValidator;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -16,11 +15,14 @@ final class UserMappingTest extends KernelTestCase
     public function testCustomTypesAreRegistered(): void
     {
         self::bootKernel();
-        // The connection registers custom types when it is built
-        self::getContainer()->get(EntityManagerInterface::class)->getConnection();
+        // Custom types live in the connection's TypeProvider, not the global Type registry
+        $types = self::getContainer()->get(EntityManagerInterface::class)
+            ->getConnection()
+            ->getConfiguration()
+            ->getTypeProvider();
 
-        self::assertInstanceOf(UserIdType::class, Type::getType(UserIdType::NAME));
-        self::assertInstanceOf(EmailType::class, Type::getType(EmailType::NAME));
+        self::assertInstanceOf(UserIdType::class, $types->get(UserIdType::NAME));
+        self::assertInstanceOf(EmailType::class, $types->get(EmailType::NAME));
     }
 
     public function testUserIsMappedWithCustomTypes(): void
