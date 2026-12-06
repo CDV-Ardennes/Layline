@@ -1,5 +1,5 @@
 ---
-name: iArbitre
+name: Layline
 description: The race committee's sheet, as a rules assistant for sailing officials.
 colors:
   sheet-white: "#ffffff"
@@ -192,7 +192,7 @@ components:
     width: "60ch"
 ---
 
-# Design System: iArbitre
+# Design System: Layline
 
 ## Overview
 

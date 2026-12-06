@@ -19,7 +19,7 @@ OWN-WORLD: White sheet, form-blue (#123a6b header band, #2f6fb5 printed rules) o
 
 STORY: The referee sees at once this is a rules sheet, picks a role, taps a suggested question or types, watches tool steps logged with times in the margin, reads a ruling with its sources, keeps going on the next row.
 
-FIRST VIEWPORT: Blue band 72px: CDV logo slot, iArbitre + subtitle, date of sheet, "Nouvelle feuille". Below, a 1000px sheet: column heads "Heure · Réf." / "Question et décision", 120px margin column + entry column. Composer pinned as the last row, red Envoyer. Mobile: margin folds into a line above each entry.
+FIRST VIEWPORT: Blue band 72px: CDV logo slot, Layline + subtitle, date of sheet, "Nouvelle feuille". Below, a 1000px sheet: column heads "Heure · Réf." / "Question et décision", 120px margin column + entry column. Composer pinned as the last row, red Envoyer. Mobile: margin folds into a line above each entry.
 
 FORM: Feuille de course (race committee sheet), candidate 7 of 7, seed key 541513b5. Signature move: margin log — times and cited-rule chips beside each entry; progress steps logged with times, solid line done, dashed in progress.
 

@@ -22,7 +22,7 @@ Usage scenes, all confirmed:
 
 ## Purpose
 
-iArbitre is a French-language assistant that answers race officials' questions from the Racing Rules of Sailing (RCV 2025-2028), the World Sailing case book, FFVoile prescriptions and referee documents (judges manual, CCA directives, race management guides), citing its sources, and drafts AC/IC from the FFVoile templates.
+Layline is a French-language assistant that answers race officials' questions from the Racing Rules of Sailing (RCV 2025-2028), the World Sailing case book, FFVoile prescriptions and referee documents (judges manual, CCA directives, race management guides), citing its sources, and drafts AC/IC from the FFVoile templates.
 
 Mechanism: retrieval over the official texts (pgvector) plus tools that read exact rules, cases, annexes and document sections; the model must cite, never invent.
 
@@ -30,7 +30,7 @@ Mechanism: retrieval over the official texts (pgvector) plus tools that read exa
 
 - Provided by the Comité Départemental de Voile des Ardennes. Logo exists (not yet in the repository).
 - FFVoile-adjacent: should feel at home in the federation's world, without copying the FFVoile logo or claiming to be an official FFVoile product.
-- Name: iArbitre.
+- Name: Layline.
 
 ## Content and voice
 
