@@ -28,10 +28,7 @@
 {% block body %}
     {% set composer %}
         <form class="composer{{ conversation ? '' : ' composer--home' }}" data-chat-target="form" data-action="chat#ask">
-            <div class="composer__margin">
-                <label for="question" class="visually-hidden">Votre question</label>
-                <time data-chat-target="clock" aria-hidden="true">{{ 'now'|date('H:i', 'Europe/Paris') }}</time>
-            </div>
+            <label for="question" class="visually-hidden">Votre question</label>
             <div class="composer__row">
                 <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="2" required
                           placeholder="Posez votre question sur les règles de course…"
@@ -55,17 +52,15 @@
     >
         <header class="band">
             <a class="band__brand" href="{{ path('chat_new') }}">
-                <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="Comité Départemental de Voile des Ardennes" width="44" height="44">
-                <span>
-                    <span class="band__name">Layline</span>
-                    <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
-                </span>
+                <span class="band__name">Layline</span>
+                <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
             </a>
             <p class="band__date">Feuille du {{ (conversation ? conversation.createdAt : 'now')|date('d/m/Y', 'Europe/Paris') }}</p>
             <a class="band__new" href="{{ path('chat_new') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 Nouvelle<span class="band__long"> feuille</span>
             </a>
+            <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="CD Voile Ardennes" width="95" height="44">
         </header>
 
         {% if not conversation %}
@@ -95,15 +90,15 @@
                 </section>
 
                 <p class="home__note">Les réponses s’appuient sur les textes officiels, mais restent générées : vérifiez toujours la règle citée avant de décider.</p>
+
+                <footer class="colophon">
+                    <p>Comité Départemental de Voile des Ardennes</p>
+                    <a href="https://www.cdv-ardennes.fr">www.cdv-ardennes.fr</a>
+                </footer>
             </div>
         {% endif %}
 
         <div class="sheet" data-chat-target="sheet" {{ conversation ? '' : 'hidden' }}>
-            <div class="sheet__heads" aria-hidden="true">
-                <span>Heure · Réf.</span>
-                <span>Question et décision</span>
-            </div>
-
             <div class="sheet__scroll">
                 <ol class="sheet__entries" data-chat-target="messages" aria-live="polite" aria-label="Questions et réponses">
                     {% for message in conversation ? conversation.history : [] %}

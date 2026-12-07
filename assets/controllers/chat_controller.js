@@ -5,7 +5,7 @@ import { renderMarkdown, sources } from '../markdown.js';
  * Sends questions to the server and renders the answer streamed through Mercure.
  */
 export default class extends Controller {
-    static targets = ['messages', 'input', 'submit', 'clock', 'home', 'sheet', 'form'];
+    static targets = ['messages', 'input', 'submit', 'home', 'sheet', 'form'];
     static values = {
         hubUrl: String,
         startUrl: String,
@@ -27,17 +27,11 @@ export default class extends Controller {
         if (this.topicValue) {
             this.#subscribe(this.topicValue);
         }
-
-        // the composer is the next row of the sheet: it shows the time of the next entry
-        this.clockTimer = setInterval(() => {
-            this.clockTarget.textContent = clock(new Date());
-        }, 15000);
     }
 
     disconnect() {
         this.eventSource?.close();
         this.#stopProgress();
-        clearInterval(this.clockTimer);
     }
 
     submitOnEnter(event) {
@@ -47,7 +41,7 @@ export default class extends Controller {
         }
     }
 
-    // empty sheet: a suggested question is asked as is
+    // home page: a suggested question is asked as is
     suggest(event) {
         this.inputTarget.value = event.currentTarget.textContent.trim();
         this.element.querySelector('form').requestSubmit();
@@ -145,7 +139,7 @@ export default class extends Controller {
     }
 
     /*
-     * An entry of the sheet: margin (time, kind, cited references), then the question or the answer.
+     * An exchange entry: a line with time, kind and cited references, then the question or the answer.
      */
     #append(role, content) {
         const item = document.createElement('li');
@@ -174,7 +168,7 @@ export default class extends Controller {
         return item;
     }
 
-    // first question: the home page gives way to the sheet, the question field becomes its last row
+    // first question: the home page gives way to the conversation, the question field is pinned under it
     #leaveHome() {
         if (!this.hasHomeTarget) {
             return;
@@ -192,7 +186,7 @@ export default class extends Controller {
         return entry.querySelector('.entry__body');
     }
 
-    // the references of the "Sources :" line, repeated in the margin
+    // the references of the "Sources :" line, repeated as badges next to the time
     #showReferences(entry) {
         const references = sources(this.#body(entry), this.#body(entry).querySelectorAll('mark.rule'));
         entry.querySelector('.entry__refs')?.remove();
@@ -303,7 +297,7 @@ export default class extends Controller {
     }
 }
 
-// "14:32", as the margin of the sheet shows it
+// "14:32", as the entry line shows it
 function clock(date, seconds = false) {
     return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) });
 }

@@ -1,66 +1,73 @@
 ---
 name: Layline
-description: The race committee's sheet, as a rules assistant for sailing officials.
+description: A rules assistant for sailing officials, set like the CD Voile Ardennes course decks.
 colors:
-  sheet-white: "#ffffff"
-  graphite-ink: "#1d232b"
-  slate-muted: "#556173"
-  form-blue: "#123a6b"
-  band-ink: "#ffffff"
-  band-muted: "#c4d6ee"
-  printed-rule-blue: "#2f6fb5"
-  soft-rule: "#cbdaec"
-  chip-wash: "#e7eff9"
-  chip-ink: "#123a6b"
-  highlighter-yellow: "#fff0a3"
-  signal-red: "#c8201a"
-  signal-ink: "#ffffff"
-  focus-blue: "#2f6fb5"
-  night-sheet: "#0d1a2b"
-  night-ink: "#e7edf5"
-  night-muted: "#a2b2c7"
-  night-band: "#173f6e"
-  night-band-muted: "#9fb9da"
-  chalk-rule: "#4f84c8"
-  night-soft-rule: "#22395a"
-  night-chip: "#16304f"
-  night-chip-ink: "#cfe0f5"
-  night-highlighter: "#5a4a0a"
-  night-signal-red: "#d63a31"
-  night-focus: "#8fb8ec"
+  page-white: "#ffffff"
+  deck-ink: "#1d232b"
+  slate-muted: "#5d6878"
+  deck-navy: "#12417a"
+  navy-hover: "#0e3566"
+  navy-ink: "#ffffff"
+  deck-blue: "#1b5a9e"
+  sail-cyan: "#2e8fd6"
+  card-blue: "#e9f2fb"
+  card-edge: "#a9d2f0"
+  field-edge: "#5b8fc6"
+  line: "#d9e6f3"
+  alert-red: "#c52a2e"
+  alert-wash: "#fce9ea"
+  focus-blue: "#1b5a9e"
+  night-page: "#0b1f3d"
+  night-ink: "#e9f0f8"
+  night-muted: "#a7b8cf"
+  night-title: "#ffffff"
+  night-navy: "#1d5aa3"
+  night-navy-hover: "#2466b5"
+  night-blue: "#7cc2ec"
+  night-cyan: "#3ebeeb"
+  night-card: "#13325c"
+  night-card-edge: "#2b578c"
+  night-field-edge: "#4d7fb8"
+  night-line: "#1c3a63"
+  night-alert: "#f2827d"
+  night-alert-wash: "#3a1620"
+  night-focus: "#7cc2ec"
+  night-hero-muted: "#c7d9ef"
 typography:
   display:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 1.35rem + 2.2vw, 2.75rem)"
+    fontSize: "clamp(2.125rem, 1.4rem + 2.4vw, 3rem)"
     fontWeight: 700
-    lineHeight: 1.12
+    lineHeight: 1.1
     letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "1.375rem"
+  wordmark:
+    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 700
-    lineHeight: 1.15
-  title:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 700
-    lineHeight: 1.55
+    lineHeight: 1
+    letterSpacing: "0.005em"
   lede:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.55
+  question:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.5
+  title:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
-  body-small:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.55
-  question:
+    fontFeature: "\"tnum\" 1"
+  prompt:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
@@ -69,291 +76,322 @@ typography:
     fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 700
-  figure:
-    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 600
-    lineHeight: 1
-    fontFeature: "\"tnum\" 1"
-  column-head:
-    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "0.12em"
-  role-head:
-    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
+  body-small:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.12em"
-  margin-label:
-    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    letterSpacing: "0.1em"
-  ref-chip:
-    fontFamily: "Barlow Condensed, Atkinson Hyperlegible Next, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.55
+  meta:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.25
+    fontWeight: 400
+    lineHeight: 1.3
+  badge:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 700
+    lineHeight: 1.2
 rounded:
-  hairline: "2px"
-  chip: "3px"
-  control: "4px"
-  seal: "50%"
+  inline: "4px"
+  badge: "5px"
+  card: "8px"
 spacing:
   xs: "0.25rem"
   sm: "0.5rem"
-  md: "0.75rem"
-  lg: "1rem"
-  entry-inset: "1.75rem"
-  row: "3.5rem"
-  margin-column: "8.5rem"
+  md: "0.875rem"
+  lg: "1.25rem"
+  xl: "2rem"
+  touch: "2.75rem"
+  field: "3.5rem"
+  sail: "15rem"
+  measure: "44rem"
+  column: "52rem"
   sheet: "62.5rem"
 components:
   band:
-    backgroundColor: "{colors.form-blue}"
-    textColor: "{colors.band-ink}"
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-navy}"
+    padding: "0.625rem max(1rem, (100% - 62.5rem) / 2)"
     height: "4.5rem"
-  button-band:
-    backgroundColor: "{colors.form-blue}"
-    textColor: "{colors.band-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0 1rem 0 0.75rem"
-    height: "2.75rem"
+  logo-plate-night:
+    backgroundColor: "{colors.page-white}"
+    rounded: "{rounded.badge}"
+    padding: "0.25rem 0.5rem"
+    height: "3.125rem"
   button-send:
-    backgroundColor: "{colors.signal-red}"
-    textColor: "{colors.signal-ink}"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.deck-navy}"
+    textColor: "{colors.navy-ink}"
+    rounded: "{rounded.card}"
     padding: "0 1.375rem 0 1.125rem"
     height: "3.5rem"
+  button-send-hover:
+    backgroundColor: "{colors.navy-hover}"
+  button-send-home:
+    backgroundColor: "{colors.deck-navy}"
+    textColor: "{colors.navy-ink}"
+    rounded: "{rounded.card}"
+    padding: "0 1.75rem 0 1.5rem"
+    height: "4.5rem"
   button-outline:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.printed-rule-blue}"
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-navy}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.card}"
     padding: "0 1rem 0 0.75rem"
     height: "2.75rem"
   button-outline-hover:
-    backgroundColor: "{colors.chip-wash}"
+    backgroundColor: "{colors.card-blue}"
   input-composer:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.graphite-ink}"
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    padding: "0.75rem 0.875rem"
+    rounded: "{rounded.card}"
+    padding: "0.8125rem 1rem"
     height: "3.5rem"
-  chip-ref:
-    backgroundColor: "{colors.chip-wash}"
-    textColor: "{colors.chip-ink}"
-    typography: "{typography.ref-chip}"
-    rounded: "{rounded.chip}"
-    padding: "0.125rem 0.4375rem"
-  mark-rule:
-    backgroundColor: "{colors.highlighter-yellow}"
-    textColor: "{colors.graphite-ink}"
-    rounded: "{rounded.hairline}"
-    padding: "0 0.2em"
-  hero-home:
-    backgroundColor: "{colors.form-blue}"
-    textColor: "{colors.band-ink}"
-    typography: "{typography.display}"
-    padding: "clamp(2.5rem, 7vh, 4.5rem) max(1rem, (100% - 62.5rem) / 2) clamp(2.75rem, 7vh, 4.25rem)"
   input-composer-home:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.graphite-ink}"
-    typography: "{typography.lede}"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-ink}"
+    rounded: "{rounded.card}"
     padding: "1.125rem 1.25rem"
     height: "4.5rem"
-  button-send-home:
-    backgroundColor: "{colors.signal-red}"
-    textColor: "{colors.signal-ink}"
-    rounded: "{rounded.control}"
-    padding: "0 1.75rem 0 1.5rem"
-    height: "4.5rem"
-  role-head:
-    textColor: "{colors.printed-rule-blue}"
-    typography: "{typography.role-head}"
-    padding: "0 0 0.5rem"
-  question-row:
-    textColor: "{colors.graphite-ink}"
-    typography: "{typography.question}"
-    padding: "0.75rem 0.25rem 0.75rem 0"
+  hero-home:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-navy}"
+    typography: "{typography.display}"
+    padding: "clamp(3rem, 8vh, 5rem) max(1rem, (100% - 62.5rem) / 2) clamp(3rem, 7vh, 4.5rem) 17.5rem"
+  role-card:
+    backgroundColor: "{colors.card-blue}"
+    textColor: "{colors.deck-blue}"
+    typography: "{typography.title}"
+    rounded: "{rounded.card}"
+    padding: "1.125rem 1rem 0.5rem"
+  role-question:
+    textColor: "{colors.deck-ink}"
+    typography: "{typography.prompt}"
+    padding: "0.75rem 0.25rem"
     height: "3.5rem"
-  question-row-hover:
-    backgroundColor: "{colors.chip-wash}"
-    padding: "0.75rem 0.25rem 0.75rem 0.5rem"
-  note-caution:
+  role-question-hover:
+    padding: "0.75rem 0.25rem 0.75rem 0.625rem"
+  question-band:
+    backgroundColor: "{colors.deck-navy}"
+    textColor: "{colors.navy-ink}"
+    typography: "{typography.question}"
+    rounded: "{rounded.card}"
+    padding: "1.125rem 1.5rem"
+  badge-ref:
+    backgroundColor: "{colors.deck-navy}"
+    textColor: "{colors.navy-ink}"
+    typography: "{typography.badge}"
+    rounded: "{rounded.badge}"
+    padding: "0.1875rem 0.5rem"
+  mark-rule:
+    backgroundColor: "{colors.card-blue}"
+    textColor: "{colors.deck-blue}"
+    rounded: "{rounded.inline}"
+    padding: "0.05em 0.3em"
+  card-quote:
+    backgroundColor: "{colors.card-blue}"
+    textColor: "{colors.deck-ink}"
+    rounded: "{rounded.card}"
+    padding: "0.875rem 1.125rem"
+  table-head:
+    backgroundColor: "{colors.deck-navy}"
+    textColor: "{colors.navy-ink}"
+    typography: "{typography.button}"
+    padding: "0.5rem 0.875rem"
+  error-card:
+    backgroundColor: "{colors.alert-wash}"
+    textColor: "{colors.deck-ink}"
+    rounded: "{rounded.card}"
+    padding: "1rem 1.25rem"
+    width: "44rem"
+  colophon:
     textColor: "{colors.slate-muted}"
-    typography: "{typography.body-small}"
-    width: "60ch"
+    typography: "{typography.meta}"
+    padding: "1rem 0 1.5rem"
+  colophon-link:
+    textColor: "{colors.deck-blue}"
+    typography: "{typography.meta}"
 ---
 
 # Design System: Layline
 
 ## Overview
 
-**Creative North Star: "The Race Committee Sheet"**
+**Creative North Star: "The Course Deck"**
 
-Every screen is a printed form the committee fills in on the water: a white sheet, a form-blue header band, a margin column ruled in printed blue, and rows below waiting for the next entry. The conversation is not a stream of bubbles; it is a log. Each exchange is an entry with its time, its kind and its cited references in the margin, then the question or the ruling in the main column. Empty rows keep running down to the composer, which is simply the next blank row. Before the first question there is no sheet yet: the band continues into a drenched blue hero that asks the question, and the field moves down onto the sheet once it is asked.
+Layline is set like the course decks of the Comité Départemental de Voile des Ardennes: white slides, navy titles, the committee's logo in colour at the top right, pale blue cards, navy badges, and the sail curves of the cover cropped on the left edge. The home is the deck's cover slide: the sail curves, a navy heading, a grey lede, then the question field. The conversation is a run of exam slides: each question sits in a navy band, the answer follows on white, cited rules are boxed in pale blue like the deck's answer letters, and the references travel above each entry as navy badges like the deck's VHF channel badges.
 
-The system is built for officials reading in glare, on a phone in one hand, or at a jury desk with long rulings. Density is moderate and legibility is absolute: a hyperlegible text face at 17px, a condensed face reserved for figures and column heads, tabular numerals everywhere a time or reference appears. Colour is committed at page scale: form blue owns the band and the rules, and two small accents each have exactly one job. Depth comes from hairline seams, never shadows.
+The identity is borrowed, not invented. The palette is sampled from the deck, the logo is the committee's own artwork in colour, and the one face that is not the text face is the heavy slanted Barlow Condensed of the "Layline" wordmark, echoing the lettering of the logo beside it. Everything else is set in Atkinson Hyperlegible Next, chosen over the deck's Arial because the app is read in sunlight on the water, on a phone in one hand.
 
-Dark mode is the same sheet at night: a night-blue ground, chalk-blue rules, the band kept as form blue. The thesis rejects grey-ground rounded chat bubbles and a centred lone-accent chat layout.
+Density is calm: one centred column, generous padding, 17px body, 8px corners. Depth is flat: tonal cards and hairlines, no shadows. Dark mode is the deck's divider slides: a deep navy page lit by the sail blues, with the logo kept on a white plate.
 
 **Key Characteristics:**
-- One strict two-column grid (margin column + entry column) shared by column heads, entries and composer.
-- An empty page at "/" that is not yet a sheet: the band drenches down into a form-blue hero holding the question field, then four ruled role columns of suggested questions. The first question removes it and the field becomes the sheet's last row.
-- Form blue at page scale; signal red and highlighter yellow as single-purpose accents.
-- Atkinson Hyperlegible Next for words, Barlow Condensed for figures and column heads, tabular figures.
-- Hairline and 2px rules as the only structure; no shadows.
-- State shown as line form: solid line for a finished step, animated dashed line for the running one.
+- White pages and a white header; the colour logo sits on white at the right, "Layline" in navy at the left.
+- Navy for titles, question bands, the send button, reference badges and table heads; blue for card titles, links, rule boxes and list markers.
+- Pale blue cards (role cards, quotes, code, zebra rows, rule boxes) as the only containers.
+- The sail curves of the cover as the single decorative motif, cropped on the left edge of the home.
+- Atkinson Hyperlegible Next for every word; Barlow Condensed 700 italic for the wordmark alone.
+- Two radii: 8px for cards, bands, fields and buttons; 5px for badges and the logo plate.
+- Flat: no shadows anywhere.
 
 ## Colors
 
-A white form printed in two blues, with a red stamp and a yellow highlighter.
+The deck's two blues on white, a pale blue for every card, and red kept back for alerts.
 
 ### Primary
-- **Form Blue** (`form-blue`): the header band and its continuation as the drenched home hero, the margin column figures, and the browser theme colour. It is the identity colour and is used at page scale, not as a sprinkled accent.
-- **Printed Rule Blue** (`printed-rule-blue`): every structural rule (the margin column line, the 2px rules under the column heads and above the composer, table head rules), column head text, the role column heads with their 2px rule and the 1px rules between role columns, list markers, links, outline buttons, input strokes and the focus ring (`focus-blue` shares its value).
+- **Deck Navy** (`deck-navy`, 10.2:1 on white): the deck's title navy. Page and home titles, the question bands, the send button (hover `navy-hover`), reference badges, table head rows, the time in each entry line, outline button labels, and the browser theme colour.
+- **Deck Blue** (`deck-blue`, 7.0:1 on white, 6.2:1 on card blue): the deck's card-title blue. Role card titles, links (including the colophon address), the text of rule boxes, list markers, the arrows of suggested questions, the caret and the focus ring (`focus-blue` shares its value).
 
 ### Secondary
-- **Signal Red** (`signal-red`, on `signal-ink`): the send button and error text only.
+- **Alert Red** (`alert-red`, on `alert-wash`, 4.8:1): failures only. The "Erreur" kind label in bold red, over a pink error card holding the message in ink.
 
 ### Tertiary
-- **Highlighter Yellow** (`highlighter-yellow`): behind cited rule numbers inside rulings and as the text selection colour. Nothing else.
+- **Sail Cyan** (`sail-cyan`): decoration only, the marching dash of the running progress step. At 3.5:1 on white it never carries text.
 
 ### Neutral
-- **Sheet White** (`sheet-white`): the page ground and the ground behind sticky heads, entries and the composer so ruled rows never show through; the home question field sits on the band as a plain white field. Also the backing of diagrams and flag images in both schemes, because they are drawn on white.
-- **Graphite Ink** (`graphite-ink`): all body text and questions.
-- **Slate Muted** (`slate-muted`): placeholders, entry kind labels, the home caution note, the sources line, progress text.
-- **Soft Rule** (`soft-rule`): row seams between entries, empty ruled rows, table cell rules, image and code block borders.
-- **Chip Wash** (`chip-wash`, with `chip-ink`): reference chips in the margin, inline code, hover wash on outline buttons and suggested question rows, and the fade-in of a new entry.
-- **Band Muted** (`band-muted`): secondary text on the band (tagline, sheet date, the home coverage line) and the band button stroke; in dark it is also the 1.5px edge that keeps the home question field visible on the night band.
+- **Page White** (`page-white`): the page, the header, the composer ground, the outline buttons, the field grounds, and the backing of diagrams and flags in both schemes (they are drawn on white). Also the colour of the separators inside role cards.
+- **Deck Ink** (`deck-ink`, 15.8:1): running text, answers, suggested questions.
+- **Slate Muted** (`slate-muted`, 5.7:1): the lede, the tagline, the sheet date, the entry line, the sources line, the caution note, the colophon's committee name, placeholders and progress text.
+- **Card Blue** (`card-blue`): the deck's pale blue card. Role cards, quotes, code, zebra rows, rule boxes, hover of outline buttons.
+- **Card Edge** (`card-edge`, 1.6:1, decorative): the text selection ground (with `night-page` ink) and the scrollbar thumb. Never a meaningful edge.
+- **Field Edge** (`field-edge`, 3.4:1): the 1.5px stroke of fields and outline buttons; meets the 3:1 non-text contrast floor.
+- **Line** (`line`): 1px hairlines under the header, above the composer, above the sources line and the colophon, horizontal rules, image borders.
 
 ### Night scheme
-Under `prefers-color-scheme: dark` the same roles swap to `night-sheet`, `night-ink`, `night-muted`, `night-band`, `night-band-muted`, `chalk-rule` (rules and focus-adjacent strokes), `night-soft-rule`, `night-chip`, `night-chip-ink`, `night-highlighter`, `night-signal-red` and `night-focus`. Margin column figures switch to `night-chip-ink` in this scheme.
+Under `prefers-color-scheme: dark` the roles swap to `night-page`, `night-ink` (14.3:1), `night-muted` (8.1:1), `night-title` (titles turn white), `night-navy` (bands, badges, send; white on it 6.9:1) with `night-navy-hover`, `night-blue` (8.4:1 on the page, 6.6:1 on cards), `night-cyan`, `night-card`, `night-card-edge`, `night-field-edge` (4.0:1), `night-line`, `night-alert` on `night-alert-wash` (6.3:1) and `night-focus`. The home hero takes a Deck Navy ground, the deck's divider slide, with `night-hero-muted` for its lede (7.1:1) and Night Blue as its field edge (5.2:1).
 
 ### Named Rules
-**The Form-Blue Ownership Rule.** Blue is the page's structure, not a highlight: band, margin, rules, column heads. New surfaces carry the band and the printed rules before they add any other colour.
+**The Deck Palette Rule.** Every colour comes from the course deck. New surfaces use navy for what is asked or cited, blue for what is linked or labelled, pale blue for what is grouped; they do not add a hue.
 
-**The Signal Red Rule.** Red marks the one action that sends and the text of a failure. It never decorates, never labels, never fills a second button.
+**The Alert-Only Red Rule.** Red marks a failure and nothing else. No red button, no red accent, no red decoration.
 
-**The Highlighter Rule.** Yellow sits only behind a cited rule number (and the user's selection). If it marks anything else, it stops meaning "this is a rule reference".
+**The Cyan Is Paint Rule.** Sail Cyan (3.5:1) and Card Edge (1.6:1) are decorative. Neither ever sets text or the only edge of a control.
+
+**The Colour Logo Rule.** The CD Voile Ardennes logo is always in full colour on white: on the white header by day, on a white plate (5px corners) at night. It is never knocked out on navy; that version failed contrast. The FFVoile logo and partner logos are never used.
 
 ## Typography
 
 **Display Font:** Atkinson Hyperlegible Next (with system-ui, sans-serif), self-hosted variable 200-800, roman and italic
 **Body Font:** Atkinson Hyperlegible Next
-**Label/Mono Font:** Barlow Condensed 500/600 (with Atkinson Hyperlegible Next fallback), self-hosted
+**Wordmark Font:** Barlow Condensed 700 italic (with Atkinson Hyperlegible Next fallback), self-hosted, the "Layline" wordmark only
 
-**Character:** A text face designed for low-vision reading carries every word; a narrow, upright condensed face carries the figures and column heads the way a printed form does. The pairing reads as instrument plus handwriting-free paperwork.
+**Character:** One hyperlegible face carries every word at every size, in bold for titles and 600 for questions; the deck's Arial is replaced for sunlight legibility. The wordmark alone is heavy, condensed and slanted, like the lettering of the CD Voile logo it faces across the header.
 
 ### Hierarchy
-- **Display** (700, `clamp(2rem, 1.35rem + 2.2vw, 2.75rem)`, 1.12, -0.01em, balanced wrap, 24ch): the home heading only. It is the single type step above 28px and exists only on the empty page at "/".
-- **Lede** (400, 18px; 16px on phone): the home coverage line in band muted (40rem cap) and the text of the home question field (17px on phone).
-- **Headline** (700, 22px, 1.15; 20px on phone): the product name in the band.
-- **Title** (700, 18px, 1.55): the user's question in an entry, preserving line breaks.
-- **Body** (400, 17px, 1.55): rulings and all running text; prose blocks capped at 42rem. Markdown headings inside rulings stay at body size (h1 at 20px), bold, 1.3.
-- **Body small** (400, 15px): sources line, progress panel, document action labels, the home caution note.
-- **Question** (400, 16px, 1.45): suggested questions in the home role columns.
-- **Figure** (Barlow Condensed 600, 22px, 1, tabular; 18px on phone): entry and composer times in the margin.
-- **Column head** (Barlow Condensed 600, 14px, 0.12em, uppercase): the sheet's column heads; table heads use the same face at 15px, 0.06em.
-- **Role head** (Barlow Condensed 600, 15px, 1.2, 0.12em, uppercase, printed blue): the four role column heads on the home.
-- **Margin label** (Barlow Condensed 500, 13px, 0.1em, uppercase): the entry kind in the margin column.
-- **Ref chip** (Barlow Condensed 600, 14px, 1.25): cited references in the margin.
+- **Display** (700, `clamp(2.125rem, 1.4rem + 2.4vw, 3rem)`, 1.1, -0.01em, balanced, 22ch): the home heading, Deck Navy.
+- **Wordmark** (Barlow Condensed 700 italic, 30px, 1; 26px on phone): "Layline" in the header, Deck Navy.
+- **Lede** (400, 19px, 1.55; 16px on phone): the home coverage line in Slate Muted, 38rem cap.
+- **Question** (600, 18px, 1.5; 17px on phone): the question inside its navy band, line breaks preserved.
+- **Title** (700, 17px, 1.3): role card titles in Deck Blue; headings inside answers in Deck Navy (h2 19px, h1 22px), balanced.
+- **Body** (400, 17px, 1.55, tabular figures): answers and running text; prose blocks capped at the 44rem measure.
+- **Prompt** (400, 16px, 1.45): suggested questions in the role cards.
+- **Button** (700, 15px): outline buttons and table heads. The send button uses 700 at 17px (18px on the home).
+- **Body small** (400, 15px): the sources line, the caution note, the progress panel, the sheet date.
+- **Meta** (400, 14px, 1.3): the entry line (time in 700 Deck Navy, then "· Question", "· Réponse" or "· Erreur"), the tagline, the colophon.
+- **Badge** (700, 13px, 1.2): reference badges.
 
 ### Named Rules
-**The Two Hands Rule.** Words are set in Atkinson; numbers, times, references and column heads are set in Barlow Condensed with tabular figures. Never set prose in the condensed face, never set a time in the text face.
+**The One Face Rule.** Atkinson Hyperlegible Next sets every word. Barlow Condensed exists in one cut (700 italic) for one word, "Layline". Never set a title, figure or label in it.
 
-**The No Hero Rule.** Nothing exceeds 28px, with one deliberate exception: the home heading (display, up to 2.75rem), which lives only on the empty page at "/" and disappears with it on the first question. The sheet, entries, rulings and any other surface stay at or under 28px; this is a working document, read at arm's length in glare, and size goes to body legibility. A second exception is a new decision, not a precedent.
+**The No Kicker Rule.** No eyebrow or kicker label above a heading, even though the deck prints one above its titles. The entry line is metadata (time, kind, references), sentence case, never a section label.
 
 ## Layout
 
-The conversation page is a vertical stack: band, sticky column heads, scrolling entries, sticky composer. Content sits on a centred sheet 62.5rem wide (`spacing.sheet`); the gutter is `max(1rem, (100% - sheet) / 2)` and the band extends edge to edge with the same gutter so its contents align with the sheet.
+The page is a flex column: header, then either the home or the conversation. The header spans the viewport with a gutter of `max(1rem, (100% - 62.5rem) / 2)`, so its content aligns with a 62.5rem sheet: the wordmark over its tagline on the left, the sheet date and "Nouvelle feuille" next, the colour logo (2.75rem tall) at the right, a 1px line under it. On the home the date and the button are hidden.
 
-Every row inside the sheet uses one grid: an 8.5rem margin column (`spacing.margin-column`) and a fluid entry column. Column heads, entries and the composer all share it, so the margin rule runs unbroken from heads to composer. Below the last entry, empty ruled rows at a 3.5rem pitch (`spacing.row`) fill down to the composer.
+**Home (the cover slide).** The hero sets the sail curves (`houle.svg`, traced from the deck cover) 15rem wide at the top left edge, with no margin; its min-height (28.25rem) is the sail's height, and the text starts 2.5rem clear of it (padding-left 17.5rem). Heading, lede 2rem above the field, then the field and Envoyer in one 0.75rem-gapped row. Below, four role cards on a four-column grid inside the gutter, 1rem apart, 2.5rem below the hero. Each card spans four rows of one shared grid (title plus three questions) with `grid-template-rows: subgrid`, so the questions line up across cards. Then the caution note (60ch, 2rem margins) and the colophon pushed to the bottom: a 1px line, committee name and web address spread on one baseline.
 
-**Home (empty state at "/").** The sheet is hidden and the page is band, hero, role columns, note. The band drops its sheet date and "Nouvelle feuille" and runs straight into the hero, a full-bleed form-blue block padded `clamp(2.5rem, 7vh, 4.5rem)` above and `clamp(2.75rem, 7vh, 4.25rem)` below with the page gutter at the sides: heading, coverage line (2rem below it), then the question field and red Envoyer in one 0.75rem-gapped row. Below, the role columns sit on a four-column grid inside the gutter, 2.5rem from the hero; columns pad 1.25rem with the outer edges flush. Each role spans four rows of one shared grid (head plus three questions) through `grid-template-rows: subgrid`, so question rules line up across all four columns. The caution note closes the page, 60ch wide, 2.5rem above and 2rem below. The home is not a sheet row and does not use the margin grid; it is removed whole when the sheet appears.
+**Conversation (the exam slides).** One centred column of `column` (52rem) inside the gutter; prose, quotes, code, tables and error cards are capped at `measure` (44rem). Entries are 2rem apart (an answer 1.25rem below its question). The composer is sticky at the bottom with a 1px top line, its row capped at the same 52rem column.
 
-Rhythm: margin cells pad 1.125rem 1rem; entry bodies pad 1rem 1.75rem 1.25rem (`spacing.entry-inset` is the standard indent from the margin rule). Markdown blocks space at 0.75rem; small gaps at 0.25-0.5rem.
+Rhythm: answer blocks space at 0.875rem; headings 1.625rem above, 0.5rem below; small gaps 0.25-0.5rem. Touch targets are 2.75rem minimum; the send button, the field and suggested questions are 3.5rem.
 
-Phone (max-width 45rem): the gutter drops to 0, column heads and the ruled background disappear, and the margin column folds into a wrapping line above each entry (time, kind, chips in a row). The composer label/time is visually hidden and the send button collapses to its arrow (also on the home). On the home the hero pads 2rem 1rem 2.25rem, the coverage line drops to 16px, the field to 4rem and 17px, and the role columns stack into one column 1rem from the edges, each head 2rem below the previous column. The band shrinks to 3.75rem and drops the tagline and date. Composer bottom padding respects the safe-area inset. Touch targets stay at 44px (2.75rem) minimum; the send button, composer and suggested questions use 56px.
+Tablet (max-width 64rem): role cards fold to two by two, the second pair 1rem below.
 
-Tablet (max-width 64rem): the home role columns fold to two by two; the second-row heads gain 2rem above, and the column rule runs only between the pair.
-
-The direction contract specified a 120px margin column; the build ships 136px (8.5rem) to fit the figures and chips. The build is normative.
+Phone (max-width 45rem): the gutter drops to 0 and content sits 1rem from the edges. The header shrinks to 3.75rem, the logo to 2.25rem, the wordmark to 26px; the tagline, date and the word "feuille" drop. The hero pads 2rem 1rem 2.25rem 4.25rem and the sail slides left so only a 3rem sliver shows on the edge. Role cards stack to one column, 1rem apart. The send button keeps only its arrow (the label stays for screen readers). Composer and colophon bottom padding respect the safe-area inset.
 
 ### Named Rules
-**The One Grid Rule.** Any new row on the sheet uses the margin-column + entry-column grid. Metadata (time, kind, references, step) belongs in the margin; content belongs in the entry column. The home is not a row of the sheet; it stands before the sheet exists and leaves no trace on it.
+**The Single Column Rule.** The conversation is one centred column, read top to bottom like a slide. Metadata goes on the entry line above the content, not in a side column.
 
 ## Elevation & Depth
 
-The system is flat. There are no shadows anywhere. Structure and layering come from rules: a 1px printed-blue margin line, 1px soft-rule seams between rows, 2px printed-blue rules under the sticky column heads and above the sticky composer. Sticky layers separate from scrolling content by an opaque sheet-white ground plus their 2px rule, not by elevation. The home hero is a flat drench of form blue continuing the band; it meets the white page at its edge, with no shadow or gradient. The only tonal shift is the chip wash, used for hover and for the brief fade-in of a new entry.
+The system is flat. There are no shadows. Grouping comes from tonal cards (Card Blue on white, Night Card on the night page) and separation from 1px Line hairlines. The sticky composer separates from the scrolling answers by an opaque white ground and its top hairline. The only motion of depth is a new entry rising 0.5rem from 40% opacity over 0.5s.
 
 ### Named Rules
-**The Hairline Seam Rule.** If something needs separating, draw a rule. 1px for seams, 2px for the edges of fixed regions. No box-shadow, no blur, no lifted cards.
+**The Flat Slide Rule.** If something needs grouping, give it a pale blue card; if it needs separating, draw a 1px line. No box-shadow, no blur, no lifted card.
 
 ## Shapes
 
-Square and form-like. Controls and framed blocks use a slight 4px corner (`rounded.control`): buttons, the composer field, the home question field, code blocks, images. Reference chips and inline code use 3px, the rule highlight 2px. The only full curve is the circular logo seal in the band (`rounded.seal`). Borders are 1.5px on interactive outlines (band button, outline buttons, composer field; the home field carries no stroke on the light band and a 1.5px band-muted edge in dark) and 1px or 2px on structural rules. There are no cards: entries are rows of the sheet, separated by seams.
+Softly squared, like the deck's cards. One radius (8px, `rounded.card`) for every block and control: role cards, question bands, quotes, code blocks, tables, images, error cards, fields and buttons. Badges and the night logo plate use 5px (`rounded.badge`); inline code and rule boxes 4px (`rounded.inline`). No pills, no circles. Strokes are 1.5px on interactive outlines (fields, outline buttons) and 1px on hairlines; inside role cards the questions are separated by 1.5px page-coloured lines, as the deck separates its card rows in white. The only curves are the sail's own artwork.
 
 ## Components
 
 ### Buttons
-Plain, firm, and labelled; icon plus text, 2.75rem minimum height.
-- **Shape:** gently squared corners (4px).
-- **Send (primary):** signal red fill, white arrow and "Envoyer" label, 3.5rem tall, stretches to the composer's height; hover brightens by 10%. On phone, the label is visually hidden and only the arrow shows.
-- **Band button ("Nouvelle feuille"):** transparent on form blue, 1.5px band-muted stroke, bold 15px label with a plus icon; hover turns the stroke white and washes the fill white at 10%.
-- **Outline (document actions "Copier" / "Télécharger"):** sheet-white fill, 1.5px printed-blue stroke and label; hover fills with chip wash.
+Firm and labelled: an icon (1.25rem stroked SVG, 1.75 stroke) plus text.
+- **Shape:** 8px corners.
+- **Send (primary, "Envoyer"):** Deck Navy fill, white arrow and label, 700 17px, stretches to the field height (max 3.5rem; full 4.5rem with 18px text on the home). Hover darkens to Navy Hover. Phone: arrow only. At night on the navy home hero it turns white with a Deck Navy label (10.2:1), like the divider slides' white number box, so the control keeps its edge; hover Card Wash.
+- **Outline ("Nouvelle feuille", "Copier", "Télécharger (.md)"):** white ground, 1.5px Field Edge stroke, Deck Navy 700 15px label, 2.75rem tall; hover fills Card Blue.
 - **Disabled:** 55% opacity with a wait cursor while an answer runs.
-- **Motion:** colour and stroke transitions at 0.2s on the `cubic-bezier(.16, 1, .3, 1)` ease-out.
+- **Motion:** background transitions at 0.2s on `cubic-bezier(.16, 1, .3, 1)`.
 
-### Chips
-- **Reference chips:** chip wash ground, chip ink text in Barlow Condensed 600 14px, 3px corners, stacked vertically in the margin column (wrapping in a row on phone). They hold cited rule and document references only.
+### Badges
+- **Reference badges:** Deck Navy ground, white 700 13px, 5px corners, padded 0.1875rem 0.5rem, wrapping in a row after the entry's time and kind. Up to six, drawn from the answer's "Sources :" line and its rule boxes. They hold cited references only.
+
+### Cards / Containers
+- **Corner Style:** 8px.
+- **Background:** Card Blue; Alert Wash for errors.
+- **Shadow Strategy:** none (see Elevation & Depth).
+- **Border:** none; cards are tonal.
+- **Internal Padding:** 0.875rem to 1.25rem.
 
 ### Inputs / Fields
-- **Composer:** 1.5px printed-blue stroke, sheet-white ground, 4px corners, body type, grows with content from 3.5rem to 12rem (`field-sizing: content`). Placeholder in slate muted.
-- **Focus:** the global 2px focus-blue outline, offset 0 on the composer and 2px elsewhere; on the band the outline turns white.
+- **Composer:** white ground, 1.5px Field Edge stroke, 8px corners, body type, grows from 3.5rem to 12rem (`field-sizing: content`); placeholder in Slate Muted.
+- **Home field:** same field at 4.5rem, 400 18px, padded 1.125rem 1.25rem (4rem and 17px on phone).
+- **Focus:** the global 2px Focus Blue outline, offset 2px (1px on the composer field).
 
-### Home (empty state at "/")
-- **Hero:** the band continued as a drenched form-blue block, band ink text, focus ring in white. Holds the display heading ("Une question de règle, de procédure ou de rédaction ?"), the lede coverage line in band muted, and the home composer. Band date and "Nouvelle feuille" are hidden while the home shows.
-- **Home composer:** the same form as the sheet composer, borderless on the band: a white field 4.5rem tall, 1.125rem text, padded 1.125rem 1.25rem, 4px corners; its margin cell (label, time) visually hidden. The red Envoyer stretches to the field height, 1.125rem, padded 0 1.75rem 0 1.5rem. In dark the field takes the night-sheet ground with a 1.5px night-band-muted edge so it never dissolves into the night band. Phone: 4rem field at 17px, arrow-only send.
-- **Role columns:** four columns (Jury, Comité de course, Comité technique, Organisateur), each a role head over three suggested questions. The head is Barlow Condensed 600 15px uppercase in printed blue on a 2px printed-blue rule; columns are separated by 1px printed-blue rules; rows align across columns via subgrid.
-- **Caution note:** one line of body small (15px) in slate muted, 60ch, reminding that rulings are generated and the cited rule must be checked.
-- **Hand-off:** on the first question the field leaves the hero and is appended to the sheet as its last row (losing the home variant), the home is removed, the sheet is revealed and the band regains its date and "Nouvelle feuille". The field is moved, never duplicated.
+### Navigation
+- **Header:** white, 4.5rem, 1px Line under it. "Layline" in the wordmark style over the tagline "Assistant des arbitres de voile · RCV 2025-2028" (14px, Slate Muted); the whole brand links to a new conversation. The colour logo closes the row on the right; at night it sits on a white plate 3.125rem tall. The favicon is the logo's sail alone.
 
-### Suggested question rows
-The column variant of the question row, the only one that ships: full column width, 3.5rem minimum, 16px/1.45 text padded 0.75rem 0.25rem 0.75rem 0, separated by soft-rule seams, with a printed-blue arrow aligned to the first line. On hover the row washes with chip wash and its text slides in 0.5rem (0.25s ease-out). Tapping asks the question as is.
+### Question band (signature)
+The deck's exam question: Deck Navy band, 8px corners, white 600 18px text, padded 1.125rem 1.5rem (1rem 1.125rem on phone), full column width, line breaks preserved.
 
-### Margin log (signature)
-Each entry's margin cell carries its time (figure style, form blue; night-chip-ink in dark), its kind (margin label style, slate muted) and its reference chips. A new entry fades in from chip wash over 1.6s.
+### Entry line (signature)
+Above every question and answer: the time (700, Deck Navy), a centred dot, the kind ("Question", "Réponse", "Erreur" in bold Alert Red), then the reference badges, all 14px Slate Muted, wrapping, 0.625rem above the body.
 
-### Progress log (signature)
-While tools run, steps are logged as a four-column grid: a line marker, the step's time (Barlow Condensed 500 16px, tabular), the label, the elapsed time. A finished step has a solid 2px printed-blue line; the running step is bold ink with a dashed line that marches continuously. Under reduced motion the march and the entry fade are removed.
+### Answers
+Markdown on white, prose capped at 44rem. Headings in Deck Navy; Deck Blue bold list markers; Deck Blue links underlined at 0.2em. Cited rules ("règle 18.2(b)", "RCV 61.1", "Annexe M") are boxed: Card Blue ground, Deck Blue bold text, 4px corners. Quotes and code are pale blue cards. Tables have a Deck Navy head row with white 700 15px, Card Blue on every other body row, 8px corners, horizontal scroll when wide. Images (diagrams, flags) sit on white with a 1px Line border and 8px corners, capped at 22rem tall (race-signal flags at 16rem wide). The closing "Sources :" line is a slide footer: 15px Slate Muted above a 1px Line, 1.25rem below the answer. A drafted notice of race or sailing instructions carries outline "Copier" and "Télécharger (.md)" buttons above its block.
 
-### Rulings
-Markdown inside entries: printed-blue list markers and links, blockquotes with a 1px printed-blue left rule, tables with Barlow Condensed uppercase heads on a 2px blue rule and soft-rule cell seams, cited rule numbers on the highlighter, and a closing "Sources :" line in slate muted 15px above a soft-rule seam. Images (diagrams, flags) sit on white with a soft-rule border and 4px corners, capped at 22rem tall; race-signal flags cap at 16rem wide.
+### Error card
+Alert Wash ground, 8px corners, padded 1rem 1.25rem, capped at 44rem; the entry line's kind reads "Erreur" in bold Alert Red.
+
+### Progress panel
+While tools run, steps are logged as a grid: a 1.5rem line marker, the time, the label, the elapsed time, 15px Slate Muted. A finished step has a solid 2px Deck Blue line; the running step is bold ink with a Sail Cyan dash that marches (1s linear). Under reduced motion the march and the entry rise are removed.
+
+### Home
+- **Hero:** the cover slide. The sail curves cropped on the left edge (decorative background, never an image with content), Deck Navy display heading, Slate Muted lede, then the home field and Envoyer. At night the hero is a Deck Navy slab with lighter lede, Night Blue field edge and a white Envoyer.
+- **Role cards:** four Card Blue cards (Jury, Comité de course, Comité technique, Organisateur), each a Deck Blue title over three suggested questions in ink with a Deck Blue arrow, separated by 1.5px page-coloured lines, rows aligned across cards by subgrid. Hover washes the row white at 65% (6% at night) and slides its text in 0.375rem (0.25s). Tapping asks the question as is.
+- **Caution note:** one 15px Slate Muted line, 60ch, reminding that answers are generated and the cited rule must be checked.
+- **Colophon:** the slide footer. 1px Line on top; "Comité Départemental de Voile des Ardennes" in Slate Muted 14px, "www.cdv-ardennes.fr" in Deck Blue, underlined on hover. Stacks on phone.
+- **Hand-off:** on the first question the home field is moved (never duplicated) under the conversation as the sticky composer, and the home is removed.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every new row on the margin-column + entry-column grid (8.5rem margin, 1.75rem entry indent).
-- **Do** set times, references and column heads in Barlow Condensed with tabular figures.
-- **Do** separate with rules: 1px seams, 2px edges of sticky regions, printed blue for structure and soft rule for rows.
-- **Do** keep touch targets at 2.75rem minimum and the primary action at 3.5rem.
-- **Do** keep sticky layers opaque on the sheet ground so the ruled rows never bleed through.
-- **Do** back diagrams and flag images with white in both schemes.
-- **Do** hand off from the home to the sheet by moving the question field onto the sheet, never by rendering a second field.
-- **Do** show running state as line form (solid done, dashed running) and drop the animation under reduced motion.
+- **Do** take every colour from the deck palette: navy for questions, badges, send and table heads; blue for card titles, links and rule boxes; Card Blue for every card.
+- **Do** keep the CD Voile Ardennes logo in full colour on white, on a white plate (5px corners) in dark mode.
+- **Do** set every word in Atkinson Hyperlegible Next; keep body at 17px and prose at the 44rem measure.
+- **Do** use 8px corners for cards, bands, fields and buttons, 5px for badges and the logo plate.
+- **Do** keep fields and outline buttons on the 1.5px Field Edge stroke (3.4:1), and touch targets at 2.75rem minimum (3.5rem for send, field and suggested questions).
+- **Do** show cited references as navy badges on the entry line and cited rules as pale blue boxes in the text.
+- **Do** back diagrams and flags with white in both schemes.
+- **Do** drop the entry rise and the marching dash under reduced motion.
 
 ### Don't:
-- **Don't** use grey-ground rounded chat bubbles or a centred lone-accent chat layout.
+- **Don't** use red for anything but alerts: no red send button, no red accent.
+- **Don't** set text in Sail Cyan (3.5:1) or use Card Edge (1.6:1) as the only edge of a control.
+- **Don't** knock the logo out on navy, and don't use the FFVoile logo or partner logos.
+- **Don't** add eyebrow or kicker labels above headings, even though the deck uses one.
+- **Don't** use Barlow Condensed for anything but the "Layline" wordmark.
 - **Don't** use box-shadow or blur for depth.
-- **Don't** use signal red for anything but the send action and errors.
-- **Don't** use highlighter yellow for anything but cited rule numbers and selection.
-- **Don't** round controls beyond 4px; the circular logo seal is the only full curve.
-- **Don't** set prose in Barlow Condensed or go above 28px anywhere but the home heading.
+- **Don't** round beyond 8px or use pills.
+- **Don't** add a second decorative motif; the sail curves on the home are the only one.
