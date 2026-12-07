@@ -8,7 +8,7 @@ web (responsive; phone use on the water is a first-class case)
 
 ## Stack
 
-Symfony 8.1 + Twig, Stimulus, AssetMapper/importmap, plain CSS (`assets/styles/app.css`). No CSS framework, no build step. Answers stream through Mercure.
+Symfony 8.2 + Twig, Stimulus, AssetMapper/importmap, plain CSS (`assets/styles/app.css`). No CSS framework, no build step. Answers stream through Mercure.
 
 ## Users
 
@@ -28,7 +28,7 @@ Mechanism: retrieval over the official texts (pgvector) plus tools that read exa
 
 ## Brand
 
-- Provided by the Comité Départemental de Voile des Ardennes. Logo exists (not yet in the repository).
+- Provided by the Comité Départemental de Voile des Ardennes (CD Voile Ardennes). The look follows the committee's own course decks: white pages, the logo in colour on white, navy titles and question bands, pale blue cards, navy number badges, the sail curves cropped on the left edge. Logo and sail in `assets/images/`. The deck ("Séance 1", CRR preparation) is the reference when in doubt.
 - FFVoile-adjacent: should feel at home in the federation's world, without copying the FFVoile logo or claiming to be an official FFVoile product.
 - Name: Layline.
 
@@ -43,7 +43,3 @@ Mechanism: retrieval over the official texts (pgvector) plus tools that read exa
 - Readable in direct sunlight on a phone; large touch targets.
 - Light and dark schemes (follows the system).
 - Model output is untrusted: rendered through DOMPurify; only `/media/` images.
-
-## Open decisions
-
-- Logo file and its usage rules (to be supplied).

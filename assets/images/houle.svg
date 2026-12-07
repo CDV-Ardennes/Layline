@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="620" viewBox="0 0 330 620">
+  <defs>
+    <linearGradient id="houle-cyan" x1="1" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#3ebeeb"/>
+      <stop offset=".55" stop-color="#1f97d6"/>
+      <stop offset="1" stop-color="#1673b8"/>
+    </linearGradient>
+    <linearGradient id="houle-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a5ea4"/>
+      <stop offset="1" stop-color="#1d4c8e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#houle-blue)" d="M0 0h42c28 58 46 124 53 195l15 315L0 562z"/>
+  <path fill="#1f539a" d="M0 562l110-52C82 560 44 596 0 620z"/>
+  <path fill="#191933" d="M0 342c40-58 74-102 95-147 12 104 17 210 15 315L0 543z"/>
+  <path fill="url(#houle-cyan)" d="M176 0h149c12 200-62 382-215 510 2-106-3-212-15-315C121 128 150 62 176 0z"/>
+</svg>

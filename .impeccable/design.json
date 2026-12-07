@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-13T15:18:28+00:00",
+  "generatedAt": "2026-12-07T08:29:31+00:00",
   "title": "Design System: Layline",
   "extensions": {
     "colorMeta": {
-      "sheet-white": {
+      "page-white": {
         "role": "neutral",
-        "displayName": "Sheet White",
+        "displayName": "Page White",
         "canonical": "#ffffff",
         "oklch": "oklch(100.0% 0.000 90)",
         "tonalRamp": [
@@ -21,9 +21,9 @@
         ],
         "cssVar": "--paper"
       },
-      "graphite-ink": {
+      "deck-ink": {
         "role": "neutral",
-        "displayName": "Graphite Ink",
+        "displayName": "Deck Ink",
         "canonical": "#1d232b",
         "oklch": "oklch(25.4% 0.018 256)",
         "tonalRamp": [
@@ -41,40 +41,57 @@
       "slate-muted": {
         "role": "neutral",
         "displayName": "Slate Muted",
-        "canonical": "#556173",
-        "oklch": "oklch(48.9% 0.033 258)",
+        "canonical": "#5d6878",
+        "oklch": "oklch(51.4% 0.029 258)",
         "tonalRamp": [
-          "#040b19",
-          "#1a2434",
-          "#354051",
-          "#525e70",
-          "#727e91",
-          "#929fb3",
-          "#b8c5da",
-          "#e1f0ff"
+          "#040b17",
+          "#1b2432",
+          "#36404f",
+          "#545e6e",
+          "#737e8f",
+          "#939fb1",
+          "#b9c5d7",
+          "#e3f0ff"
         ],
         "cssVar": "--muted"
       },
-      "form-blue": {
+      "deck-navy": {
         "role": "primary",
-        "displayName": "Form Blue",
-        "canonical": "#123a6b",
-        "oklch": "oklch(35.0% 0.096 256)",
+        "displayName": "Deck Navy",
+        "canonical": "#12417a",
+        "oklch": "oklch(37.8% 0.109 256)",
         "tonalRamp": [
-          "#000432",
-          "#002251",
-          "#184071",
-          "#375f93",
-          "#567fb6",
-          "#76a1da",
-          "#9bc7ff",
-          "#c4f2ff"
+          "#000a21",
+          "#052348",
+          "#153f74",
+          "#305e9a",
+          "#507fbd",
+          "#71a1e0",
+          "#a1c7f9",
+          "#d8f1ff"
         ],
-        "cssVar": "--band"
+        "cssVar": "--navy / --title"
       },
-      "band-ink": {
+      "navy-hover": {
+        "role": "primary",
+        "displayName": "Navy Hover",
+        "canonical": "#0e3566",
+        "oklch": "oklch(33.2% 0.096 256)",
+        "tonalRamp": [
+          "#000a21",
+          "#062348",
+          "#193f71",
+          "#375e93",
+          "#567fb6",
+          "#77a1da",
+          "#a2c7f9",
+          "#d8f1ff"
+        ],
+        "cssVar": "--navy-hover"
+      },
+      "navy-ink": {
         "role": "neutral",
-        "displayName": "Band Ink",
+        "displayName": "Navy Ink",
         "canonical": "#ffffff",
         "oklch": "oklch(100.0% 0.000 90)",
         "tonalRamp": [
@@ -87,418 +104,478 @@
           "#c4c4c4",
           "#eeeeee"
         ],
-        "cssVar": "--band-ink"
+        "cssVar": "--navy-ink"
       },
-      "band-muted": {
-        "role": "neutral",
-        "displayName": "Band Muted",
-        "canonical": "#c4d6ee",
-        "oklch": "oklch(87.0% 0.039 256)",
-        "tonalRamp": [
-          "#020b1b",
-          "#172536",
-          "#324154",
-          "#4f5f74",
-          "#6e7f94",
-          "#8fa0b7",
-          "#b4c6dd",
-          "#def0ff"
-        ],
-        "cssVar": "--band-muted"
-      },
-      "printed-rule-blue": {
+      "deck-blue": {
         "role": "primary",
-        "displayName": "Printed Rule Blue",
-        "canonical": "#2f6fb5",
-        "oklch": "oklch(53.5% 0.128 253)",
+        "displayName": "Deck Blue",
+        "canonical": "#1b5a9e",
+        "oklch": "oklch(46.6% 0.127 254)",
         "tonalRamp": [
-          "#00003e",
-          "#001f5f",
-          "#003e80",
-          "#1d5ea3",
-          "#4080c7",
-          "#61a2ec",
-          "#87c8ff",
-          "#b4f3ff"
+          "#000b21",
+          "#032448",
+          "#104073",
+          "#215ea2",
+          "#427fc6",
+          "#6ea2e0",
+          "#a0c8f8",
+          "#d6f1ff"
         ],
-        "cssVar": "--rule"
+        "cssVar": "--blue"
       },
-      "soft-rule": {
-        "role": "neutral",
-        "displayName": "Soft Rule",
-        "canonical": "#cbdaec",
-        "oklch": "oklch(88.3% 0.030 253)",
-        "tonalRamp": [
-          "#030c17",
-          "#1a2532",
-          "#35414f",
-          "#525f6e",
-          "#717f8f",
-          "#92a0b1",
-          "#b7c6d7",
-          "#e1f0ff"
-        ],
-        "cssVar": "--rule-soft"
-      },
-      "chip-wash": {
-        "role": "neutral",
-        "displayName": "Chip Wash",
-        "canonical": "#e7eff9",
-        "oklch": "oklch(94.9% 0.016 254)",
-        "tonalRamp": [
-          "#070c12",
-          "#1f252c",
-          "#3a4048",
-          "#585e67",
-          "#777e87",
-          "#989fa8",
-          "#bdc5cf",
-          "#e7eff9"
-        ],
-        "cssVar": "--chip"
-      },
-      "chip-ink": {
-        "role": "neutral",
-        "displayName": "Chip Ink",
-        "canonical": "#123a6b",
-        "oklch": "oklch(35.0% 0.096 256)",
-        "tonalRamp": [
-          "#000432",
-          "#002251",
-          "#184071",
-          "#375f93",
-          "#567fb6",
-          "#76a1da",
-          "#9bc7ff",
-          "#c4f2ff"
-        ],
-        "cssVar": "--chip-ink"
-      },
-      "highlighter-yellow": {
+      "sail-cyan": {
         "role": "tertiary",
-        "displayName": "Highlighter Yellow",
-        "canonical": "#fff0a3",
-        "oklch": "oklch(95.0% 0.098 99)",
+        "displayName": "Sail Cyan",
+        "canonical": "#2e8fd6",
+        "oklch": "oklch(62.8% 0.138 245)",
         "tonalRamp": [
-          "#160800",
-          "#312200",
-          "#4d3f00",
-          "#6c5e05",
-          "#8c7e32",
-          "#ae9f54",
-          "#d4c57a",
-          "#fff0a3"
+          "#000c20",
+          "#002646",
+          "#004371",
+          "#00629f",
+          "#2883c6",
+          "#62a5dd",
+          "#98caf6",
+          "#d2f3ff"
         ],
-        "cssVar": "--mark"
+        "cssVar": "--cyan"
       },
-      "signal-red": {
-        "role": "secondary",
-        "displayName": "Signal Red",
-        "canonical": "#c8201a",
-        "oklch": "oklch(53.6% 0.202 29)",
-        "tonalRamp": [
-          "#400000",
-          "#660000",
-          "#8d0000",
-          "#b40000",
-          "#dc382d",
-          "#ff5f50",
-          "#ff8875",
-          "#ffd0c1"
-        ],
-        "cssVar": "--signal"
-      },
-      "signal-ink": {
+      "card-blue": {
         "role": "neutral",
-        "displayName": "Signal Ink",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 90)",
+        "displayName": "Card Blue",
+        "canonical": "#e9f2fb",
+        "oklch": "oklch(95.7% 0.015 248)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#7d7d7d",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
+          "#060c11",
+          "#1e252b",
+          "#394148",
+          "#575f66",
+          "#767e86",
+          "#979fa8",
+          "#bdc5ce",
+          "#e7f0f9"
         ],
-        "cssVar": "--signal-ink"
+        "cssVar": "--card"
+      },
+      "card-edge": {
+        "role": "neutral",
+        "displayName": "Card Edge",
+        "canonical": "#a9d2f0",
+        "oklch": "oklch(84.5% 0.060 240)",
+        "tonalRamp": [
+          "#000d1f",
+          "#00273e",
+          "#1e445c",
+          "#3d627c",
+          "#5c829e",
+          "#7ca4c1",
+          "#a1cae8",
+          "#cff4ff"
+        ],
+        "cssVar": "--card-edge"
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#5b8fc6",
+        "oklch": "oklch(63.7% 0.100 251)",
+        "tonalRamp": [
+          "#000b20",
+          "#002547",
+          "#094172",
+          "#2d6094",
+          "#4d81b7",
+          "#6ea3db",
+          "#9dc8f8",
+          "#d5f2ff"
+        ],
+        "cssVar": "--field-edge"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d9e6f3",
+        "oklch": "oklch(91.9% 0.023 248)",
+        "tonalRamp": [
+          "#040c14",
+          "#1b252f",
+          "#37414b",
+          "#545f6a",
+          "#737f8a",
+          "#94a0ac",
+          "#b9c6d2",
+          "#e3f0fd"
+        ],
+        "cssVar": "--line"
+      },
+      "alert-red": {
+        "role": "secondary",
+        "displayName": "Alert Red",
+        "canonical": "#c52a2e",
+        "oklch": "oklch(53.9% 0.191 25)",
+        "tonalRamp": [
+          "#1d0202",
+          "#42100f",
+          "#6b2523",
+          "#973b37",
+          "#bf5a54",
+          "#d9837c",
+          "#f5b0a9",
+          "#ffe2dc"
+        ],
+        "cssVar": "--alert"
+      },
+      "alert-wash": {
+        "role": "secondary",
+        "displayName": "Alert Wash",
+        "canonical": "#fce9ea",
+        "oklch": "oklch(94.9% 0.021 14)",
+        "tonalRamp": [
+          "#130809",
+          "#2d2021",
+          "#4a3b3c",
+          "#69595a",
+          "#897879",
+          "#ab999a",
+          "#d1bfc0",
+          "#fce9ea"
+        ],
+        "cssVar": "--alert-wash"
       },
       "focus-blue": {
         "role": "primary",
         "displayName": "Focus Blue",
-        "canonical": "#2f6fb5",
-        "oklch": "oklch(53.5% 0.128 253)",
+        "canonical": "#1b5a9e",
+        "oklch": "oklch(46.6% 0.127 254)",
         "tonalRamp": [
-          "#00003e",
-          "#001f5f",
-          "#003e80",
-          "#1d5ea3",
-          "#4080c7",
-          "#61a2ec",
-          "#87c8ff",
-          "#b4f3ff"
+          "#000b21",
+          "#032448",
+          "#104073",
+          "#215ea2",
+          "#427fc6",
+          "#6ea2e0",
+          "#a0c8f8",
+          "#d6f1ff"
         ],
         "cssVar": "--focus"
       },
-      "night-sheet": {
+      "night-page": {
         "role": "neutral",
-        "displayName": "Night Sheet",
-        "canonical": "#0d1a2b",
-        "oklch": "oklch(21.5% 0.038 256)",
+        "displayName": "Night Page",
+        "canonical": "#0b1f3d",
+        "oklch": "oklch(24.2% 0.063 258)",
         "tonalRamp": [
-          "#020b1b",
-          "#172536",
-          "#324154",
-          "#4f5f73",
-          "#6e7f94",
-          "#8fa0b7",
-          "#b4c6dd",
-          "#def0ff"
+          "#000a21",
+          "#0f2442",
+          "#2a4061",
+          "#475f81",
+          "#667fa3",
+          "#87a0c6",
+          "#acc6ee",
+          "#d9f0ff"
         ],
-        "cssVar": "--paper (prefers-color-scheme: dark)"
+        "cssVar": "--paper (dark)"
       },
       "night-ink": {
         "role": "neutral",
         "displayName": "Night Ink",
-        "canonical": "#e7edf5",
-        "oklch": "oklch(94.4% 0.013 256)",
+        "canonical": "#e9f0f8",
+        "oklch": "oklch(95.2% 0.013 252)",
         "tonalRamp": [
-          "#080b10",
-          "#20242a",
-          "#3b4046",
-          "#595e65",
+          "#070c11",
+          "#1f252a",
+          "#3b4047",
+          "#585e65",
           "#787e85",
-          "#999fa6",
-          "#bfc5cc",
-          "#e9eff7"
+          "#999fa7",
+          "#bec5cd",
+          "#e8eff7"
         ],
-        "cssVar": "--ink (prefers-color-scheme: dark)"
+        "cssVar": "--ink (dark)"
       },
       "night-muted": {
         "role": "neutral",
         "displayName": "Night Muted",
-        "canonical": "#a2b2c7",
-        "oklch": "oklch(75.8% 0.035 255)",
+        "canonical": "#a7b8cf",
+        "oklch": "oklch(77.7% 0.038 256)",
         "tonalRamp": [
-          "#030b1a",
-          "#182535",
-          "#334152",
-          "#515f72",
-          "#707f92",
-          "#90a0b4",
-          "#b5c6db",
-          "#dff0ff"
+          "#020b1b",
+          "#182536",
+          "#334154",
+          "#505f73",
+          "#6f7f94",
+          "#8fa0b6",
+          "#b4c6dd",
+          "#def0ff"
         ],
-        "cssVar": "--muted (prefers-color-scheme: dark)"
+        "cssVar": "--muted (dark)"
       },
-      "night-band": {
-        "role": "primary",
-        "displayName": "Night Band",
-        "canonical": "#173f6e",
-        "oklch": "oklch(36.6% 0.093 255)",
-        "tonalRamp": [
-          "#000530",
-          "#00234f",
-          "#18406f",
-          "#375f91",
-          "#5680b3",
-          "#76a1d7",
-          "#9bc7ff",
-          "#c4f2ff"
-        ],
-        "cssVar": "--band (prefers-color-scheme: dark)"
-      },
-      "night-band-muted": {
+      "night-title": {
         "role": "neutral",
-        "displayName": "Night Band Muted",
-        "canonical": "#9fb9da",
-        "oklch": "oklch(77.7% 0.055 255)",
+        "displayName": "Night Title",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ],
+        "cssVar": "--title (dark)"
+      },
+      "night-navy": {
+        "role": "primary",
+        "displayName": "Night Navy",
+        "canonical": "#1d5aa3",
+        "oklch": "oklch(47.0% 0.133 255)",
         "tonalRamp": [
           "#000a21",
-          "#10253e",
-          "#2b415d",
-          "#485f7d",
-          "#677f9e",
-          "#87a1c1",
-          "#acc7e8",
-          "#d6f1ff"
+          "#052348",
+          "#153f74",
+          "#265ea2",
+          "#437ec9",
+          "#70a1e0",
+          "#a1c7f9",
+          "#d7f1ff"
         ],
-        "cssVar": "--band-muted (prefers-color-scheme: dark)"
+        "cssVar": "--navy (dark)"
       },
-      "chalk-rule": {
+      "night-navy-hover": {
         "role": "primary",
-        "displayName": "Chalk Rule",
-        "canonical": "#4f84c8",
-        "oklch": "oklch(60.7% 0.119 255)",
+        "displayName": "Night Navy Hover",
+        "canonical": "#2466b5",
+        "oklch": "oklch(51.1% 0.141 255)",
         "tonalRamp": [
-          "#00003b",
-          "#001f5b",
-          "#053e7c",
-          "#2a5e9f",
-          "#4a7fc2",
-          "#6ba1e7",
-          "#8fc7ff",
-          "#b9f2ff"
+          "#000a21",
+          "#052348",
+          "#143f74",
+          "#265ea2",
+          "#437ec9",
+          "#70a1e0",
+          "#a1c7f9",
+          "#d7f1ff"
         ],
-        "cssVar": "--rule (prefers-color-scheme: dark)"
+        "cssVar": "--navy-hover (dark)"
       },
-      "night-soft-rule": {
-        "role": "neutral",
-        "displayName": "Night Soft Rule",
-        "canonical": "#22395a",
-        "oklch": "oklch(34.3% 0.065 257)",
+      "night-blue": {
+        "role": "primary",
+        "displayName": "Night Blue",
+        "canonical": "#7cc2ec",
+        "oklch": "oklch(78.3% 0.093 236)",
         "tonalRamp": [
-          "#000926",
-          "#0e2443",
-          "#294062",
-          "#465f82",
-          "#657fa4",
-          "#85a0c7",
-          "#aac6ef",
-          "#d4f1ff"
+          "#000d1e",
+          "#002844",
+          "#00466a",
+          "#1a658b",
+          "#3f85ad",
+          "#62a7d0",
+          "#90cdf2",
+          "#cdf5ff"
         ],
-        "cssVar": "--rule-soft (prefers-color-scheme: dark)"
+        "cssVar": "--blue (dark)"
       },
-      "night-chip": {
-        "role": "neutral",
-        "displayName": "Night Chip",
-        "canonical": "#16304f",
-        "oklch": "oklch(30.6% 0.065 254)",
-        "tonalRamp": [
-          "#000925",
-          "#0a2442",
-          "#264161",
-          "#445f82",
-          "#6280a4",
-          "#83a1c7",
-          "#a8c7ee",
-          "#d1f2ff"
-        ],
-        "cssVar": "--chip (prefers-color-scheme: dark)"
-      },
-      "night-chip-ink": {
-        "role": "neutral",
-        "displayName": "Night Chip Ink",
-        "canonical": "#cfe0f5",
-        "oklch": "oklch(90.0% 0.034 254)",
-        "tonalRamp": [
-          "#030b19",
-          "#182534",
-          "#334152",
-          "#505f71",
-          "#6f7f92",
-          "#90a0b4",
-          "#b5c6da",
-          "#dff0ff"
-        ],
-        "cssVar": "--chip-ink (prefers-color-scheme: dark)"
-      },
-      "night-highlighter": {
+      "night-cyan": {
         "role": "tertiary",
-        "displayName": "Night Highlighter",
-        "canonical": "#5a4a0a",
-        "oklch": "oklch(41.4% 0.080 94)",
+        "displayName": "Night Cyan",
+        "canonical": "#3ebeeb",
+        "oklch": "oklch(75.1% 0.126 226)",
         "tonalRamp": [
-          "#160700",
-          "#312200",
-          "#4e3e00",
-          "#6d5c22",
-          "#8d7c43",
-          "#af9e64",
-          "#d5c488",
-          "#ffeeb1"
+          "#000e1c",
+          "#002a40",
+          "#004968",
+          "#006a93",
+          "#008bb6",
+          "#47acd1",
+          "#89d0ed",
+          "#caf7ff"
         ],
-        "cssVar": "--mark (prefers-color-scheme: dark)"
+        "cssVar": "--cyan (dark)"
       },
-      "night-signal-red": {
-        "role": "secondary",
-        "displayName": "Night Signal Red",
-        "canonical": "#d63a31",
-        "oklch": "oklch(58.3% 0.194 28)",
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#13325c",
+        "oklch": "oklch(31.9% 0.084 257)",
         "tonalRamp": [
-          "#3e0000",
-          "#640000",
-          "#8b0000",
-          "#b1040b",
-          "#d93d33",
-          "#ff6355",
-          "#ff8b7a",
-          "#ffd0c1"
+          "#000a21",
+          "#072348",
+          "#21406b",
+          "#3e5f8c",
+          "#5d7faf",
+          "#7da0d2",
+          "#a3c7f9",
+          "#d8f1ff"
         ],
-        "cssVar": "--signal (prefers-color-scheme: dark)"
+        "cssVar": "--card (dark)"
+      },
+      "night-card-edge": {
+        "role": "neutral",
+        "displayName": "Night Card Edge",
+        "canonical": "#2b578c",
+        "oklch": "oklch(45.2% 0.100 254)",
+        "tonalRamp": [
+          "#000a21",
+          "#042448",
+          "#134073",
+          "#335f95",
+          "#5280b8",
+          "#73a1dc",
+          "#a0c7f9",
+          "#d7f1ff"
+        ],
+        "cssVar": "--card-edge (dark)"
+      },
+      "night-field-edge": {
+        "role": "neutral",
+        "displayName": "Night Field Edge",
+        "canonical": "#4d7fb8",
+        "oklch": "oklch(58.6% 0.103 253)",
+        "tonalRamp": [
+          "#000b21",
+          "#012448",
+          "#0e4073",
+          "#2e5f96",
+          "#4e80b9",
+          "#6fa2dd",
+          "#9fc8f8",
+          "#d6f2ff"
+        ],
+        "cssVar": "--field-edge (dark)"
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Line",
+        "canonical": "#1c3a63",
+        "oklch": "oklch(34.8% 0.080 257)",
+        "tonalRamp": [
+          "#000a21",
+          "#072348",
+          "#224069",
+          "#3f5f8b",
+          "#5e7fad",
+          "#7ea1d0",
+          "#a3c7f8",
+          "#d8f1ff"
+        ],
+        "cssVar": "--line (dark)"
+      },
+      "night-alert": {
+        "role": "secondary",
+        "displayName": "Night Alert",
+        "canonical": "#f2827d",
+        "oklch": "oklch(73.0% 0.138 24)",
+        "tonalRamp": [
+          "#1d0202",
+          "#421011",
+          "#6b2524",
+          "#973b3a",
+          "#bf5956",
+          "#d9837e",
+          "#f5b0ab",
+          "#ffe1dd"
+        ],
+        "cssVar": "--alert (dark)"
+      },
+      "night-alert-wash": {
+        "role": "secondary",
+        "displayName": "Night Alert Wash",
+        "canonical": "#3a1620",
+        "oklch": "oklch(25.8% 0.058 5)",
+        "tonalRamp": [
+          "#1c0108",
+          "#3a1620",
+          "#59323c",
+          "#7a5059",
+          "#9c6f79",
+          "#bf909a",
+          "#e6b5bf",
+          "#ffe0ea"
+        ],
+        "cssVar": "--alert-wash (dark)"
       },
       "night-focus": {
         "role": "primary",
         "displayName": "Night Focus",
-        "canonical": "#8fb8ec",
-        "oklch": "oklch(77.2% 0.087 255)",
+        "canonical": "#7cc2ec",
+        "oklch": "oklch(78.3% 0.093 236)",
         "tonalRamp": [
-          "#00062e",
-          "#00234d",
-          "#1c406c",
-          "#3a5f8e",
-          "#5980b0",
-          "#79a1d4",
-          "#9ec7fc",
-          "#c7f2ff"
+          "#000d1e",
+          "#002844",
+          "#00466a",
+          "#1a658b",
+          "#3f85ad",
+          "#62a7d0",
+          "#90cdf2",
+          "#cdf5ff"
         ],
-        "cssVar": "--focus (prefers-color-scheme: dark)"
+        "cssVar": "--focus (dark)"
+      },
+      "night-hero-muted": {
+        "role": "neutral",
+        "displayName": "Night Hero Muted",
+        "canonical": "#c7d9ef",
+        "oklch": "oklch(87.9% 0.036 253)",
+        "tonalRamp": [
+          "#020b1a",
+          "#172535",
+          "#324153",
+          "#505f72",
+          "#6f7f93",
+          "#8fa0b5",
+          "#b4c6dc",
+          "#def1ff"
+        ],
+        "cssVar": "--muted (dark, home hero)"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The home heading only; the one deliberate step above 28px, home-only."
+        "purpose": "The home heading only, Deck Navy, 22ch, balanced."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Product name in the band."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "The user's question in an entry."
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Layline\" in the header only (26px on phone). The only Barlow Condensed use."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "Home coverage line on the band and the home question field text."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Rulings and running text; 42rem cap on prose blocks."
-      },
-      "body-small": {
-        "displayName": "Body small",
-        "purpose": "Sources line, progress panel, secondary labels, home caution note."
+        "purpose": "The home coverage line in Slate Muted (16px on phone)."
       },
       "question": {
         "displayName": "Question",
-        "purpose": "Suggested questions in the home role columns, 16px/1.45."
+        "purpose": "The question inside its navy band (17px on phone)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Role card titles (Deck Blue) and headings inside answers (Deck Navy; h2 19px, h1 22px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Answers and running text, tabular figures, 44rem measure."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "Suggested questions in the role cards."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Labels of band and outline buttons."
+        "purpose": "Outline buttons and table head cells. Send uses 700 17px (18px on home)."
       },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Times in the margin column and composer; tabular."
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Sources line, caution note, progress panel, sheet date."
       },
-      "column-head": {
-        "displayName": "Column head",
-        "purpose": "Sheet column heads, uppercase; table heads at 15px/0.06em."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Entry line (time in 700 Deck Navy, then kind), tagline, colophon."
       },
-      "role-head": {
-        "displayName": "Role head",
-        "purpose": "Role column heads on the home, uppercase, on a 2px printed rule."
-      },
-      "margin-label": {
-        "displayName": "Margin label",
-        "purpose": "Entry kind in the margin column, uppercase."
-      },
-      "ref-chip": {
-        "displayName": "Ref chip",
-        "purpose": "Cited references in the margin."
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Reference badges."
       }
     },
     "shadows": [],
@@ -506,65 +583,67 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "All state transitions (0.2s colour/stroke, 0.25s padding slide) and the entry fade."
+        "purpose": "All state transitions: 0.2s background on buttons and question rows, 0.25s padding slide on suggested questions, the entry rise."
       },
       {
-        "name": "entry-ink",
-        "value": "1.6s ease-out, background from chip wash",
-        "purpose": "Fade-in of a newly appended entry."
+        "name": "entry-in",
+        "value": ".5s ease-out, from opacity .4 and translateY(.5rem)",
+        "purpose": "A newly appended entry rises into place; removed under reduced motion."
       },
       {
         "name": "progress-dash",
-        "value": "1s linear infinite, 14px dash march",
-        "purpose": "Running step line in the progress log; removed under reduced motion."
+        "value": "1s linear infinite, 4px cyan dash / 3px gap marching 14px",
+        "purpose": "Running step line in the progress panel; removed under reduced motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone",
-        "value": "max-width: 45rem",
-        "purpose": "Margin column folds above each entry; heads, ruled rows and gutter drop. Home hero tightens, home field 4rem, role columns stack to one."
-      },
-      {
         "name": "tablet",
         "value": "max-width: 64rem",
-        "purpose": "Home role columns fold from four to two by two."
+        "purpose": "Home role cards fold from four to two by two, the second pair 1rem below."
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 45rem",
+        "purpose": "Gutter 0, content 1rem from the edges. Header 3.75rem, logo 2.25rem, wordmark 26px; tagline, date and \"feuille\" hidden. Hero pads 2rem 1rem 2.25rem 4.25rem with a 3rem sliver of the sail on the left edge. Role cards stack. Send keeps only its arrow. Safe-area insets on composer and colophon."
       }
     ],
     "layout": {
-      "sheet": "62.5rem",
-      "marginColumn": "8.5rem",
-      "row": "3.5rem",
+      "sheet": "62.5rem (header and home content width)",
       "gutter": "max(1rem, (100% - 62.5rem) / 2)",
-      "band": "4.5rem (3.75rem phone)",
-      "homeHero": "padding clamp(2.5rem, 7vh, 4.5rem) gutter clamp(2.75rem, 7vh, 4.25rem); heading 24ch, coverage line 40rem",
-      "homeRoles": "4 columns (2 under 64rem, 1 under 45rem), each spanning 4 subgrid rows (head + 3 questions); 1.25rem column padding, outer edges flush"
+      "column": "52rem (conversation and composer row)",
+      "measure": "44rem (prose, quotes, code, tables, error cards)",
+      "header": "4.5rem min (3.75rem phone); wordmark + tagline left, date and outline button, colour logo 2.75rem tall right; 1px line under",
+      "homeHero": "sail 15rem wide at top left (houle.svg, height auto = 28.25rem min-height); padding clamp(3rem, 8vh, 5rem) gutter clamp(3rem, 7vh, 4.5rem) 17.5rem; heading 22ch, lede 38rem",
+      "homeRoles": "4 columns 1rem apart (2 under 64rem, 1 under 45rem), each card spanning 4 subgrid rows (title + 3 questions), 2.5rem below the hero",
+      "entries": "2rem between entries, 1.25rem between a question and its answer (1.5rem on phone); entry line 0.625rem above the body",
+      "touch": "2.75rem minimum; 3.5rem for send, field and suggested questions"
     },
     "strokes": [
       {
-        "name": "seam",
-        "value": "1px solid soft-rule",
-        "purpose": "Between rows and table cells."
+        "name": "hairline",
+        "value": "1px solid line",
+        "purpose": "Under the header, above the composer, above the sources line and the colophon, horizontal rules, image borders."
       },
       {
-        "name": "margin-rule",
-        "value": "1px solid printed-rule-blue",
-        "purpose": "Margin column edge; rules between home role columns."
+        "name": "control-edge",
+        "value": "1.5px solid field-edge",
+        "purpose": "Fields and outline buttons (3.4:1 on white)."
       },
       {
-        "name": "region-edge",
-        "value": "2px solid printed-rule-blue",
-        "purpose": "Under sticky column heads, above sticky composer, under table heads and home role heads."
+        "name": "card-row",
+        "value": "1.5px solid page-white",
+        "purpose": "Between suggested questions inside a role card."
       },
       {
-        "name": "control",
-        "value": "1.5px solid",
-        "purpose": "Outline buttons and composer field; the home field only in dark (band-muted)."
+        "name": "progress-line",
+        "value": "2px deck-blue (done) / 2px sail-cyan dash (running)",
+        "purpose": "Step markers in the progress panel."
       }
     ],
     "focus": {
       "value": "outline: 2px solid var(--focus); outline-offset: 2px",
-      "purpose": "Global focus ring; white on the band and the home hero, offset 0 on the composer."
+      "purpose": "Global focus ring, Deck Blue by day and Night Blue at night; offset 1px on the composer field."
     }
   },
   "components": [
@@ -572,139 +651,156 @@
       "name": "Send Button",
       "kind": "button",
       "refersTo": "button-send",
-      "description": "The single signal-red action: send the question from the composer.",
+      "description": "The primary action: send the question. Deck Navy, never red.",
       "html": "<button class=\"ds-btn-send\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg><span>Envoyer</span></button>",
-      "css": ".ds-btn-send { display: inline-flex; align-items: center; gap: .5rem; min-height: 3.5rem; padding: 0 1.375rem 0 1.125rem; border: 0; border-radius: 4px; background: var(--signal, #c8201a); color: var(--signal-ink, #fff); font: 700 1.0625rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: filter .2s cubic-bezier(.16, 1, .3, 1); } .ds-btn-send:hover { filter: brightness(1.1); } .ds-btn-send:focus-visible { outline: 2px solid var(--focus, #2f6fb5); outline-offset: 2px; } .ds-btn-send:disabled { opacity: .55; cursor: wait; }"
-    },
-    {
-      "name": "Band Button",
-      "kind": "button",
-      "refersTo": "button-band",
-      "description": "Outlined action on the form-blue band (Nouvelle feuille).",
-      "html": "<div class=\"ds-band-demo\"><a class=\"ds-btn-band\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Nouvelle feuille</a></div>",
-      "css": ".ds-band-demo { padding: .75rem 1rem; background: var(--band, #123a6b); } .ds-btn-band { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem 0 .75rem; border: 1.5px solid var(--band-muted, #c4d6ee); border-radius: 4px; color: var(--band-ink, #fff); font: 700 .9375rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16, 1, .3, 1), border-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-btn-band:hover { border-color: var(--band-ink, #fff); background: rgb(255 255 255 / .1); } .ds-btn-band:focus-visible { outline: 2px solid var(--band-ink, #fff); outline-offset: 2px; }"
+      "css": ".ds-btn-send { display: inline-flex; align-items: center; gap: .5rem; min-height: 3.5rem; padding: 0 1.375rem 0 1.125rem; border: 0; border-radius: 8px; background: var(--navy, #12417a); color: var(--navy-ink, #fff); font: 700 1.0625rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-btn-send:hover { background: var(--navy-hover, #0e3566); } .ds-btn-send:focus-visible { outline: 2px solid var(--focus, #1b5a9e); outline-offset: 2px; } .ds-btn-send:disabled { opacity: .55; cursor: wait; }"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary actions on the sheet, e.g. Copier / Télécharger under a drafted AC/IC.",
-      "html": "<button class=\"ds-btn-outline\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>Télécharger</button>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem 0 .75rem; border: 1.5px solid var(--rule, #2f6fb5); border-radius: 4px; background: var(--paper, #fff); color: var(--rule, #2f6fb5); font: 700 .9375rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-btn-outline:hover { background: var(--chip, #e7eff9); } .ds-btn-outline:focus-visible { outline: 2px solid var(--focus, #2f6fb5); outline-offset: 2px; }"
+      "description": "Secondary actions: \"Nouvelle feuille\" in the header, \"Copier\" / \"Télécharger (.md)\" above drafted documents.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\"/></svg><span>Copier</span></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem 0 .75rem; border: 1.5px solid var(--field-edge, #5b8fc6); border-radius: 8px; background: var(--paper, #fff); color: var(--title, #12417a); font: 700 .9375rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-btn-outline:hover { background: var(--card, #e9f2fb); } .ds-btn-outline:focus-visible { outline: 2px solid var(--focus, #1b5a9e); outline-offset: 2px; }"
     },
     {
       "name": "Composer Field",
       "kind": "input",
       "refersTo": "input-composer",
-      "description": "The question field: the next blank row of the sheet.",
-      "html": "<textarea class=\"ds-input-composer\" rows=\"2\" placeholder=\"Posez votre question sur les règles de course…\"></textarea>",
-      "css": ".ds-input-composer { width: 100%; min-height: 3.5rem; max-height: 12rem; padding: .75rem .875rem; border: 1.5px solid var(--rule, #2f6fb5); border-radius: 4px; background: var(--paper, #fff); color: var(--ink, #1d232b); font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; resize: none; } .ds-input-composer::placeholder { color: var(--muted, #556173); } .ds-input-composer:focus-visible { outline: 2px solid var(--focus, #2f6fb5); outline-offset: 0; }"
+      "description": "The question field with its send button, pinned under the conversation.",
+      "html": "<div class=\"ds-composer\"><textarea class=\"ds-input\" rows=\"2\" placeholder=\"Posez votre question sur les règles de course…\"></textarea><button class=\"ds-composer-send\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg><span>Envoyer</span></button></div>",
+      "css": ".ds-composer { display: flex; gap: .75rem; padding: .875rem 0 1rem; border-top: 1px solid var(--line, #d9e6f3); background: var(--paper, #fff); } .ds-input { flex: 1; min-height: 3.5rem; padding: .8125rem 1rem; border: 1.5px solid var(--field-edge, #5b8fc6); border-radius: 8px; background: var(--paper, #fff); color: var(--ink, #1d232b); font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; resize: none; } .ds-input::placeholder { color: var(--muted, #5d6878); } .ds-input:focus-visible { outline: 2px solid var(--focus, #1b5a9e); outline-offset: 1px; } .ds-composer-send { display: inline-flex; align-items: center; gap: .5rem; padding: 0 1.375rem 0 1.125rem; border: 0; border-radius: 8px; background: var(--navy, #12417a); color: #fff; font: 700 1.0625rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; } .ds-composer-send:hover { background: var(--navy-hover, #0e3566); }"
     },
     {
-      "name": "Home Hero",
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "band",
+      "description": "White header: navy wordmark and tagline on the left, outline button, colour logo on the right.",
+      "html": "<header class=\"ds-band\"><a class=\"ds-band-brand\" href=\"#\"><span class=\"ds-band-name\">Layline</span><span class=\"ds-band-tagline\">Assistant des arbitres de voile · RCV 2025-2028</span></a><a class=\"ds-band-new\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Nouvelle feuille</a><span class=\"ds-band-logo\" aria-label=\"CD Voile Ardennes\">CD Voile Ardennes</span></header>",
+      "css": ".ds-band { display: flex; align-items: center; gap: 1.25rem; min-height: 4.5rem; padding: .625rem 1rem; border-bottom: 1px solid var(--line, #d9e6f3); background: var(--paper, #fff); } .ds-band-brand { display: flex; flex-direction: column; gap: .25rem; margin-right: auto; text-decoration: none; } .ds-band-name { color: var(--title, #12417a); font: italic 700 1.875rem/1 'Barlow Condensed', 'Atkinson Hyperlegible Next', system-ui, sans-serif; letter-spacing: .005em; } .ds-band-tagline { color: var(--muted, #5d6878); font: .875rem/1.2 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-band-new { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem 0 .75rem; border: 1.5px solid var(--field-edge, #5b8fc6); border-radius: 8px; color: var(--title, #12417a); font: 700 .9375rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16, 1, .3, 1); } .ds-band-new:hover { background: var(--card, #e9f2fb); } .ds-band-logo { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 .5rem; border-radius: 5px; background: #fff; color: #104273; font: italic 700 .875rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Question Band",
       "kind": "custom",
-      "refersTo": "hero-home",
-      "description": "The band continued as a drenched form-blue hero on the empty page: heading, coverage line, borderless question field with red Envoyer.",
-      "html": "<section class=\"ds-hero\"><h1>Une question de règle, de procédure ou de rédaction ?</h1><p>RCV 2025-2028, Livre des cas World Sailing, prescriptions FFVoile et documents de l’arbitrage. Chaque réponse cite ses sources.</p><form class=\"ds-hero-row\" onsubmit=\"return false\"><textarea rows=\"2\" placeholder=\"Posez votre question sur les règles de course…\" aria-label=\"Votre question\"></textarea><button type=\"submit\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg><span>Envoyer</span></button></form></section>",
-      "css": ".ds-hero { padding: 2.5rem 1.5rem 2.75rem; background: var(--band, #123a6b); color: var(--band-ink, #fff); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-hero h1 { max-width: 24ch; margin: 0 0 .75rem; font-size: clamp(2rem, 1.35rem + 2.2vw, 2.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; } .ds-hero p { max-width: 40rem; margin: 0 0 2rem; color: var(--band-muted, #c4d6ee); font-size: 1.125rem; line-height: 1.55; } .ds-hero-row { display: flex; gap: .75rem; } .ds-hero textarea { flex: 1; min-height: 4.5rem; padding: 1.125rem 1.25rem; border: 0; border-radius: 4px; background: var(--paper, #fff); color: var(--ink, #1d232b); font: 1.125rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; resize: none; } .ds-hero textarea::placeholder { color: var(--muted, #556173); } .ds-hero :focus-visible { outline: 2px solid var(--band-ink, #fff); outline-offset: 2px; } .ds-hero textarea:focus-visible { outline-offset: 0; } .ds-hero button { display: inline-flex; align-items: center; gap: .5rem; padding: 0 1.75rem 0 1.5rem; border: 0; border-radius: 4px; background: var(--signal, #c8201a); color: var(--signal-ink, #fff); font: 700 1.125rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: filter .2s cubic-bezier(.16, 1, .3, 1); } .ds-hero button:hover { filter: brightness(1.1); } @media (prefers-color-scheme: dark) { .ds-hero textarea { border: 1.5px solid var(--band-muted, #9fb9da); } }"
+      "refersTo": "question-band",
+      "description": "The question of an exchange, like the deck's exam question band, under its entry line.",
+      "html": "<div class=\"ds-entry\"><div class=\"ds-entry-line\"><time>14:32</time><span class=\"ds-entry-kind\">Question</span></div><div class=\"ds-question\">Un bateau touche une marque puis effectue un tour : est-ce suffisant ?</div></div>",
+      "css": ".ds-entry { font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: var(--ink, #1d232b); } .ds-entry-line { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .5rem; margin-bottom: .625rem; color: var(--muted, #5d6878); font-size: .875rem; line-height: 1.3; } .ds-entry-line time { color: var(--title, #12417a); font-weight: 700; } .ds-entry-kind::before { content: '·'; margin-right: .5rem; } .ds-question { padding: 1.125rem 1.5rem; border-radius: 8px; background: var(--navy, #12417a); color: var(--navy-ink, #fff); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }"
     },
     {
-      "name": "Reference Chip",
+      "name": "Reference Badges",
       "kind": "chip",
-      "refersTo": "chip-ref",
-      "description": "A cited reference in the margin column of an entry.",
-      "html": "<ul class=\"ds-chips\"><li>RCV 30.3</li><li>Cas 117</li></ul>",
-      "css": ".ds-chips { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; margin: 0; padding: 0; list-style: none; } .ds-chips li { padding: .125rem .4375rem; border-radius: 3px; background: var(--chip, #e7eff9); color: var(--chip-ink, #123a6b); font: 600 .875rem/1.25 'Barlow Condensed', 'Atkinson Hyperlegible Next', sans-serif; font-variant-numeric: tabular-nums; }"
+      "refersTo": "badge-ref",
+      "description": "Cited references on the entry line of an answer, like the deck's VHF channel badges.",
+      "html": "<div class=\"ds-entry-line\"><time>14:33</time><span class=\"ds-entry-kind\">Réponse</span><ul class=\"ds-refs\"><li>RCV 31</li><li>RCV 44.2</li><li>Cas 133</li></ul></div>",
+      "css": ".ds-entry-line { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .5rem; color: var(--muted, #5d6878); font: .875rem/1.3 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-entry-line time { color: var(--title, #12417a); font-weight: 700; } .ds-entry-kind::before { content: '·'; margin-right: .5rem; } .ds-refs { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 0 .25rem; padding: 0; list-style: none; } .ds-refs li { padding: .1875rem .5rem; border-radius: 5px; background: var(--navy, #12417a); color: var(--navy-ink, #fff); font-size: .8125rem; font-weight: 700; line-height: 1.2; }"
     },
     {
-      "name": "Sheet Entry",
-      "kind": "custom",
-      "refersTo": "chip-ref",
-      "description": "Signature margin log: time, kind and references in the margin column, the ruling in the entry column, cited rule on the highlighter.",
-      "html": "<div class=\"ds-entry\"><div class=\"ds-entry__margin\"><time>16:59</time><span class=\"ds-entry__kind\">Réponse</span><span class=\"ds-entry__chip\">RCV 30.3</span></div><div class=\"ds-entry__body\">Le pavillon U au signal préparatoire signifie que la <mark>règle 30.3</mark> s’applique.<p class=\"ds-entry__sources\">Sources : RCV 30.3</p></div></div>",
-      "css": ".ds-entry { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); border-bottom: 1px solid var(--rule-soft, #cbdaec); background: var(--paper, #fff); color: var(--ink, #1d232b); font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-entry__margin { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; padding: 1.125rem .75rem 1.125rem 1rem; border-right: 1px solid var(--rule, #2f6fb5); color: var(--band, #123a6b); font-family: 'Barlow Condensed', 'Atkinson Hyperlegible Next', sans-serif; font-variant-numeric: tabular-nums; } .ds-entry__margin time { font-size: 1.375rem; font-weight: 600; line-height: 1; } .ds-entry__kind { color: var(--muted, #556173); font-size: .8125rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; } .ds-entry__chip { margin-top: .375rem; padding: .125rem .4375rem; border-radius: 3px; background: var(--chip, #e7eff9); color: var(--chip-ink, #123a6b); font-size: .875rem; font-weight: 600; line-height: 1.25; } .ds-entry__body { padding: 1rem 1.75rem 1.25rem; } .ds-entry__body mark { padding: 0 .2em; border-radius: 2px; background: var(--mark, #fff0a3); color: inherit; } .ds-entry__sources { margin: 1rem 0 0; padding-top: .625rem; border-top: 1px solid var(--rule-soft, #cbdaec); color: var(--muted, #556173); font-size: .9375rem; }"
+      "name": "Answer",
+      "kind": "card",
+      "refersTo": "card-quote",
+      "description": "An answer on white: rule boxes, a pale blue quote card, a navy-headed zebra table and the sources footer.",
+      "html": "<div class=\"ds-answer\"><p>Non : selon la <mark class=\"ds-rule\">règle 31</mark>, le bateau doit effectuer une pénalité d’un tour (<mark class=\"ds-rule\">règle 44.2</mark>).</p><blockquote>Un bateau ne doit pas toucher une marque de départ avant de prendre le départ.</blockquote><table><thead><tr><th>Pénalité</th><th>Règle</th></tr></thead><tbody><tr><td>Un tour</td><td>44.2</td></tr><tr><td>Deux tours</td><td>44.2</td></tr></tbody></table><p class=\"ds-sources\">Sources : RCV 31, RCV 44.2</p></div>",
+      "css": ".ds-answer { max-width: 44rem; color: var(--ink, #1d232b); font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-answer > * { margin: 0 0 .875rem; } .ds-rule { padding: .05em .3em; border-radius: 4px; background: var(--card, #e9f2fb); color: var(--blue, #1b5a9e); font-weight: 700; } .ds-answer blockquote { padding: .875rem 1.125rem; border-radius: 8px; background: var(--card, #e9f2fb); } .ds-answer table { border-collapse: separate; border-spacing: 0; border-radius: 8px; overflow: hidden; } .ds-answer th { background: var(--navy, #12417a); color: var(--navy-ink, #fff); font-size: .9375rem; font-weight: 700; } .ds-answer th, .ds-answer td { padding: .5rem .875rem; text-align: left; } .ds-answer tbody tr:nth-child(even) td { background: var(--card, #e9f2fb); } .ds-sources { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--line, #d9e6f3); color: var(--muted, #5d6878); font-size: .9375rem; }"
     },
     {
-      "name": "Role Columns",
-      "kind": "custom",
-      "refersTo": "role-head",
-      "description": "Home role columns: Barlow head on a 2px printed rule, 1px column rules, suggested question rows aligned across columns by subgrid; caution note below.",
-      "html": "<section class=\"ds-roles\"><div class=\"ds-role\"><h2>Jury</h2><button type=\"button\"><span>Peut-on accepter une vidéo d’un concurrent comme preuve ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button><button type=\"button\"><span>Quelle pénalité pour des insultes envers un juge ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div><div class=\"ds-role\"><h2>Comité de course</h2><button type=\"button\"><span>Vent minimum pour lancer une course en ILCA ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button><button type=\"button\"><span>Que signifie le pavillon U au signal préparatoire ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div></section><p class=\"ds-note\">Les réponses s’appuient sur les textes officiels, mais restent générées : vérifiez toujours la règle citée avant de décider.</p>",
-      "css": ".ds-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-role { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 1.25rem; } .ds-role:first-child { padding-left: 0; } .ds-role:last-child { padding-right: 0; } .ds-role + .ds-role { border-left: 1px solid var(--rule, #2f6fb5); } .ds-role h2 { margin: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--rule, #2f6fb5); color: var(--rule, #2f6fb5); font: 600 .9375rem/1.2 'Barlow Condensed', 'Atkinson Hyperlegible Next', sans-serif; letter-spacing: .12em; text-transform: uppercase; } .ds-role button { display: flex; align-items: flex-start; gap: .75rem; width: 100%; min-height: 3.5rem; padding: .75rem .25rem .75rem 0; border: 0; border-bottom: 1px solid var(--rule-soft, #cbdaec); background: none; color: var(--ink, #1d232b); font: 1rem/1.45 'Atkinson Hyperlegible Next', system-ui, sans-serif; text-align: left; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1), padding .25s cubic-bezier(.16, 1, .3, 1); } .ds-role button span { flex: 1; } .ds-role button svg { margin-top: .125rem; color: var(--rule, #2f6fb5); } .ds-role button:hover { padding-left: .5rem; background: var(--chip, #e7eff9); } .ds-role button:focus-visible { outline: 2px solid var(--focus, #2f6fb5); outline-offset: 2px; } .ds-note { max-width: 60ch; margin: 2.5rem 0 0; color: var(--muted, #556173); font: .9375rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; }"
+      "name": "Role Card",
+      "kind": "card",
+      "refersTo": "role-card",
+      "description": "Home: a pale blue card per role with three suggested questions separated by page-coloured lines.",
+      "html": "<div class=\"ds-role\"><h2>Comité de course</h2><button type=\"button\"><span>Vent minimum pour lancer une course en ILCA ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button><button type=\"button\"><span>Que signifie le pavillon U au signal préparatoire ?</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-role { max-width: 16rem; padding: 1.125rem 1rem .5rem; border-radius: 8px; background: var(--card, #e9f2fb); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-role h2 { margin: 0 0 .375rem; color: var(--blue, #1b5a9e); font-size: 1.0625rem; line-height: 1.3; } .ds-role button { display: flex; align-items: flex-start; gap: .75rem; width: 100%; min-height: 3.5rem; padding: .75rem .25rem; border: 0; border-top: 1.5px solid var(--paper, #fff); background: none; color: var(--ink, #1d232b); font: 1rem/1.45 'Atkinson Hyperlegible Next', system-ui, sans-serif; text-align: left; cursor: pointer; transition: background-color .2s cubic-bezier(.16, 1, .3, 1), padding .25s cubic-bezier(.16, 1, .3, 1); } .ds-role button span { flex: 1; } .ds-role button svg { margin-top: .125rem; flex: none; color: var(--blue, #1b5a9e); } .ds-role button:hover { padding-left: .625rem; background: rgb(255 255 255 / .65); } .ds-role button:focus-visible { outline: 2px solid var(--focus, #1b5a9e); outline-offset: 2px; }"
     },
     {
-      "name": "Progress Log",
+      "name": "Error Card",
+      "kind": "card",
+      "refersTo": "error-card",
+      "description": "A failed answer: bold red \"Erreur\" on the entry line, message on a pink card.",
+      "html": "<div><div class=\"ds-err-line\"><time>14:35</time><span class=\"ds-err-kind\">Erreur</span></div><div class=\"ds-err\">La réponse n’a pas pu être générée. Réessayez dans un instant.</div></div>",
+      "css": ".ds-err-line { display: flex; gap: .5rem; margin-bottom: .625rem; color: var(--muted, #5d6878); font: .875rem/1.3 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-err-line time { color: var(--title, #12417a); font-weight: 700; } .ds-err-kind { color: var(--alert, #c52a2e); font-weight: 700; } .ds-err-kind::before { content: '·'; margin-right: .5rem; color: var(--muted, #5d6878); font-weight: 400; } .ds-err { max-width: 44rem; padding: 1rem 1.25rem; border-radius: 8px; background: var(--alert-wash, #fce9ea); color: var(--ink, #1d232b); font: 1.0625rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Colophon",
       "kind": "custom",
-      "description": "Tool steps logged with times: solid line done, marching dashed line running.",
-      "html": "<div class=\"ds-progress\"><div class=\"ds-step\"><time>16:58</time><span>Recherche dans les règles</span><span></span></div><div class=\"ds-step ds-step--current\"><time>16:59</time><span>Lecture de la règle 30.3…</span><span class=\"ds-elapsed\">12 s</span></div></div>",
-      "css": ".ds-progress { max-width: 40rem; color: var(--muted, #556173); font: .9375rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-step { display: grid; grid-template-columns: 1.5rem 3.5rem auto auto; justify-content: start; align-items: baseline; gap: .5rem; padding: .1875rem 0; } .ds-step::before { content: ''; align-self: center; height: 2px; background: var(--rule, #2f6fb5); } .ds-step time, .ds-elapsed { font: 500 1rem 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; } .ds-step--current { color: var(--ink, #1d232b); font-weight: 700; } .ds-step--current time { color: var(--muted, #556173); } .ds-step--current::before { background: repeating-linear-gradient(90deg, var(--rule, #2f6fb5) 0 4px, transparent 4px 7px); background-size: 14px 2px; animation: ds-dash 1s linear infinite; } @keyframes ds-dash { to { background-position: 14px 0; } } @media (prefers-reduced-motion: reduce) { .ds-step--current::before { animation: none; } }"
+      "refersTo": "colophon",
+      "description": "Home footer, like a slide footer: committee name and web address on one baseline.",
+      "html": "<footer class=\"ds-colophon\"><p>Comité Départemental de Voile des Ardennes</p><a href=\"#\">www.cdv-ardennes.fr</a></footer>",
+      "css": ".ds-colophon { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line, #d9e6f3); color: var(--muted, #5d6878); font: .875rem 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-colophon p { margin: 0; } .ds-colophon a { color: var(--blue, #1b5a9e); text-decoration: none; } .ds-colophon a:hover { text-decoration: underline; text-underline-offset: .2em; }"
     }
   ],
   "narrative": {
-    "northStar": "The Race Committee Sheet",
-    "overview": "Every screen is a printed form the committee fills in on the water: a white sheet, a form-blue header band, a margin column ruled in printed blue, and rows below waiting for the next entry. The conversation is not a stream of bubbles; it is a log. Each exchange is an entry with its time, its kind and its cited references in the margin, then the question or the ruling in the main column. Empty rows keep running down to the composer, which is simply the next blank row. Before the first question there is no sheet yet: the band continues into a drenched blue hero that asks the question, and the field moves down onto the sheet once it is asked.\n\nThe system is built for officials reading in glare, on a phone in one hand, or at a jury desk with long rulings. Density is moderate and legibility is absolute: a hyperlegible text face at 17px, a condensed face reserved for figures and column heads, tabular numerals everywhere a time or reference appears. Colour is committed at page scale: form blue owns the band and the rules, and two small accents each have exactly one job. Depth comes from hairline seams, never shadows.\n\nDark mode is the same sheet at night: a night-blue ground, chalk-blue rules, the band kept as form blue. The thesis rejects grey-ground rounded chat bubbles and a centred lone-accent chat layout.",
+    "northStar": "The Course Deck",
+    "overview": "Layline is set like the course decks of the Comité Départemental de Voile des Ardennes: white slides, navy titles, the committee's logo in colour at the top right, pale blue cards, navy badges, and the sail curves of the cover cropped on the left edge. The home is the deck's cover slide: the sail curves, a navy heading, a grey lede, then the question field. The conversation is a run of exam slides: each question sits in a navy band, the answer follows on white, cited rules are boxed in pale blue like the deck's answer letters, and the references travel above each entry as navy badges like the deck's VHF channel badges.\n\nThe identity is borrowed, not invented. The palette is sampled from the deck, the logo is the committee's own artwork in colour, and the one face that is not the text face is the heavy slanted Barlow Condensed of the \"Layline\" wordmark, echoing the lettering of the logo beside it. Everything else is set in Atkinson Hyperlegible Next, chosen over the deck's Arial because the app is read in sunlight on the water, on a phone in one hand.\n\nDensity is calm: one centred column, generous padding, 17px body, 8px corners. Depth is flat: tonal cards and hairlines, no shadows. Dark mode is the deck's divider slides: a deep navy page lit by the sail blues, with the logo kept on a white plate.",
     "keyCharacteristics": [
-      "One strict two-column grid (margin column + entry column) shared by column heads, entries and composer.",
-      "An empty page at \"/\" that is not yet a sheet: the band drenches down into a form-blue hero holding the question field, then four ruled role columns of suggested questions. The first question removes it and the field becomes the sheet's last row.",
-      "Form blue at page scale; signal red and highlighter yellow as single-purpose accents.",
-      "Atkinson Hyperlegible Next for words, Barlow Condensed for figures and column heads, tabular figures.",
-      "Hairline and 2px rules as the only structure; no shadows.",
-      "State shown as line form: solid line for a finished step, animated dashed line for the running one."
+      "White pages and a white header; the colour logo sits on white at the right, \"Layline\" in navy at the left.",
+      "Navy for titles, question bands, the send button, reference badges and table heads; blue for card titles, links, rule boxes and list markers.",
+      "Pale blue cards (role cards, quotes, code, zebra rows, rule boxes) as the only containers.",
+      "The sail curves of the cover as the single decorative motif, cropped on the left edge of the home.",
+      "Atkinson Hyperlegible Next for every word; Barlow Condensed 700 italic for the wordmark alone.",
+      "Two radii: 8px for cards, bands, fields and buttons; 5px for badges and the logo plate.",
+      "Flat: no shadows anywhere."
     ],
     "rules": [
       {
-        "name": "The Form-Blue Ownership Rule",
-        "body": "Blue is the page's structure, not a highlight: band, margin, rules, column heads. New surfaces carry the band and the printed rules before they add any other colour.",
+        "name": "The Deck Palette Rule",
+        "body": "Every colour comes from the course deck. New surfaces use navy for what is asked or cited, blue for what is linked or labelled, pale blue for what is grouped; they do not add a hue.",
         "section": "colors"
       },
       {
-        "name": "The Signal Red Rule",
-        "body": "Red marks the one action that sends and the text of a failure. It never decorates, never labels, never fills a second button.",
+        "name": "The Alert-Only Red Rule",
+        "body": "Red marks a failure and nothing else. No red button, no red accent, no red decoration.",
         "section": "colors"
       },
       {
-        "name": "The Highlighter Rule",
-        "body": "Yellow sits only behind a cited rule number (and the user's selection). If it marks anything else, it stops meaning \"this is a rule reference\".",
+        "name": "The Cyan Is Paint Rule",
+        "body": "Sail Cyan (3.5:1) and Card Edge (1.6:1) are decorative. Neither ever sets text or the only edge of a control.",
         "section": "colors"
       },
       {
-        "name": "The Two Hands Rule",
-        "body": "Words are set in Atkinson; numbers, times, references and column heads are set in Barlow Condensed with tabular figures. Never set prose in the condensed face, never set a time in the text face.",
+        "name": "The Colour Logo Rule",
+        "body": "The CD Voile Ardennes logo is always in full colour on white: on the white header by day, on a white plate (5px corners) at night. It is never knocked out on navy; that version failed contrast. The FFVoile logo and partner logos are never used.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Atkinson Hyperlegible Next sets every word. Barlow Condensed exists in one cut (700 italic) for one word, \"Layline\". Never set a title, figure or label in it.",
         "section": "typography"
       },
       {
-        "name": "The No Hero Rule",
-        "body": "Nothing exceeds 28px, with one deliberate exception: the home heading (display, up to 2.75rem), which lives only on the empty page at \"/\" and disappears with it on the first question. The sheet, entries, rulings and any other surface stay at or under 28px; this is a working document, read at arm's length in glare, and size goes to body legibility. A second exception is a new decision, not a precedent.",
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow or kicker label above a heading, even though the deck prints one above its titles. The entry line is metadata (time, kind, references), sentence case, never a section label.",
         "section": "typography"
       },
       {
-        "name": "The One Grid Rule",
-        "body": "Any new row on the sheet uses the margin-column + entry-column grid. Metadata (time, kind, references, step) belongs in the margin; content belongs in the entry column. The home is not a row of the sheet; it stands before the sheet exists and leaves no trace on it.",
+        "name": "The Single Column Rule",
+        "body": "The conversation is one centred column, read top to bottom like a slide. Metadata goes on the entry line above the content, not in a side column.",
         "section": "layout"
       },
       {
-        "name": "The Hairline Seam Rule",
-        "body": "If something needs separating, draw a rule. 1px for seams, 2px for the edges of fixed regions. No box-shadow, no blur, no lifted cards.",
+        "name": "The Flat Slide Rule",
+        "body": "If something needs grouping, give it a pale blue card; if it needs separating, draw a 1px line. No box-shadow, no blur, no lifted card.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put every new row on the margin-column + entry-column grid (8.5rem margin, 1.75rem entry indent).",
-      "**Do** set times, references and column heads in Barlow Condensed with tabular figures.",
-      "**Do** separate with rules: 1px seams, 2px edges of sticky regions, printed blue for structure and soft rule for rows.",
-      "**Do** keep touch targets at 2.75rem minimum and the primary action at 3.5rem.",
-      "**Do** keep sticky layers opaque on the sheet ground so the ruled rows never bleed through.",
-      "**Do** back diagrams and flag images with white in both schemes.",
-      "**Do** hand off from the home to the sheet by moving the question field onto the sheet, never by rendering a second field.",
-      "**Do** show running state as line form (solid done, dashed running) and drop the animation under reduced motion."
+      "**Do** take every colour from the deck palette: navy for questions, badges, send and table heads; blue for card titles, links and rule boxes; Card Blue for every card.",
+      "**Do** keep the CD Voile Ardennes logo in full colour on white, on a white plate (5px corners) in dark mode.",
+      "**Do** set every word in Atkinson Hyperlegible Next; keep body at 17px and prose at the 44rem measure.",
+      "**Do** use 8px corners for cards, bands, fields and buttons, 5px for badges and the logo plate.",
+      "**Do** keep fields and outline buttons on the 1.5px Field Edge stroke (3.4:1), and touch targets at 2.75rem minimum (3.5rem for send, field and suggested questions).",
+      "**Do** show cited references as navy badges on the entry line and cited rules as pale blue boxes in the text.",
+      "**Do** back diagrams and flags with white in both schemes.",
+      "**Do** drop the entry rise and the marching dash under reduced motion."
     ],
     "donts": [
-      "**Don't** use grey-ground rounded chat bubbles or a centred lone-accent chat layout.",
+      "**Don't** use red for anything but alerts: no red send button, no red accent.",
+      "**Don't** set text in Sail Cyan (3.5:1) or use Card Edge (1.6:1) as the only edge of a control.",
+      "**Don't** knock the logo out on navy, and don't use the FFVoile logo or partner logos.",
+      "**Don't** add eyebrow or kicker labels above headings, even though the deck uses one.",
+      "**Don't** use Barlow Condensed for anything but the \"Layline\" wordmark.",
       "**Don't** use box-shadow or blur for depth.",
-      "**Don't** use signal red for anything but the send action and errors.",
-      "**Don't** use highlighter yellow for anything but cited rule numbers and selection.",
-      "**Don't** round controls beyond 4px; the circular logo seal is the only full curve.",
-      "**Don't** set prose in Barlow Condensed or go above 28px anywhere but the home heading."
+      "**Don't** round beyond 8px or use pills.",
+      "**Don't** add a second decorative motif; the sail curves on the home are the only one."
     ]
   }
 }
