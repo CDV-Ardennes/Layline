@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\RcvPrompt;
+use App\Tests\Double\TestMediaUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;

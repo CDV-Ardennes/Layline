@@ -20,19 +20,19 @@ class ChatMessage
 {
     #[Id]
     #[Column(type: 'uuid')]
-    private(set) Uuid $id;
+    public private(set) Uuid $id;
 
     #[Column(type: 'datetime_immutable')]
-    private(set) \DateTimeImmutable $createdAt;
+    public private(set) \DateTimeImmutable $createdAt;
 
     public function __construct(
         #[ManyToOne(targetEntity: Conversation::class, inversedBy: 'messages')]
         #[JoinColumn(nullable: false, onDelete: 'CASCADE')]
-        private(set) Conversation $conversation,
+        public private(set) Conversation $conversation,
         #[Column(enumType: Role::class)]
-        private(set) Role $role,
+        public private(set) Role $role,
         #[Column(type: 'text')]
-        private(set) string $content,
+        public private(set) string $content,
     ) {
         $this->id = Uuid::v7();
         $this->createdAt = new \DateTimeImmutable();

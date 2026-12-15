@@ -1,0 +1,9 @@
+parameters:
+    # Next step is "max": it adds about 60 errors, nearly all about mixed values read from the YAML front matter and
+    # the metadata of the RAG documents.
+    level: 8
+    paths:
+        - src
+        - tests
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml

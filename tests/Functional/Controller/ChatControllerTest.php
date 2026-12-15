@@ -121,6 +121,9 @@ final class ChatControllerTest extends WebTestCase
 
     private function asyncTransport(): InMemoryTransport
     {
-        return self::getContainer()->get('messenger.transport.async');
+        $transport = self::getContainer()->get('messenger.transport.async');
+        self::assertInstanceOf(InMemoryTransport::class, $transport);
+
+        return $transport;
     }
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\DocumentCorpus;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
+use App\Tests\Double\TestMediaUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Store\Document\TextDocument;
@@ -21,10 +21,10 @@ final class RcvDocumentLoaderTest extends TestCase
      */
     private function load(): array
     {
-        return [...new RcvDocumentLoader(
+        return iterator_to_array(new RcvDocumentLoader(
             new RcvCorpus(self::FIXTURES.'/cas', self::FIXTURES.'/md', TestMediaUrls::create()),
             new DocumentCorpus(DocumentCorpusTest::FIXTURES, TestMediaUrls::create()),
-        )->load()];
+        )->load(), false);
     }
 
     public function testOneDocumentPerCasePerAppendixRuleAndPerPartOfADocumentSection(): void

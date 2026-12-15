@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\RcvCorpus;
+use App\Tests\Double\TestMediaUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;

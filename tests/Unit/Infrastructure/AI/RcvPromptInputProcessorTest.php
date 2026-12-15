@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\RcvPrompt;
 use App\Infrastructure\AI\RcvPromptInputProcessor;
+use App\Tests\Double\TestMediaUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Agent\Input;

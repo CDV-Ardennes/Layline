@@ -19,6 +19,48 @@ env:
   PHP_EXTENSIONS: apcu, gd, intl, mbstring, pcntl, pdo_pgsql, zip
 
 jobs:
+  code-quality:
+    name: Code quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          tools: composer
+          coverage: none
+
+      - name: Get the Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Code style
+        run: docker run --rm -v "$PWD":/app -w /app ghcr.io/php-cs-fixer/php-cs-fixer:3-php8.5 check --diff
+
+      - name: Lint
+        run: |
+          bin/console lint:container
+          bin/console lint:yaml --parse-tags config
+          bin/console lint:twig templates
+          bin/console doctrine:schema:validate --skip-sync
+
+      # PHPStan reads the container of the dev environment.
+      - name: Build the dev container
+        run: bin/console cache:warmup --env=dev
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit 1G --no-progress
+
   tests:
     name: Tests
     runs-on: ubuntu-latest
@@ -66,6 +108,9 @@ jobs:
         run: |
           bin/console doctrine:database:create --env=test --if-not-exists
           bin/console doctrine:migrations:migrate --env=test --no-interaction
+
+      - name: Check that the migrations match the mapping
+        run: bin/console doctrine:schema:validate --env=test
 
       - name: PHPUnit
         run: vendor/bin/phpunit --testdox
@@ -145,7 +190,7 @@ jobs:
   deploy:
     name: Deploy
     if: github.event_name == 'push'
-    needs: [ tests, docker, helm ]
+    needs: [ code-quality, tests, docker, helm ]
     # The secrets of the app are secrets of the environment "prod". MISTRAL_API_KEY, OKE_KUBECONFIG and OCI_* are
     # secrets of the organisation (cdv-kubernetes-cluster writes the last two).
     environment:

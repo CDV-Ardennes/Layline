@@ -5,7 +5,7 @@ namespace App\Infrastructure\AI\Rag;
 
 /**
  * One section (heading carrying an anchor) of a referee document of data/divers: judges manual,
- * CCA directives, sailing instruction templates…
+ * CCA directives, sailing instruction templates….
  */
 final readonly class DocumentSection
 {

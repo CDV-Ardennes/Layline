@@ -20,10 +20,10 @@ class Conversation
 {
     #[Id]
     #[Column(type: 'conversation_id')]
-    private(set) ConversationId $id;
+    public private(set) ConversationId $id;
 
     #[Column(type: 'datetime_immutable')]
-    private(set) \DateTimeImmutable $createdAt;
+    public private(set) \DateTimeImmutable $createdAt;
 
     /** @var Collection<int, ChatMessage> */
     #[OneToMany(targetEntity: ChatMessage::class, mappedBy: 'conversation', cascade: ['persist'], orphanRemoval: true)]

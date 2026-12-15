@@ -14,10 +14,10 @@ use Symfony\AI\Agent\Toolbox\Attribute\AsTool;
 final class EffetCourantTool
 {
     /**
-     * @param float $vent_noeuds         force du vent mesuré depuis un bateau au mouillage, en nœuds
-     * @param float $vent_direction      direction d’où vient le vent, en degrés (0 = nord)
-     * @param float $courant_noeuds      force du courant, en nœuds
-     * @param float $courant_direction   direction vers laquelle porte le courant, en degrés (270 = courant qui porte à l’ouest)
+     * @param float $vent_noeuds       force du vent mesuré depuis un bateau au mouillage, en nœuds
+     * @param float $vent_direction    direction d’où vient le vent, en degrés (0 = nord)
+     * @param float $courant_noeuds    force du courant, en nœuds
+     * @param float $courant_direction direction vers laquelle porte le courant, en degrés (270 = courant qui porte à l’ouest)
      */
     public function __invoke(float $vent_noeuds, float $vent_direction, float $courant_noeuds, float $courant_direction): string
     {

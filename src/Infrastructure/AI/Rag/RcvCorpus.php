@@ -128,7 +128,7 @@ final class RcvCorpus
                     continue;
                 }
                 // restated RCV rules are numbered without the appendix letter: "B 44.2" -> "**44.2**"
-                $number = preg_replace('/^[A-Z] /', '', $reference);
+                $number = (string) preg_replace('/^[A-Z] /', '', $reference);
                 if (preg_match('/^\*\*'.preg_quote($number, '/').'\*\*.*?(?=^\*\*[A-Z]?\d+(?:\.\d+)*\*\*|^#|\z)/ms', $section->markdown, $match)) {
                     return new AnnexSection($section->annex, $section->annexTitle, $reference, $section->anchor, trim($match[0]), $section->source);
                 }

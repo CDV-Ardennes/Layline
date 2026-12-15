@@ -57,7 +57,7 @@ final class DocumentCorpusTest extends TestCase
     {
         self::assertStringContainsString(
             '![Positionnement au départ](/media/divers/images/manuel-du-juge/i10-depart.png)',
-            $this->corpus->section('Manuel du juge F.4.8')?->markdown ?? '',
+            $this->corpus->section('Manuel du juge F.4.8')->markdown ?? '',
         );
     }
 

@@ -9,6 +9,8 @@ namespace App\Domain\RaceDocument;
  * - paragraphs starting with `**Option 2** :` or `**4.2.1 Option grade 5** :`: alternatives, one to keep;
  * - `> [!note-organisateur]` callouts: instructions to the organiser, never published;
  * - clause "entete": title and header of the document.
+ *
+ * @phpstan-type Block array{kind: 'note'|'marker'|'text', text: string}|array{kind: 'option', text: string, group: string, option: string, prefix: string|null}
  */
 final class Template
 {
@@ -17,7 +19,7 @@ final class Template
     private const string FIELD = '/\{\{(.+?)}}/u';
     public const string HEADER = 'entete';
 
-    /** @var array<string, list<array{kind: string, text: string, group?: string, option?: string, prefix?: string}>> clause key => blocks */
+    /** @var array<string, list<Block>> clause key => blocks */
     private array $blocks = [];
 
     /**
@@ -238,7 +240,7 @@ final class Template
     }
 
     /**
-     * @return list<array{kind: string, text: string, group?: string, option?: string, prefix?: string|null}>
+     * @return list<Block>
      */
     private static function blocks(TemplateClause $clause): array
     {
