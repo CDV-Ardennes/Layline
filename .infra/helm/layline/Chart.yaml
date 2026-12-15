@@ -1,0 +1,8 @@
+apiVersion: v2
+name: layline
+description: Layline, the racing rules assistant for FFVoile race officials, on the cluster of CDV Ardennes.
+type: application
+version: 0.1.0
+home: https://github.com/CDV-Ardennes/Layline
+sources:
+  - https://github.com/CDV-Ardennes/Layline

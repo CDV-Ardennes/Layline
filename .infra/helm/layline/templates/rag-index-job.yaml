@@ -1,0 +1,53 @@
+# The RAG index: the cases, appendices and referee documents of data/, embedded with Mistral into pgvector. It runs on
+# each release, after the migrations, so that the index matches the documents of the image. The ids are stable
+# (UUID v5, RcvDocumentLoader): indexing again updates the documents instead of duplicating them. A document removed
+# from data/ stays in the index.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rag-index
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+    app.kubernetes.io/component: rag-index
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "1"
+    # The Job of the last release stays, with its logs, until the next one.
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  # Mistral may refuse a request with a rate limit. When the Job fails anyway, the release rolls back.
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        {{- include "layline.selectorLabels" "rag-index" | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      {{- include "layline.podSecurityContext" . | nindent 6 }}
+      # Creates the table and its indexes when they are missing. The extension exists already (database.yaml).
+      initContainers:
+        - name: setup
+          image: {{ include "layline.image" . | quote }}
+          args: [ bin/console, ai:store:setup, ai.store.postgres.rcv ]
+          env:
+            {{- include "layline.env" . | nindent 12 }}
+          {{- include "layline.envFrom" . | nindent 10 }}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 384Mi
+      containers:
+        - name: index
+          image: {{ include "layline.image" . | quote }}
+          args: [ bin/console, ai:store:index, rcv ]
+          env:
+            {{- include "layline.env" . | nindent 12 }}
+          {{- include "layline.envFrom" . | nindent 10 }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              memory: 512Mi

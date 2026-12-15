@@ -1,0 +1,4 @@
+# The only value: the tag of ghcr.io/cdv-ardennes/layline to deploy, "sha-<commit>". The CI gives it. What doesn't
+# change without a commit (host, storage, resources) is written in the templates.
+image:
+  tag: ""

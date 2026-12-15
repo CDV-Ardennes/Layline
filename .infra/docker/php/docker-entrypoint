@@ -27,8 +27,21 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
         echo "The database is now ready and reachable"
     fi
 
-    if [ "$( find ./migrations -iname '*.php' -print -quit )" ]; then
+    # In dev, the web server migrates, and the worker starts once the web server is healthy. A worker that migrated too
+    # would race with the web server, or with a "make reset" run right after the start.
+    # In production, a Helm Job migrates once the new pods are ready: the pods never migrate.
+    if [ "$1" = 'frankenphp' ] && [ "$APP_ENV" = 'dev' ] && [ "$( find ./migrations -iname '*.php' -print -quit )" ]; then
         php bin/console doctrine:migrations:migrate --no-interaction --all-or-nothing
+    fi
+
+    # In production, the worker waits for the migrate Job. On the first install the schema is empty, and the transport
+    # doesn't create its table (auto_setup=0): the worker would crash, Helm would never see it ready, and would never
+    # start the Job. The pod has no probe, so it is ready while it waits.
+    if [ "$APP_ENV" != 'dev' ] && [ "$1" = 'bin/console' ] && [ "$2" = 'messenger:consume' ]; then
+        until php bin/console doctrine:migrations:up-to-date --no-interaction > /dev/null 2>&1; do
+            echo "Waiting for the migrations..."
+            sleep 5
+        done
     fi
 fi
 
