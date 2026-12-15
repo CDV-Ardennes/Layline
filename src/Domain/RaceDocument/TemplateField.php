@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Domain\RaceDocument;
 
 /**
- * A value the organiser fills in: {{Nom de la compétition}}, {{temps sur temps | temps sur distance}}…
+ * A value the organiser fills in: {{Nom de la compétition}}, {{temps sur temps | temps sur distance}}….
  */
 final readonly class TemplateField
 {

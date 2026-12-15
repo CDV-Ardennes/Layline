@@ -16,10 +16,10 @@ class User
 {
     #[Id]
     #[Column(type: 'user_id')]
-    private(set) UserId $id;
+    public private(set) UserId $id;
 
     #[Column(type: 'email', length: 180)]
-    private(set) Email $email;
+    public private(set) Email $email;
 
     public function __construct(Email $email)
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Domain\RaceDocument;
 
 /**
- * One clause of a notice of race or sailing instructions template: "12.3", "preambule", "entete"…
+ * One clause of a notice of race or sailing instructions template: "12.3", "preambule", "entete"….
  */
 final readonly class TemplateClause
 {

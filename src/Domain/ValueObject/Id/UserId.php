@@ -8,7 +8,7 @@ use Symfony\Component\Uid\Uuid;
 
 final readonly class UserId
 {
-    private(set) Uuid $value;
+    public private(set) Uuid $value;
 
     public function __construct(string $value)
     {

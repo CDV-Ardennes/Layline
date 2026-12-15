@@ -9,10 +9,10 @@ namespace App\Domain\RaceDocument;
 final readonly class FilledDocument
 {
     /**
-     * @param string               $markdown publishable document, without organiser notes
-     * @param list<TemplateField>  $missing  fields left as "[À COMPLÉTER : …]"
-     * @param list<string>         $undecided clauses whose options were all kept, marked "[À CHOISIR]"
-     * @param list<string>         $unknown  field, option or clause ids given that the template does not have
+     * @param string              $markdown  publishable document, without organiser notes
+     * @param list<TemplateField> $missing   fields left as "[À COMPLÉTER : …]"
+     * @param list<string>        $undecided clauses whose options were all kept, marked "[À CHOISIR]"
+     * @param list<string>        $unknown   field, option or clause ids given that the template does not have
      */
     public function __construct(
         public string $markdown,

@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Infrastructure\AI\Rag;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\DocumentCorpus;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
 use App\Infrastructure\AI\Rag\RechercherTool;
 use App\Tests\Double\KeywordVectorizer;
+use App\Tests\Double\TestMediaUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Store\InMemory\Store;
@@ -80,7 +80,7 @@ final class RechercherToolTest extends TestCase
 
     public function testPartsOfALongSectionAreListedOnce(): void
     {
-        self::assertSame(1, substr_count(($this->tool)('témoin preuves instruction', 'document'), 'Manuel du juge F.4.9'.' – Témoins'));
+        self::assertSame(1, substr_count(($this->tool)('témoin preuves instruction', 'document'), 'Manuel du juge F.4.9 – Témoins'));
     }
 
     public function testTheRoleKeepsOnlyDocumentsWrittenForIt(): void

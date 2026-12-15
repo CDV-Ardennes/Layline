@@ -23,7 +23,12 @@ final class KeywordVectorizer implements VectorizerInterface
             return array_map(fn ($value) => $this->vectorize($value, $options), $values);
         }
         if ($values instanceof EmbeddableDocumentInterface) {
-            return new VectorDocument($values->getId(), $this->embed($values->getContent()), $values->getMetadata());
+            $content = $values->getContent();
+            if (!\is_string($content)) {
+                throw new \InvalidArgumentException('Only text documents can be vectorized.');
+            }
+
+            return new VectorDocument($values->getId(), $this->embed($content), $values->getMetadata());
         }
 
         return $this->embed((string) $values);
@@ -38,6 +43,6 @@ final class KeywordVectorizer implements VectorizerInterface
         }
         $vector[self::DIMENSIONS - 1] = 0.1; // never a zero vector (cosine distance)
 
-        return new Vector($vector);
+        return new Vector(array_values($vector));
     }
 }

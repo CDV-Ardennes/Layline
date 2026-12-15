@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Infrastructure\AI\Rag;
 
-use App\Tests\Double\TestMediaUrls;
 use App\Infrastructure\AI\Rag\DocumentCorpus;
 use App\Infrastructure\AI\Rag\RcvCorpus;
 use App\Infrastructure\AI\Rag\RcvDocumentLoader;
 use App\Infrastructure\AI\Rag\RcvSearch;
 use App\Tests\Double\KeywordVectorizer;
+use App\Tests\Double\TestMediaUrls;
 use App\Tests\Unit\Infrastructure\AI\Rag\DocumentCorpusTest;
 use Symfony\AI\Store\ManagedStoreInterface;
 use Symfony\AI\Store\StoreInterface;
@@ -56,7 +56,7 @@ final class RcvSearchTest extends KernelTestCase
         $vectorizer = new KeywordVectorizer();
         $this->store->add($vectorizer->vectorize([...self::loader()->load()]));
 
-        self::assertSame(13, $this->store->count());
+        self::assertCount(13, $this->store);
     }
 
     public function testItFindsByMeaningAndByExactWords(): void
