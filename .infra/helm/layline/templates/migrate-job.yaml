@@ -1,0 +1,39 @@
+# The migrations. Helm starts this hook once the new pods are ready, so the new web code runs on the old schema for a
+# few seconds: each migration must stay compatible with the code of the previous release. The worker waits for this
+# Job before it consumes (docker-entrypoint). When the Job fails, "helm upgrade --rollback-on-failure" rolls the
+# release back, and --all-or-nothing leaves the schema unchanged.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    # Before the RAG index (rag-index-job.yaml), which writes in a table that a migration may change.
+    helm.sh/hook-weight: "0"
+    # The Job of the last release stays, with its logs, until the next one.
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        {{- include "layline.selectorLabels" "migrate" | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      {{- include "layline.podSecurityContext" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "layline.image" . | quote }}
+          args: [ bin/console, doctrine:migrations:migrate, --no-interaction, --all-or-nothing ]
+          env:
+            {{- include "layline.env" . | nindent 12 }}
+          {{- include "layline.envFrom" . | nindent 10 }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 384Mi

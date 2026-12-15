@@ -1,0 +1,35 @@
+# The Messenger worker. No probe, like in compose. The entrypoint waits for the database, then for the migrate Job,
+# before it consumes: the pod is ready meanwhile, so Helm starts the Job, and the worker never runs on an old schema.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "layline.selectorLabels" "worker" | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "layline.selectorLabels" "worker" | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      {{- include "layline.podSecurityContext" . | nindent 6 }}
+      containers:
+        - name: worker
+          image: {{ include "layline.image" . | quote }}
+          args: [ bin/console, messenger:consume, async, --time-limit=3600, --memory-limit=256M ]
+          env:
+            {{- include "layline.env" . | nindent 12 }}
+          {{- include "layline.envFrom" . | nindent 10 }}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 384Mi

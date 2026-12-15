@@ -4,10 +4,19 @@ ARG DEBIAN_VERSION=trixie
 
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-${DEBIAN_VERSION} AS app
 
-LABEL org.opencontainers.image.source=https://github.com/cvvfcm/iarbitre
+# The base image sets its own vendor, version, revision and creation date. The empty values hide them, and the CI
+# gives the revision and the creation date of the Layline build. The source links the GHCR package to the repository,
+# which lets the CI push with its GITHUB_TOKEN.
+LABEL org.opencontainers.image.vendor="CDV Ardennes"
+LABEL org.opencontainers.image.version=""
+LABEL org.opencontainers.image.revision=""
+LABEL org.opencontainers.image.created=""
+LABEL org.opencontainers.image.title=Layline
+LABEL org.opencontainers.image.source=https://github.com/CDV-Ardennes/Layline
+LABEL org.opencontainers.image.url=https://github.com/CDV-Ardennes/Layline
 LABEL org.opencontainers.image.licenses=AGPL-3.0-or-later
 LABEL org.opencontainers.image.authors="Yohan Giarelli <yohan@giarel.li>"
-LABEL org.opencontainers.image.description="An application for managing volunteer work and donations for non-profit organizations."
+LABEL org.opencontainers.image.description="Racing rules assistant for FFVoile race officials."
 
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 

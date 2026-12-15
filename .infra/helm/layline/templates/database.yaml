@@ -1,0 +1,40 @@
+# The PostgreSQL of Layline, run by the CloudNativePG operator of the cluster. The operator creates the Service
+# layline-db-rw and the Secret layline-db-app (the credentials of the owner), which gives DATABASE_URL. One instance on
+# longhorn-cnpg: no standby and no backup yet.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: layline-db
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+  annotations:
+    # "helm uninstall" keeps the database. Deleting it is a deliberate "kubectl delete cluster layline-db".
+    helm.sh/resource-policy: keep
+spec:
+  instances: 1
+  # The major version of dev (compose.yaml) and of serverVersion in DATABASE_URL. The "standard" flavour ships
+  # pgvector, which the RAG store needs.
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
+  bootstrap:
+    initdb:
+      database: app
+      owner: app
+      # The owner isn't a superuser and can't create the extension. "ai:store:setup" creates it only if it is missing.
+      postInitApplicationSQL:
+        - CREATE EXTENSION IF NOT EXISTS vector
+  storage:
+    storageClass: longhorn-cnpg
+    size: 2Gi
+  postgresql:
+    # The defaults of PostgreSQL and CloudNativePG keep up to 1.5 GB of WAL, most of the volume.
+    parameters:
+      max_wal_size: 256MB
+      min_wal_size: 64MB
+      wal_keep_size: 64MB
+      shared_buffers: 64MB
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 256Mi

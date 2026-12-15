@@ -1,0 +1,26 @@
+# The environment that isn't secret. The secrets are in the Secret "layline", which the deploy job of the CI writes.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: layline-config
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+data:
+  DEFAULT_URI: https://layline.cdv-ardennes.fr
+  # A migration creates the table of the Messenger messages, so the transport must not create it first. The worker
+  # waits for the migrations before it consumes (docker-entrypoint).
+  MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+  # TLS ends at Traefik. The app reads X-Forwarded-Proto from the cluster network, so that the URLs it generates and
+  # the cookies use HTTPS.
+  SYMFONY_TRUSTED_PROXIES: private_ranges
+  # The app publishes to the hub of the web pod through the Service, from the web pod and from the worker.
+  MERCURE_URL: http://web/.well-known/mercure
+  MERCURE_PUBLIC_URL: https://layline.cdv-ardennes.fr/.well-known/mercure
+  MERCURE_ISSUER: https://layline.cdv-ardennes.fr
+  # The updates are public: nobody logs in, and the topic holds an unguessable UUIDv7 (MercureAnswerStream). The
+  # browser subscribes without a token.
+  MERCURE_EXTRA_DIRECTIVES: anonymous
+  # Scaleway Object Storage. The bucket must exist: nothing here creates it. S3_PREFIX comes from .env.
+  S3_ENDPOINT: https://s3.fr-par.scw.cloud
+  S3_REGION: fr-par
+  S3_BUCKET: Layline
