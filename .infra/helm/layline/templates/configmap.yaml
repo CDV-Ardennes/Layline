@@ -23,4 +23,4 @@ data:
   # Scaleway Object Storage. The bucket must exist: nothing here creates it. S3_PREFIX comes from .env.
   S3_ENDPOINT: https://s3.fr-par.scw.cloud
   S3_REGION: fr-par
-  S3_BUCKET: Layline
+  S3_BUCKET: layline
