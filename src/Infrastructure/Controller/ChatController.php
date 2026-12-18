@@ -5,20 +5,16 @@ namespace App\Infrastructure\Controller;
 
 use App\Application\Chat\AskQuestion;
 use App\Domain\Exception\ConversationException;
-use App\Domain\Exception\ValueObjectException;
 use App\Domain\Model\ChatMessage;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\User;
-use App\Domain\Repository\ConversationRepository;
 use App\Domain\ValueObject\Id\ConversationId;
 use App\Infrastructure\Mercure\MercureAnswerStream;
-use App\Infrastructure\Security\ConversationVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Symfony\Component\Mercure\Authorization;
 use Symfony\Component\Mercure\Jwt\Grant;
@@ -29,7 +25,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class ChatController extends AbstractController
 {
     public function __construct(
-        private readonly ConversationRepository $conversations,
+        private readonly OwnedConversations $owned,
         private readonly AskQuestion $askQuestion,
         private readonly Authorization $mercure,
     ) {
@@ -85,20 +81,8 @@ final class ChatController extends AbstractController
         ], Response::HTTP_ACCEPTED);
     }
 
-    /**
-     * Someone else's conversation is not found either: nobody learns that it exists.
-     */
     private function find(string $id): Conversation
     {
-        try {
-            $conversation = $this->conversations->get(new ConversationId($id));
-        } catch (ValueObjectException|ConversationException $e) {
-            throw new NotFoundHttpException($e->getMessage(), $e);
-        }
-        if (!$this->isGranted(ConversationVoter::ACCESS, $conversation)) {
-            throw new NotFoundHttpException(\sprintf('Conversation "%s" not found.', $id));
-        }
-
-        return $conversation;
+        return $this->owned->get($id);
     }
 }

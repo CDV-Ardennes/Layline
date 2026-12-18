@@ -1,7 +1,7 @@
 services:
   php:
     image: ${IMAGE_PREFIX:-ghcr.io/cdv-ardennes/iarbitre/}php:${APP_VERSION:-latest}
-    depends_on: [ database ]
+    depends_on: [ database, gotenberg ]
     restart: unless-stopped
     environment: &php-environment
       SERVER_NAME: ${SERVER_NAME:-localhost}
@@ -11,6 +11,7 @@ services:
       MERCURE_ISSUER: ${MERCURE_ISSUER:-https://localhost}
       MERCURE_URL: ${MERCURE_URL:-http://php/.well-known/mercure}
       MERCURE_PUBLIC_URL: ${MERCURE_PUBLIC_URL:-https://${SERVER_NAME:-localhost}/.well-known/mercure}
+      GOTENBERG_DSN: ${GOTENBERG_DSN:-http://gotenberg:3000}
     build:
       context: .
       target: app
@@ -37,6 +38,14 @@ services:
     command: [ 'bin/console', 'messenger:consume', 'async', '--time-limit=3600', '--memory-limit=256M' ]
     healthcheck:
       disable: true
+
+  # Renders the notices of race and sailing instructions as PDF (headless Chromium), see src/Infrastructure/Pdf
+  gotenberg:
+    image: gotenberg/gotenberg:8.40
+    restart: unless-stopped
+    # The PDF is made from the HTML the app uploads, diagrams inlined: Chromium reaches nothing but the uploaded files
+    # (the allow list is exclusive), and LibreOffice is not used.
+    command: [ 'gotenberg', '--chromium-allow-list=^file:///tmp/', '--libreoffice-disable-routes' ]
 
   database:
     image: pgvector/pgvector:pg18-trixie

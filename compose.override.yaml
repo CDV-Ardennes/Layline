@@ -30,6 +30,12 @@ services:
         published: ${DATABASE_PORT:-5432}
         protocol: tcp
 
+  gotenberg:
+    ports:
+      - target: 3000
+        published: ${GOTENBERG_PORT:-3000}
+        protocol: tcp
+
   s3mock:
     image: adobe/s3mock:5.2
     restart: unless-stopped

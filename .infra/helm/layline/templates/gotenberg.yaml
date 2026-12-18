@@ -1,0 +1,65 @@
+# Gotenberg renders the notices of race and sailing instructions as PDF (headless Chromium), for the web pod only.
+# Internal: no route reaches it. Chromium reaches nothing but the HTML the app uploads (the allow list is exclusive),
+# LibreOffice is not used.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gotenberg
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gotenberg
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "layline.selectorLabels" "gotenberg" | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "layline.selectorLabels" "gotenberg" | nindent 8 }}
+    spec:
+      # the image runs as its user "gotenberg"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+      containers:
+        - name: gotenberg
+          # same version as compose.yaml, fully qualified for OKE
+          image: docker.io/gotenberg/gotenberg:8.40
+          args: [ gotenberg, --chromium-allow-list=^file:///tmp/, --libreoffice-disable-routes ]
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gotenberg
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gotenberg
+spec:
+  selector:
+    {{- include "layline.selectorLabels" "gotenberg" | nindent 4 }}
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

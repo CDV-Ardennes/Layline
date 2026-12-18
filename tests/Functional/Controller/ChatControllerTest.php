@@ -167,6 +167,23 @@ final class ChatControllerTest extends WebTestCase
         self::assertResponseHasCookie(self::MERCURE_COOKIE, '/.well-known/mercure');
     }
 
+    public function testAnAnswerOffersThePdfOfTheDocumentsDraftedForIt(): void
+    {
+        $conversation = new Conversation($this->john);
+        $conversation->ask('Rédige les IC.');
+        $conversation->draftDocument('ic-type-vl', 'Instructions de course', null, "# IC\n");
+        $conversation->answer("Voici les IC.\n\n```markdown\n# IC\n```");
+        $this->conversations()->save($conversation);
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        self::assertSame(
+            [null, \sprintf('["\\/conversations\\/%s\\/documents\\/ic-type-vl.pdf"]', $conversation->id)],
+            $crawler->filter('.entry')->each(static fn ($node) => $node->attr('data-documents')),
+        );
+    }
+
     private function user(string $name): User
     {
         $user = TestUsers::create($name);

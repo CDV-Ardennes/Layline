@@ -1,0 +1,15 @@
+{#- Repeated at the top of each page. Gotenberg needs explicit sizes and inline styles here. -#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 8pt; color: #555; }
+        /* Chromium lays the header and the footer out in a flex box: take its width, within the page margins */
+        p { flex: 1; margin: 0 20mm; padding-bottom: 2mm; border-bottom: 0.5pt solid #999; }
+    </style>
+</head>
+<body>
+    <p>{{ title }}</p>
+</body>
+</html>

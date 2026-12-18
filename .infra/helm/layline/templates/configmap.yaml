@@ -21,3 +21,5 @@ data:
   S3_ENDPOINT: https://s3.fr-par.scw.cloud
   S3_REGION: fr-par
   S3_BUCKET: layline
+  # The PDF of the notices of race and sailing instructions, see gotenberg.yaml.
+  GOTENBERG_DSN: http://gotenberg:3000

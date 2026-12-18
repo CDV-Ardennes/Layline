@@ -46,7 +46,10 @@ ai:
                 # notice of race / sailing instructions drafting from the FFVoile templates, see src/Infrastructure/AI/RaceDocument
                 - 'App\Infrastructure\AI\RaceDocument\ChampsModeleTool'
                 - 'App\Infrastructure\AI\RaceDocument\GenererModeleTool'
-            max_tool_calls: 8
+                # course diagrams for the Annexe PARCOURS of the sailing instructions, see src/Domain/RaceCourse
+                - 'App\Infrastructure\AI\RaceCourse\TracerParcoursTool'
+            # drafting IC with their courses: champs_modele, one tracer_parcours per course, then generer_modele
+            max_tool_calls: 12
 
     # Cases, annexes and referee documents (data/divers/md), embedded with mistral-embed (1024 dimensions) in pgvector.
     # Fill: bin/console ai:store:setup ai.store.postgres.rcv && bin/console ai:store:index rcv

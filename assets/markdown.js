@@ -7,8 +7,9 @@ import DOMPurify from 'dompurify';
  */
 const marked = new Marked({ gfm: true, breaks: true, async: false });
 
-// Only our own images (diagrams, flags, animations served by the media route): no tracking pixel, no external content
-const MEDIA = /^\/media\/[^?#]+\.(?:png|jpe?g|gif|webp)$/i;
+// Only our own images (diagrams, flags, animations served by the media route, course diagrams of the conversation):
+// no tracking pixel, no external content
+const MEDIA = /^\/media\/(?:[^?#]+\.(?:png|jpe?g|gif|webp)|conversations\/[0-9a-f-]{36}\/parcours\/[a-z0-9-]+\.svg)$/i;
 
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     if (node.tagName === 'A') {
@@ -26,11 +27,16 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     }
 });
 
-export function renderMarkdown(element, markdown) {
+/*
+ * documents: URLs of the PDF of the documents drafted for this answer, in drafting order.
+ */
+export function renderMarkdown(element, markdown, documents = []) {
     element.innerHTML = DOMPurify.sanitize(marked.parse(markdown), {
         FORBID_TAGS: ['style', 'form', 'input', 'button', 'picture', 'source'],
     });
-    element.querySelectorAll('pre > code.language-markdown').forEach(addDocumentActions);
+    const blocks = [...element.querySelectorAll('pre > code.language-markdown')];
+    // one block per document, in order; otherwise every block is the last document drafted
+    blocks.forEach((code, index) => addDocumentActions(code, documents.length === blocks.length ? documents[index] : documents.at(-1)));
     markSources(element);
     markRules(element);
 }
@@ -96,6 +102,7 @@ function markRules(element) {
 const ICONS = {
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
     download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',
 };
 
 function iconButton(icon, label) {
@@ -111,9 +118,10 @@ function iconButton(icon, label) {
 
 /*
  * Drafted notice of race / sailing instructions (generer_modele tool): the model copies the Markdown
- * in a ```markdown block, which the user copies or downloads as a .md file.
+ * in a ```markdown block, which the user copies or downloads as a .md file. The PDF is made by the server
+ * from the last version drafted, not from this copy.
  */
-function addDocumentActions(code) {
+function addDocumentActions(code, pdfUrl) {
     const text = code.textContent;
     const actions = document.createElement('div');
     actions.className = 'chat__document-actions';
@@ -135,7 +143,51 @@ function addDocumentActions(code) {
     });
 
     actions.append(copy, download);
+    if (pdfUrl) {
+        actions.append(pdfButton(pdfUrl, text));
+    }
     code.parentElement.before(actions);
+}
+
+/*
+ * Fetched, then saved through a link: a failure (the PDF service is down) shows on the button instead of
+ * opening an error page, and the download works the same on a phone.
+ */
+function pdfButton(url, text) {
+    const button = iconButton('pdf', 'Télécharger (PDF)');
+    const label = button.querySelector('span');
+    label.setAttribute('role', 'status');
+    button.addEventListener('click', async () => {
+        button.disabled = true;
+        button.classList.remove('is-failed');
+        label.textContent = 'Préparation du PDF…';
+        try {
+            const response = await fetch(url, { headers: { Accept: 'application/pdf' } });
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const link = document.createElement('a');
+            link.download = attachmentName(response) ?? `${fileName(text)}.pdf`;
+            link.href = URL.createObjectURL(await response.blob());
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            label.textContent = 'Télécharger (PDF)';
+        } catch {
+            button.classList.add('is-failed');
+            label.textContent = 'PDF indisponible, réessayez';
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    return button;
+}
+
+// 'attachment; filename="ic-coupe-de-printemps.pdf"'
+function attachmentName(response) {
+    const match = /filename="?([^";]+)"?/.exec(response.headers.get('Content-Disposition') ?? '');
+
+    return match ? match[1] : null;
 }
 
 // "# AVIS DE COURSE" followed by the event name: "avis-de-course-championnat-de-ligue"

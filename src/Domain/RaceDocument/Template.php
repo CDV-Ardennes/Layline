@@ -37,6 +37,30 @@ final class Template
     }
 
     /**
+     * « Avis de course » or « Instructions de course », as the header of its PDF names it.
+     */
+    public function type(): string
+    {
+        return str_starts_with($this->document, 'ac-') ? 'Avis de course' : 'Instructions de course';
+    }
+
+    /**
+     * The first field with this label, in document order: « description des parcours ».
+     */
+    public function field(string $label): ?TemplateField
+    {
+        foreach ($this->clauses as $clause) {
+            foreach ($this->fields($clause) as $field) {
+                if (0 === strcasecmp($field->label, $label)) {
+                    return $field;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * @return list<TemplateField> fields of a clause, published text only (not notes)
      */
     public function fields(TemplateClause $clause): array
@@ -208,6 +232,8 @@ final class Template
             $missing,
             array_values(array_unique($undecided)),
             $unknown,
+            // the first field of the header names the event: {{Nom de la compétition}}
+            isset($filled[self::HEADER.'#1']) && '' !== trim($filled[self::HEADER.'#1']) ? trim($filled[self::HEADER.'#1']) : null,
         );
     }
 
