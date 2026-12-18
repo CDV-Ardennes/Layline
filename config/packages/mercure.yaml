@@ -3,6 +3,9 @@ mercure:
         default:
             url: '%env(MERCURE_URL)%'
             public_url: '%env(MERCURE_PUBLIC_URL)%'
+            # The name the hub reads in every environment. In debug mode the bundle would use "mercure_access_token",
+            # which only a hub in playground mode accepts: the private updates would never reach the browser in dev.
+            cookie_name: '__Secure-mercure_access_token'
             protocol_version: '1.0'
             jwt:
                 secret: '%env(MERCURE_JWT_SECRET)%'

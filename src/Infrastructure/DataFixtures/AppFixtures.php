@@ -12,7 +12,8 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $admin = new User(new Email('admin@example.com'));
+        // the subject of a Coupée account: logging in with Coupée finds this user by it
+        $admin = new User('fixture-admin', new Email('admin@example.com'));
         $manager->persist($admin);
 
         $manager->flush();

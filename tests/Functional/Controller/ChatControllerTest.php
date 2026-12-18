@@ -5,8 +5,11 @@ namespace App\Tests\Functional\Controller;
 
 use App\Application\Chat\Message\GenerateAnswer;
 use App\Domain\Model\Conversation;
+use App\Domain\Model\User;
 use App\Domain\Repository\ConversationRepository;
+use App\Domain\Repository\UserRepository;
 use App\Domain\ValueObject\Id\ConversationId;
+use App\Tests\Double\TestUsers;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -14,7 +17,11 @@ use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 
 final class ChatControllerTest extends WebTestCase
 {
+    /** the subscriber cookie that the Mercure hub reads (config/packages/mercure.yaml) */
+    private const string MERCURE_COOKIE = '__Secure-mercure_access_token';
+
     private KernelBrowser $client;
+    private User $john;
 
     protected function setUp(): void
     {
@@ -22,6 +29,7 @@ final class ChatControllerTest extends WebTestCase
         // Keep one kernel, hence one connection, so the transaction spans every request of the test
         $this->client->disableReboot();
         self::getContainer()->get(EntityManagerInterface::class)->getConnection()->beginTransaction();
+        $this->john = $this->user('john');
     }
 
     protected function tearDown(): void
@@ -30,19 +38,54 @@ final class ChatControllerTest extends WebTestCase
         parent::tearDown();
     }
 
-    public function testTheHomePageShowsAnEmptyChat(): void
+    public function testTheHomePageAndItsFormArePublic(): void
     {
         $crawler = $this->client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('[data-controller="chat"]');
+        self::assertSelectorExists('[data-controller="chat"][data-chat-authenticated-value="false"][data-chat-login-url-value="/login"]');
         self::assertCount(0, $crawler->filter('.entry'));
         self::assertCount(4, $crawler->filter('.home__role'));
-        self::assertCount(1, $crawler->filter('.home form.composer'));
+        self::assertCount(1, $crawler->filter('.home form.composer textarea'));
+        self::assertSelectorTextSame('.band__login', 'Se connecter');
+        // the firewall is lazy: an anonymous visit opens no session
+        self::assertResponseNotHasHeader('Set-Cookie');
+    }
+
+    public function testTheHomePageShowsWhoIsLoggedIn(): void
+    {
+        $this->client->loginUser($this->john);
+
+        $this->client->request('GET', '/');
+
+        self::assertSelectorExists('[data-chat-authenticated-value="true"]');
+        self::assertSelectorTextSame('.band__user', 'john@example.com');
+        self::assertSelectorExists('form[action^="/logout"] button.band__logout');
+    }
+
+    public function testAnAnonymousVisitorMustLogInToAsk(): void
+    {
+        $this->postJson('/conversations', ['question' => 'What is rule 10?']);
+
+        // a 401, not a redirect that fetch() would follow to Coupée
+        self::assertResponseStatusCodeSame(401);
+        self::assertSame(['login' => '/login'], json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR));
+        self::assertCount(0, $this->asyncTransport()->getSent());
+    }
+
+    public function testAnAnonymousVisitorOfAConversationIsSentToTheLogin(): void
+    {
+        $conversation = $this->conversationOf($this->john);
+
+        $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        self::assertResponseRedirects('/login');
     }
 
     public function testAskingAFirstQuestionStartsAConversationAndQueuesTheAnswer(): void
     {
+        $this->client->loginUser($this->john);
+
         $this->postJson('/conversations', ['question' => 'What is rule 10?']);
 
         self::assertResponseStatusCodeSame(202);
@@ -53,6 +96,9 @@ final class ChatControllerTest extends WebTestCase
 
         $conversation = $this->conversations()->get(new ConversationId($data['conversation']));
         self::assertTrue($conversation->isAwaitingAnswer());
+        self::assertTrue($conversation->isOwnedBy($this->john));
+        // the updates are private: the browser subscribes with this cookie
+        self::assertResponseHasCookie(self::MERCURE_COOKIE, '/.well-known/mercure');
 
         $sent = $this->asyncTransport()->getSent();
         self::assertCount(1, $sent);
@@ -61,10 +107,8 @@ final class ChatControllerTest extends WebTestCase
 
     public function testAskingAFollowUpQuestion(): void
     {
-        $conversation = new Conversation();
-        $conversation->ask('What is rule 10?');
-        $conversation->answer('Port gives way to starboard.');
-        $this->conversations()->save($conversation);
+        $conversation = $this->conversationOf($this->john);
+        $this->client->loginUser($this->john);
 
         $this->postJson(\sprintf('/conversations/%s/messages', $conversation->id), ['question' => 'And rule 11?']);
 
@@ -74,6 +118,8 @@ final class ChatControllerTest extends WebTestCase
 
     public function testABlankQuestionIsRejected(): void
     {
+        $this->client->loginUser($this->john);
+
         $this->postJson('/conversations', ['question' => '   ']);
 
         self::assertResponseStatusCodeSame(422);
@@ -82,6 +128,8 @@ final class ChatControllerTest extends WebTestCase
 
     public function testAnUnknownConversationIsNotFound(): void
     {
+        $this->client->loginUser($this->john);
+
         $this->postJson(\sprintf('/conversations/%s/messages', ConversationId::create()), ['question' => 'What is rule 10?']);
         self::assertResponseStatusCodeSame(404);
 
@@ -89,12 +137,24 @@ final class ChatControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testTheConversationOfSomeoneElseIsNotFound(): void
+    {
+        $conversation = $this->conversationOf($this->john);
+        $this->client->loginUser($this->user('jane'));
+
+        $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+        self::assertResponseStatusCodeSame(404);
+
+        $this->postJson(\sprintf('/conversations/%s/messages', $conversation->id), ['question' => 'And rule 11?']);
+        self::assertResponseStatusCodeSame(404);
+        self::assertCount(0, $this->asyncTransport()->getSent());
+        self::assertCount(2, $conversation->history());
+    }
+
     public function testAConversationPageShowsItsHistory(): void
     {
-        $conversation = new Conversation();
-        $conversation->ask('What is rule 10?');
-        $conversation->answer('Port gives way to starboard.');
-        $this->conversations()->save($conversation);
+        $conversation = $this->conversationOf($this->john);
+        $this->client->loginUser($this->john);
 
         $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
 
@@ -104,6 +164,28 @@ final class ChatControllerTest extends WebTestCase
             $crawler->filter('.entry__body')->each(static fn ($node) => $node->text()),
         );
         self::assertSelectorExists(\sprintf('[data-chat-topic-value="conversations/%s"]', $conversation->id));
+        self::assertResponseHasCookie(self::MERCURE_COOKIE, '/.well-known/mercure');
+    }
+
+    private function user(string $name): User
+    {
+        $user = TestUsers::create($name);
+        self::getContainer()->get(UserRepository::class)->save($user);
+
+        return $user;
+    }
+
+    /**
+     * A conversation of the user, with a question and its answer.
+     */
+    private function conversationOf(User $owner): Conversation
+    {
+        $conversation = new Conversation($owner);
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+        $this->conversations()->save($conversation);
+
+        return $conversation;
     }
 
     /**

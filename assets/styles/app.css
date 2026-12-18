@@ -193,6 +193,83 @@ svg {
     background: var(--card);
 }
 
+/* The account: who is logged in with Coupée, and the logout; or the login. Outline buttons, like "Nouvelle feuille". */
+.band__account {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.band__user {
+    max-width: 16rem;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: .875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.band__account form {
+    margin: 0;
+}
+
+.band__login,
+.band__logout {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--title);
+    font: 700 .9375rem/1 var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.band__login:hover,
+.band__logout:hover {
+    background: var(--card);
+}
+
+/* A page with one message, such as a failed login: the deck's title over a short paragraph */
+.notice {
+    width: min(var(--measure), 100% - 2rem);
+    margin: 3rem auto;
+}
+
+.notice h1 {
+    margin: 0 0 1rem;
+    color: var(--title);
+    font-size: 1.75rem;
+}
+
+.notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.notice__retry {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--navy-ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notice__retry:hover {
+    background: var(--navy-hover);
+}
+
 .band__logo {
     display: block;
     width: auto;
@@ -856,7 +933,8 @@ svg {
 
     .band__tagline,
     .band__date,
-    .band__long {
+    .band__long,
+    .band__user {
         display: none;
     }
 

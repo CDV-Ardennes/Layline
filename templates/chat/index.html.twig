@@ -43,11 +43,17 @@
 
     <main class="chat{{ conversation ? '' : ' chat--home' }}"
           data-controller="chat"
-          data-chat-hub-url-value="{{ mercure() }}"
           data-chat-start-url-value="{{ path('chat_start') }}"
+          data-chat-login-url-value="{{ path('login') }}"
+          data-chat-authenticated-value="{{ app.user ? 'true' : 'false' }}"
           {% if conversation %}
+              {% set topic = 'conversations/' ~ conversation.id %}
+              {# the updates are private: this sets the subscriber cookie of the topic #}
+              data-chat-hub-url-value="{{ mercure(topic, {subscribe: topic}) }}"
               data-chat-ask-url-value="{{ path('chat_ask', {id: conversation.id}) }}"
-              data-chat-topic-value="conversations/{{ conversation.id }}"
+              data-chat-topic-value="{{ topic }}"
+          {% else %}
+              data-chat-hub-url-value="{{ mercure() }}"
           {% endif %}
     >
         <header class="band">
@@ -60,6 +66,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 Nouvelle<span class="band__long"> feuille</span>
             </a>
+            {{ include('_account.html.twig') }}
             <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="CD Voile Ardennes" width="95" height="44">
         </header>
 

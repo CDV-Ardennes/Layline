@@ -14,6 +14,7 @@ use App\Domain\Service\Lookup;
 use App\Domain\Service\Reasoning;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
+use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
@@ -32,7 +33,7 @@ final class GenerateAnswerHandlerTest extends TestCase
         $this->stream = new SpyAnswerStream();
         $this->clock = new MockClock();
 
-        $this->conversation = new Conversation();
+        $this->conversation = new Conversation(TestUsers::create());
         $this->conversation->ask('What is rule 10?');
         $this->conversations->save($this->conversation);
     }
