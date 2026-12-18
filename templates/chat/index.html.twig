@@ -26,14 +26,16 @@
 } %}
 
 {% block body %}
+    {#- a question card waits for its answers: the user answers it first -#}
+    {% set waiting = conversation and conversation.pendingQuestions is not null %}
     {% set composer %}
         <form class="composer{{ conversation ? '' : ' composer--home' }}" data-chat-target="form" data-action="chat#ask">
             <label for="question" class="visually-hidden">Votre question</label>
             <div class="composer__row">
-                <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="2" required
+                <textarea id="question" name="question" data-chat-target="input" maxlength="2000" rows="2" required{{ waiting ? ' disabled' }}
                           placeholder="Posez votre question sur les règles de course…"
                           data-action="keydown.enter->chat#submitOnEnter"></textarea>
-                <button type="submit" data-chat-target="submit">
+                <button type="submit" data-chat-target="submit"{{ waiting ? ' disabled' }}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     <span class="composer__send">Envoyer</span>
                 </button>
@@ -43,6 +45,7 @@
 
     <main class="chat{{ conversation ? '' : ' chat--home' }}"
           data-controller="chat"
+          data-action="questions:answered->chat#answerQuestions"
           data-chat-start-url-value="{{ path('chat_start') }}"
           data-chat-login-url-value="{{ path('login') }}"
           data-chat-authenticated-value="{{ app.user ? 'true' : 'false' }}"
@@ -51,6 +54,7 @@
               {# the updates are private: this sets the subscriber cookie of the topic #}
               data-chat-hub-url-value="{{ mercure(topic, {subscribe: topic}) }}"
               data-chat-ask-url-value="{{ path('chat_ask', {id: conversation.id}) }}"
+              data-chat-answer-url-value="{{ path('chat_answer', {id: conversation.id}) }}"
               data-chat-topic-value="{{ topic }}"
           {% else %}
               data-chat-hub-url-value="{{ mercure() }}"
@@ -109,14 +113,25 @@
             <div class="sheet__scroll">
                 <ol class="sheet__entries" data-chat-target="messages" aria-live="polite" aria-label="Questions et réponses">
                     {% for message in conversation ? conversation.history : [] %}
+                        {% set questions = message.questions %}
                         {#- the PDF of each document drafted for this answer, offered under its Markdown block -#}
-                        <li class="entry entry--{{ message.role.value }}"
+                        <li class="entry entry--{{ message.role.value }}{{ questions ? ' entry--questions' }}"
                             {%- if message.documents is not empty %} data-documents="{{ message.documents|map(template => path('race_document_pdf', {id: conversation.id, template: template}))|json_encode }}"{% endif %}>
                             <div class="entry__margin">
                                 <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('H:i', 'Europe/Paris') }}</time>
-                                <span class="entry__kind">{{ message.role.value == 'user' ? 'Question' : 'Réponse' }}</span>
+                                <span class="entry__kind">{{ questions ? 'Questions' : (message.role.value == 'user' ? 'Question' : 'Réponse') }}</span>
                             </div>
-                            <div class="entry__body">{{ message.content }}</div>
+                            {% if questions and loop.last %}
+                                {#- the card waits for its answers: shown again from its first question -#}
+                                <div class="entry__body"><section id="card-{{ message.id }}" data-controller="questions" data-questions-set-value="{{ questions.toArray|json_encode }}"></section></div>
+                            {% elseif questions %}
+                                {#- answered: the recap is in the next entry -#}
+                                <div class="entry__body"><p class="entry__collapsed">{{ questions.questions|length }} question{{ questions.questions|length > 1 ? 's' }}</p></div>
+                            {% elseif message.answers is not null %}
+                                <div class="entry__body">{{ include('chat/_recap.html.twig', {answers: message.answers, generateNow: message.content ends with constant('App\\Domain\\Model\\Conversation::GENERATE_NOW')}) }}</div>
+                            {% else %}
+                                <div class="entry__body">{{ message.content }}</div>
+                            {% endif %}
                         </li>
                     {% endfor %}
                 </ol>

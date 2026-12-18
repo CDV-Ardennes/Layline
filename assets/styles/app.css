@@ -670,6 +670,238 @@ svg {
     }
 }
 
+/* Question card: the information the assistant needs, one question at a time, answered with large buttons */
+.card {
+    max-width: var(--measure);
+    padding: 1.25rem 1.5rem 1.375rem;
+    border: 1.5px solid var(--card-edge);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.entry__body .card p {
+    margin: 0;
+}
+
+.card [hidden] {
+    display: none;
+}
+
+.card__progress {
+    display: grid;
+    gap: .375rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.card__bar {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(var(--navy), var(--navy)) 0 0 / var(--done) 100% no-repeat, var(--paper);
+    transition: background-size .3s var(--ease-out);
+}
+
+.entry__body .card__label {
+    margin: 1rem 0 .25rem;
+    color: var(--title);
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.card__label:focus {
+    outline: none;
+}
+
+.card__label:focus-visible {
+    outline: 2px solid var(--focus);
+}
+
+.entry__body .card__hint {
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.card__choices,
+.card__checks {
+    display: grid;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.card button,
+.card__check {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.5rem;
+    padding: .625rem 1.125rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 1.0625rem/1.35 var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+
+.card button:hover,
+.card__check:hover {
+    border-color: var(--navy);
+}
+
+.card__choice {
+    width: 100%;
+}
+
+.card button[aria-pressed="true"],
+.card__check:has(input:checked) {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--navy-ink);
+}
+
+.card__check input {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0;
+    accent-color: var(--paper);
+}
+
+.card__default {
+    margin-left: -.5rem;
+    font-weight: 400;
+    opacity: .8;
+}
+
+/* « Autre… », « Je ne sais pas »: quieter than the answers */
+.card__other {
+    display: grid;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+.card :is(.card__other-toggle, .card__dont-know, .card__previous, .card__generate) {
+    min-height: 3rem;
+    border-color: var(--card-edge);
+    background: transparent;
+    color: var(--title);
+    font-weight: 700;
+}
+
+.card .card__other-toggle {
+    justify-self: start;
+}
+
+.card .card__dont-know {
+    margin-top: .5rem;
+}
+
+.card :is(input[type="text"], textarea) {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: .8125rem 1rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: inherit;
+    font: inherit;
+    field-sizing: content;
+    resize: none;
+}
+
+.card__field {
+    margin-top: 1rem;
+}
+
+.entry__body .card__warning {
+    margin-top: .75rem;
+    color: var(--alert);
+    font-size: .9375rem;
+    font-weight: 700;
+}
+
+.card__nav {
+    display: flex;
+    gap: .75rem;
+    margin-top: 1.25rem;
+}
+
+.card :is(.card__next, .card__send) {
+    margin-left: auto;
+    padding: 0 1.75rem;
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--navy-ink);
+    font-weight: 700;
+}
+
+.card :is(.card__next, .card__send):hover {
+    background: var(--navy-hover);
+}
+
+.card .card__generate {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.entry__body .card__generate-hint {
+    margin-top: .375rem;
+    color: var(--muted);
+    font-size: .875rem;
+    text-align: center;
+}
+
+.card :disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* an answered card: its answers are in the recap under it */
+.entry__body .entry__collapsed {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+/* Recap of the answers, in the question band: question above, answer in bold */
+.entry--user .entry__body:has(> .recap) {
+    white-space: normal;
+}
+
+.recap {
+    display: grid;
+    gap: .625rem;
+    margin: 0;
+}
+
+.recap dt {
+    font-size: .9375rem;
+    font-weight: 400;
+    opacity: .82;
+}
+
+.recap dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.recap .recap__none {
+    font-style: italic;
+    font-weight: 400;
+    opacity: .75;
+}
+
+.recap__generate {
+    margin: .75rem 0 0;
+    padding-top: .625rem;
+    border-top: 1px solid rgb(255 255 255 / .3);
+    font-size: .9375rem;
+}
+
 /* Composer: pinned under the conversation */
 .composer {
     position: sticky;
@@ -973,6 +1205,10 @@ svg {
 
     .composer {
         padding: .625rem 1rem max(.75rem, env(safe-area-inset-bottom));
+    }
+
+    .card {
+        padding: 1rem 1rem 1.125rem;
     }
 
     .composer__row {

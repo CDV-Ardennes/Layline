@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Controller;
 
+use App\Application\Chat\AnswerQuestions;
 use App\Application\Chat\AskQuestion;
 use App\Domain\Exception\ConversationException;
 use App\Domain\Model\ChatMessage;
@@ -27,6 +28,7 @@ final class ChatController extends AbstractController
     public function __construct(
         private readonly OwnedConversations $owned,
         private readonly AskQuestion $askQuestion,
+        private readonly AnswerQuestions $answerQuestions,
         private readonly Authorization $mercure,
     ) {
     }
@@ -60,6 +62,18 @@ final class ChatController extends AbstractController
         return $this->accepted($this->ask($this->find($id)->id, $input, $user));
     }
 
+    #[Route('/conversations/{id}/answers', name: 'chat_answer', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
+    public function answer(string $id, #[MapRequestPayload] AnswerQuestionsInput $input, #[CurrentUser] User $user): JsonResponse
+    {
+        try {
+            $message = ($this->answerQuestions)($this->find($id)->id, array_values($input->answers), $input->generateNow, $user);
+        } catch (ConversationException $e) {
+            throw new UnprocessableEntityHttpException($e->getMessage(), $e);
+        }
+
+        return $this->accepted($message);
+    }
+
     private function ask(?ConversationId $conversationId, AskQuestionInput $input, User $user): ChatMessage
     {
         try {
@@ -77,7 +91,8 @@ final class ChatController extends AbstractController
             'conversation' => (string) $conversationId,
             'topic' => MercureAnswerStream::topic($conversationId),
             'url' => $this->generateUrl('chat_show', ['id' => (string) $conversationId]),
-            'message' => ['id' => $message->id->toRfc4122(), 'content' => $message->content],
+            // the recap of a question card, question → answer
+            'message' => ['id' => $message->id->toRfc4122(), 'content' => $message->content, 'answers' => $message->answers],
         ], Response::HTTP_ACCEPTED);
     }
 

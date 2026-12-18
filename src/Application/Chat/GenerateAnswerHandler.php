@@ -8,6 +8,7 @@ use App\Domain\Repository\ConversationRepository;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
 use App\Domain\ValueObject\Id\ConversationId;
 use Symfony\Component\Clock\ClockInterface;
@@ -40,12 +41,17 @@ final class GenerateAnswerHandler
 
         $answer = '';
         $buffer = '';
+        $questions = null;
         $lastFlush = $this->now();
 
         try {
             foreach ($this->generator->generate($conversation) as $event) {
                 if ($event instanceof Lookup || $event instanceof Reasoning) {
                     $this->stream->progress($id, $event->label);
+                    continue;
+                }
+                if ($event instanceof Questions) {
+                    $questions = $event->set;
                     continue;
                 }
                 if (!$event instanceof AnswerChunk || '' === $event->text) {
@@ -65,7 +71,11 @@ final class GenerateAnswerHandler
                 $this->stream->delta($id, $buffer);
             }
 
-            $reply = $conversation->answer($answer);
+            if (null !== $questions) {
+                // the questions as text too: the model reads them in the history, with the answers that follow
+                $answer = ltrim(rtrim($answer)."\n\n".$questions->asText());
+            }
+            $reply = $conversation->answer($answer, $questions);
             $this->conversations->save($conversation);
         } catch (\Throwable $e) {
             $this->stream->error($id);

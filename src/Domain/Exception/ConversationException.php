@@ -21,4 +21,19 @@ final class ConversationException extends \DomainException implements Exception
     {
         return new self('There is no pending question to answer.');
     }
+
+    public static function noPendingQuestions(): self
+    {
+        return new self('There is no question card to answer.');
+    }
+
+    public static function answersMismatch(int $questions, int $answers): self
+    {
+        return new self(\sprintf('The question card has %d questions, %d answers were given.', $questions, $answers));
+    }
+
+    public static function unanswered(): self
+    {
+        return new self('Every question needs an answer, unless the document is generated now.');
+    }
 }

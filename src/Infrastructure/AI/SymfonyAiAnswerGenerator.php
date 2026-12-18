@@ -4,16 +4,20 @@ declare(strict_types=1);
 namespace App\Infrastructure\AI;
 
 use App\Domain\Model\Conversation;
+use App\Domain\Model\QuestionSet;
 use App\Domain\Model\Role;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerEvent;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
 use Symfony\AI\Agent\AgentInterface;
 use Symfony\AI\Agent\Execution\Update\Progress;
+use Symfony\AI\Agent\Execution\Update\Result;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
+use Symfony\AI\Platform\Result\ObjectResult;
 use Symfony\AI\Platform\Result\Stream\Delta\TextDelta;
 use Symfony\AI\Platform\Result\ToolCall;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
@@ -56,6 +60,14 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
         $lookups = 0;
         $writing = false;
         foreach ($this->agent->call($messages, ['stream' => true]) as $update) {
+            if ($update instanceof Result) {
+                // the turn ended on a question card (poser_questions, Questions\EndTurnOnQuestionsListener)
+                $result = $update->getResult();
+                if ($result instanceof ObjectResult && $result->getContent() instanceof QuestionSet) {
+                    yield new Questions($result->getContent());
+                }
+                continue;
+            }
             if (!$update instanceof Progress) {
                 continue;
             }
@@ -87,6 +99,7 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
             'champs_modele' => \sprintf('Lecture du modèle %s…', $arguments['modele'] ?? ''),
             'generer_modele' => \sprintf('Rédaction à partir du modèle %s…', $arguments['modele'] ?? ''),
             'tracer_parcours' => \sprintf('Tracé du parcours %s…', $arguments['nom'] ?? ''),
+            'poser_questions' => 'Préparation des questions…',
             'rechercher' => match ($arguments['type'] ?? null) {
                 'cas' => 'Recherche dans le Livre des cas…',
                 'annexe' => 'Recherche dans les annexes…',

@@ -6,11 +6,15 @@ namespace App\Tests\Unit\Application\Chat;
 use App\Application\Chat\GenerateAnswerHandler;
 use App\Application\Chat\Message\GenerateAnswer;
 use App\Domain\Model\Conversation;
+use App\Domain\Model\Question;
+use App\Domain\Model\QuestionKind;
+use App\Domain\Model\QuestionSet;
 use App\Domain\Model\Role;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerEvent;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
+use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
@@ -118,6 +122,21 @@ final class GenerateAnswerHandlerTest extends TestCase
         self::assertContains(['progress', 'Lecture de l’annexe C2.3…'], $this->stream->events);
         self::assertSame('Port gives way.', $this->conversation->history()[1]->content);
         self::assertSame(['done', 'Port gives way.'], end($this->stream->events));
+    }
+
+    public function testAQuestionCardIsSavedWithTheAnswerAndKeptAsTextForTheModel(): void
+    {
+        $set = new QuestionSet([new Question('Bord du bateau jaune', null, QuestionKind::Single, ['tribord', 'bâbord'])]);
+
+        $this->handle([new Lookup('Préparation des questions…'), new Questions($set)]);
+
+        $answer = $this->conversation->history()[1];
+        self::assertSame(Role::Assistant, $answer->role);
+        self::assertSame("Questions :\n1. Bord du bateau jaune (un choix : tribord ; bâbord)", $answer->content);
+        self::assertEquals($set, $answer->questions());
+        self::assertEquals($set, $this->conversation->pendingQuestions());
+        self::assertEquals($set, $this->stream->questions);
+        self::assertSame([], $this->stream->deltas());
     }
 
     public function testEmptyChunksAreNeverPublished(): void

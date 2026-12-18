@@ -1,0 +1,12 @@
+{#- the answers to a question card, question → answer; chat_controller.js renders the same with recap() -#}
+<dl class="recap">
+    {%- for row in answers %}
+        <div>
+            <dt>{{ row.question }}</dt>
+            <dd{{ row.answer is null ? ' class="recap__none"' }}>{{ row.answer ?? 'Sans réponse' }}</dd>
+        </div>
+    {%- endfor %}
+</dl>
+{%- if generateNow %}
+    <p class="recap__generate">Générer maintenant</p>
+{%- endif %}
