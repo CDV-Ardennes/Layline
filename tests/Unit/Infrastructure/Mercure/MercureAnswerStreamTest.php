@@ -4,6 +4,9 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Infrastructure\Mercure;
 
 use App\Domain\Model\Conversation;
+use App\Domain\Model\Question;
+use App\Domain\Model\QuestionKind;
+use App\Domain\Model\QuestionSet;
 use App\Infrastructure\Mercure\MercureAnswerStream;
 use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -43,6 +46,29 @@ final class MercureAnswerStreamTest extends TestCase
             'id' => $answer->id->toRfc4122(),
             'content' => 'Voici les IC.',
             'documents' => [\sprintf('/conversations/%s/documents/ic-type-vl.pdf', $conversation->id)],
+            'questions' => null,
         ], json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR));
+    }
+
+    public function testAQuestionCardComesWithTheAnswerThatAsksIt(): void
+    {
+        $updates = [];
+        $hub = new MockHub('https://hub.test/.well-known/mercure', new StaticTokenProvider('token'), static function (Update $update) use (&$updates): string {
+            $updates[] = $update;
+
+            return 'id';
+        });
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Tribord et bâbord se croisent, qui est en faute ?');
+        $answer = $conversation->answer('Questions : …', new QuestionSet([
+            new Question('Allure', 'au moment du contact', QuestionKind::Single, ['au près', 'au portant']),
+        ]));
+
+        (new MercureAnswerStream($hub, new UrlGenerator(new RouteCollection(), new RequestContext())))->done($conversation->id, $answer);
+
+        self::assertSame(
+            ['questions' => [['label' => 'Allure', 'hint' => 'au moment du contact', 'kind' => 'choix', 'choices' => ['au près', 'au portant'], 'default' => null]], 'canGenerate' => false],
+            json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR)['questions'],
+        );
     }
 }

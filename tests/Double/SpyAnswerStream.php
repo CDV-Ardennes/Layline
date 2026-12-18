@@ -5,12 +5,16 @@ namespace App\Tests\Double;
 
 use App\Application\Chat\AnswerStream;
 use App\Domain\Model\ChatMessage;
+use App\Domain\Model\QuestionSet;
 use App\Domain\ValueObject\Id\ConversationId;
 
 final class SpyAnswerStream implements AnswerStream
 {
     /** @var list<array{string, string}> event type and payload, in publish order */
     public array $events = [];
+
+    /** the question card of the last answer done */
+    public ?QuestionSet $questions = null;
 
     public function delta(ConversationId $conversationId, string $text): void
     {
@@ -25,6 +29,7 @@ final class SpyAnswerStream implements AnswerStream
     public function done(ConversationId $conversationId, ChatMessage $answer): void
     {
         $this->events[] = ['done', $answer->content];
+        $this->questions = $answer->questions();
     }
 
     public function error(ConversationId $conversationId): void

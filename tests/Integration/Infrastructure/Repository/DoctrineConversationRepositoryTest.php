@@ -5,6 +5,9 @@ namespace App\Tests\Integration\Infrastructure\Repository;
 
 use App\Domain\Exception\ConversationException;
 use App\Domain\Model\Conversation;
+use App\Domain\Model\Question;
+use App\Domain\Model\QuestionKind;
+use App\Domain\Model\QuestionSet;
 use App\Domain\Model\Role;
 use App\Domain\RaceCourse\CoursePresets;
 use App\Domain\RaceCourse\Shape;
@@ -54,6 +57,26 @@ final class DoctrineConversationRepositoryTest extends KernelTestCase
             array_map(static fn ($m) => [$m->role, $m->content], $loaded->history()),
         );
         self::assertTrue($loaded->isAwaitingAnswer());
+    }
+
+    public function testItKeepsTheQuestionCardsAndTheirAnswers(): void
+    {
+        $owner = TestUsers::create();
+        $this->em->persist($owner);
+        $conversation = new Conversation($owner);
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        $set = new QuestionSet([new Question('Délai de réclamation', 'après la dernière arrivée', QuestionKind::Single, ['30 minutes', '60 minutes'], '60 minutes')], canGenerate: true);
+        $conversation->answer('Questions : …', $set);
+        $conversation->answerQuestions(['60 minutes']);
+        $this->repository->save($conversation);
+        $this->em->clear();
+
+        $history = $this->repository->get(new ConversationId((string) $conversation->id))->history();
+
+        self::assertEquals($set, $history[1]->questions());
+        self::assertNull($history[1]->answers);
+        self::assertNull($history[2]->questions());
+        self::assertSame([['question' => 'Délai de réclamation', 'answer' => '60 minutes']], $history[2]->answers);
     }
 
     public function testAnUnknownConversationIsNotFound(): void

@@ -13,6 +13,7 @@ export default class extends Controller {
         hubUrl: String,
         startUrl: String,
         askUrl: String,
+        answerUrl: String,
         topic: String,
         loginUrl: String,
         authenticated: Boolean,
@@ -20,7 +21,7 @@ export default class extends Controller {
 
     connect() {
         // history is rendered by Twig as raw Markdown text
-        this.messagesTarget.querySelectorAll('.entry--assistant').forEach((entry) => {
+        this.messagesTarget.querySelectorAll('.entry--assistant:not(.entry--questions)').forEach((entry) => {
             const body = this.#body(entry);
             renderMarkdown(body, body.textContent, documents(entry));
             this.#showReferences(entry);
@@ -31,6 +32,11 @@ export default class extends Controller {
 
         if (this.topicValue) {
             this.#subscribe(this.topicValue);
+        }
+
+        // a question card waits for its answers: the user answers it first
+        if (this.messagesTarget.querySelector('[data-controller~="questions"]')) {
+            this.#setBusy(true);
         }
 
         this.#askPendingQuestion();
@@ -95,11 +101,51 @@ export default class extends Controller {
             if (!this.askUrlValue) {
                 // First question: the server created the conversation
                 this.askUrlValue = `${data.url}/messages`;
+                this.answerUrlValue = `${data.url}/answers`;
                 history.replaceState({}, '', data.url);
                 this.#subscribe(data.topic);
             }
         } catch {
             this.#fail();
+        }
+    }
+
+    // the answers of a question card (questions_controller), sent in one message and shown as a recap
+    async answerQuestions(event) {
+        const { answers, generateNow } = event.detail;
+        const card = event.target;
+        try {
+            const response = await fetch(this.answerUrlValue, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ answers, generateNow }),
+            });
+            if (401 === response.status) {
+                // the session has expired: the card is shown again once back
+                window.location.assign(`${this.loginUrlValue}?${new URLSearchParams({ _target_path: window.location.pathname })}`);
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+            const entry = card.closest('.entry');
+            this.#body(entry).replaceChildren(collapsed(answers.length));
+            const recapEntry = this.#append('user', '');
+            this.#body(recapEntry).replaceChildren(recap(data.message.answers ?? [], generateNow));
+            this.answer = this.#append('assistant', '');
+            this.answerMarkdown = '';
+            this.answer.classList.add('entry--pending');
+            this.#startProgress(this.answer, 'En attente de l’assistant…');
+        } catch {
+            // the card stays, to send again
+            card.setAttribute('data-questions-busy-value', 'false');
+            const warning = card.querySelector('.card__warning');
+            if (warning) {
+                warning.textContent = 'Les réponses n’ont pas pu être envoyées. Réessayez.';
+                warning.hidden = false;
+            }
         }
     }
 
@@ -154,12 +200,18 @@ export default class extends Controller {
             // The full answer also covers deltas published before we subscribed
             const answer = this.#currentAnswer();
             this.#stopProgress();
-            const { content, documents: pdfs = [] } = JSON.parse(event.data);
+            const { content, documents: pdfs = [], questions = null } = JSON.parse(event.data);
+            answer.classList.remove('entry--pending');
+            this.answer = null;
+            if (questions) {
+                // a question card instead of an answer: the composer waits for its answers
+                this.#showCard(answer, questions);
+                this.#setBusy(true);
+                return;
+            }
             answer.dataset.documents = JSON.stringify(pdfs);
             renderMarkdown(this.#body(answer), content, pdfs);
             this.#showReferences(answer);
-            answer.classList.remove('entry--pending');
-            this.answer = null;
             this.#setBusy(false);
             this.#scroll();
         });
@@ -169,6 +221,17 @@ export default class extends Controller {
                 this.#fail();
             }
         });
+    }
+
+    #showCard(answer, questions) {
+        answer.classList.add('entry--questions');
+        answer.querySelector('.entry__kind').textContent = 'Questions';
+        const card = document.createElement('section');
+        card.id = `card-${Date.now()}`;
+        card.dataset.controller = 'questions';
+        card.dataset.questionsSetValue = JSON.stringify(questions);
+        card.dataset.questionsFocusValue = 'true';
+        this.#body(answer).replaceChildren(card);
     }
 
     #currentAnswer() {
@@ -327,6 +390,9 @@ export default class extends Controller {
     }
 
     #setBusy(busy) {
+        if (!this.hasSubmitTarget) {
+            return;
+        }
         this.submitTarget.disabled = busy;
         this.inputTarget.disabled = busy;
         if (!busy) {
@@ -351,4 +417,41 @@ function documents(entry) {
 // "14:32", as the entry line shows it
 function clock(date, seconds = false) {
     return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) });
+}
+
+// an answered question card: a short line, the answers are in the recap under it
+function collapsed(count) {
+    const line = document.createElement('p');
+    line.className = 'entry__collapsed';
+    line.textContent = `${count} question${count > 1 ? 's' : ''}`;
+
+    return line;
+}
+
+// the answers to a question card, question → answer, as templates/chat/_recap.html.twig renders them
+function recap(answers, generateNow) {
+    const list = document.createElement('dl');
+    list.className = 'recap';
+    answers.forEach(({ question, answer }) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        term.textContent = question;
+        const value = document.createElement('dd');
+        value.textContent = answer ?? 'Sans réponse';
+        if (answer === null) {
+            value.className = 'recap__none';
+        }
+        row.append(term, value);
+        list.append(row);
+    });
+    if (!generateNow) {
+        return list;
+    }
+    const fragment = document.createDocumentFragment();
+    const note = document.createElement('p');
+    note.className = 'recap__generate';
+    note.textContent = 'Générer maintenant';
+    fragment.append(list, note);
+
+    return fragment;
 }

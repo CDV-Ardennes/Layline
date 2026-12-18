@@ -48,6 +48,8 @@ ai:
                 - 'App\Infrastructure\AI\RaceDocument\GenererModeleTool'
                 # course diagrams for the Annexe PARCOURS of the sailing instructions, see src/Domain/RaceCourse
                 - 'App\Infrastructure\AI\RaceCourse\TracerParcoursTool'
+                # question cards for the missing information: the turn ends on them, see src/Infrastructure/AI/Questions
+                - 'App\Infrastructure\AI\Questions\PoserQuestionsTool'
             # drafting IC with their courses: champs_modele, one tracer_parcours per course, then generer_modele
             max_tool_calls: 12
 

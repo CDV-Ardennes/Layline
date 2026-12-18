@@ -47,6 +47,8 @@ final class MercureAnswerStream implements AnswerStream
             'content' => $answer->content,
             // the PDF of each document drafted for this answer
             'documents' => array_map(fn (string $template): string => $this->urls->generate(RaceDocumentController::ROUTE, ['id' => (string) $conversationId, 'template' => $template]), $answer->documents),
+            // the question card the answer asks instead of answering: the page shows it, the composer waits
+            'questions' => $answer->questions()?->toArray(),
         ]);
     }
 
@@ -56,7 +58,7 @@ final class MercureAnswerStream implements AnswerStream
     }
 
     /**
-     * @param array<string, string|list<string>> $data
+     * @param array<string, mixed> $data
      */
     private function publish(ConversationId $conversationId, string $type, array $data): void
     {

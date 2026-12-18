@@ -7,6 +7,9 @@ use App\Domain\Exception\ConversationException;
 use App\Domain\Model\ChatMessage;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\DraftedDocument;
+use App\Domain\Model\Question;
+use App\Domain\Model\QuestionKind;
+use App\Domain\Model\QuestionSet;
 use App\Domain\Model\Role;
 use App\Domain\RaceCourse\CoursePresets;
 use App\Domain\RaceCourse\Shape;
@@ -142,5 +145,99 @@ final class ConversationTest extends TestCase
 
         $conversation->ask('Merci !');
         self::assertSame([], $conversation->answer('Avec plaisir.')->documents);
+    }
+
+    public function testAQuestionCardWaitsForItsAnswers(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        self::assertNull($conversation->pendingQuestions());
+
+        $conversation->answer('Questions : …', $set = self::card());
+
+        self::assertEquals($set, $conversation->pendingQuestions());
+        self::assertFalse($conversation->isAwaitingAnswer());
+    }
+
+    public function testTheAnswersToACardAreOneMessageTheModelReadsAndARecap(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        $conversation->answer('Questions : …', self::card());
+
+        $message = $conversation->answerQuestions([' tribord ', Question::DONT_KNOW, 'ILCA 7, 420']);
+
+        self::assertSame(Role::User, $message->role);
+        self::assertSame("Réponses :\n- Bord du bateau jaune : tribord\n- Engagés : Je ne sais pas\n- Classes : ILCA 7, 420", $message->content);
+        self::assertSame([
+            ['question' => 'Bord du bateau jaune', 'answer' => 'tribord'],
+            ['question' => 'Engagés', 'answer' => 'Je ne sais pas'],
+            ['question' => 'Classes', 'answer' => 'ILCA 7, 420'],
+        ], $message->answers);
+        self::assertTrue($conversation->isAwaitingAnswer());
+        self::assertNull($conversation->pendingQuestions());
+    }
+
+    public function testGeneratingNowLeavesTheUnansweredQuestionsOut(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Rédige les IC type VL.');
+        $conversation->answer('Questions : …', self::card());
+
+        $message = $conversation->answerQuestions(['tribord', null, ''], generateNow: true);
+
+        self::assertSame("Réponses :\n- Bord du bateau jaune : tribord\n".Conversation::GENERATE_NOW, $message->content);
+        self::assertSame([
+            ['question' => 'Bord du bateau jaune', 'answer' => 'tribord'],
+            ['question' => 'Engagés', 'answer' => null],
+            ['question' => 'Classes', 'answer' => null],
+        ], $message->answers);
+    }
+
+    public function testGeneratingNowWithoutAnyAnswer(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Rédige les IC type VL.');
+        $conversation->answer('Questions : …', self::card());
+
+        self::assertSame(Conversation::GENERATE_NOW, $conversation->answerQuestions([null, null, null], generateNow: true)->content);
+    }
+
+    /**
+     * @param list<string|null> $answers
+     */
+    #[TestWith([['tribord', 'oui']], 'too few answers')]
+    #[TestWith([['tribord', 'oui', '420', 'ILCA 7']], 'too many answers')]
+    #[TestWith([['tribord', null, '420']], 'an unanswered question')]
+    #[TestWith([['tribord', '  ', '420']], 'a blank answer')]
+    public function testTheAnswersMustMatchTheQuestionsOfTheCard(array $answers): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        $conversation->answer('Questions : …', self::card());
+
+        $this->expectException(ConversationException::class);
+
+        $conversation->answerQuestions($answers);
+    }
+
+    public function testThereIsNoCardToAnswerAfterAnOrdinaryAnswer(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+
+        $this->expectException(ConversationException::class);
+
+        $conversation->answerQuestions(['tribord']);
+    }
+
+    private static function card(): QuestionSet
+    {
+        return new QuestionSet([
+            new Question('Bord du bateau jaune', null, QuestionKind::Single, ['tribord', 'bâbord']),
+            new Question('Engagés', null, QuestionKind::Single, ['oui', 'non']),
+            new Question('Classes', null, QuestionKind::Multiple, ['ILCA 7', '420']),
+        ]);
     }
 }

@@ -5,6 +5,9 @@ namespace App\Tests\Functional\Controller;
 
 use App\Application\Chat\Message\GenerateAnswer;
 use App\Domain\Model\Conversation;
+use App\Domain\Model\Question;
+use App\Domain\Model\QuestionKind;
+use App\Domain\Model\QuestionSet;
 use App\Domain\Model\User;
 use App\Domain\Repository\ConversationRepository;
 use App\Domain\Repository\UserRepository;
@@ -182,6 +185,119 @@ final class ChatControllerTest extends WebTestCase
             [null, \sprintf('["\\/conversations\\/%s\\/documents\\/ic-type-vl.pdf"]', $conversation->id)],
             $crawler->filter('.entry')->each(static fn ($node) => $node->attr('data-documents')),
         );
+    }
+
+    public function testAPendingQuestionCardIsShownAgainAndTheComposerWaitsForIt(): void
+    {
+        $conversation = $this->cardOf($this->john);
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        self::assertResponseIsSuccessful();
+        $card = $crawler->filter('.entry--questions [data-controller="questions"]');
+        self::assertCount(1, $card);
+        self::assertSame(self::card()->toArray(), json_decode((string) $card->attr('data-questions-set-value'), true, flags: \JSON_THROW_ON_ERROR));
+        self::assertSelectorTextSame('.entry--questions .entry__kind', 'Questions');
+        self::assertSelectorExists('.composer textarea[disabled]');
+        self::assertSelectorExists('.composer button[type="submit"][disabled]');
+        self::assertSelectorExists(\sprintf('[data-chat-answer-url-value="/conversations/%s/answers"]', $conversation->id));
+        self::assertSelectorExists('[data-action~="questions:answered->chat#answerQuestions"]');
+    }
+
+    public function testAnAnsweredCardIsShownAsItsRecap(): void
+    {
+        $conversation = $this->cardOf($this->john);
+        $conversation->answerQuestions(['tribord', null], generateNow: true);
+        $conversation->answer('Bleu, bâbord, devait se maintenir à l’écart (RCV 10).');
+        $this->conversations()->save($conversation);
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        self::assertSelectorNotExists('[data-controller="questions"]');
+        self::assertSelectorTextSame('.entry--questions .entry__collapsed', '2 questions');
+        self::assertSame(
+            [['Bord du bateau jaune', 'tribord'], ['Engagés', 'Sans réponse']],
+            $crawler->filter('.entry--user .recap > div')->each(static fn ($row) => [$row->filter('dt')->text(), $row->filter('dd')->text()]),
+        );
+        self::assertSelectorTextSame('.entry--user .recap__generate', 'Générer maintenant');
+        self::assertSelectorNotExists('.composer textarea[disabled]');
+    }
+
+    public function testAnsweringACardSendsTheAnswersAsOneMessage(): void
+    {
+        $conversation = $this->cardOf($this->john);
+        $this->client->loginUser($this->john);
+
+        $this->postJson(\sprintf('/conversations/%s/answers', $conversation->id), ['answers' => ['tribord', 'Je ne sais pas']]);
+
+        self::assertResponseStatusCodeSame(202);
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertSame("Réponses :\n- Bord du bateau jaune : tribord\n- Engagés : Je ne sais pas", $data['message']['content']);
+        self::assertSame([['question' => 'Bord du bateau jaune', 'answer' => 'tribord'], ['question' => 'Engagés', 'answer' => 'Je ne sais pas']], $data['message']['answers']);
+        self::assertTrue($this->conversations()->get($conversation->id)->isAwaitingAnswer());
+        $sent = $this->asyncTransport()->getSent();
+        self::assertCount(1, $sent);
+        self::assertEquals(new GenerateAnswer((string) $conversation->id), $sent[0]->getMessage());
+    }
+
+    public function testGeneratingNowSendsTheAnswersGivenSoFar(): void
+    {
+        $conversation = $this->cardOf($this->john);
+        $this->client->loginUser($this->john);
+
+        $this->postJson(\sprintf('/conversations/%s/answers', $conversation->id), ['answers' => [null, 'oui'], 'generateNow' => true]);
+
+        self::assertResponseStatusCodeSame(202);
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertSame("Réponses :\n- Engagés : oui\n".Conversation::GENERATE_NOW, $data['message']['content']);
+        self::assertCount(1, $this->asyncTransport()->getSent());
+    }
+
+    public function testAnsweringNeedsAPendingCardAndAnAnswerPerQuestion(): void
+    {
+        $this->client->loginUser($this->john);
+
+        $this->postJson(\sprintf('/conversations/%s/answers', $this->conversationOf($this->john)->id), ['answers' => ['tribord']]);
+        self::assertResponseStatusCodeSame(422);
+
+        $this->postJson(\sprintf('/conversations/%s/answers', $this->cardOf($this->john)->id), ['answers' => ['tribord']]);
+        self::assertResponseStatusCodeSame(422);
+
+        self::assertCount(0, $this->asyncTransport()->getSent());
+    }
+
+    public function testTheCardOfSomeoneElseCannotBeAnswered(): void
+    {
+        $conversation = $this->cardOf($this->john);
+        $this->client->loginUser($this->user('jane'));
+
+        $this->postJson(\sprintf('/conversations/%s/answers', $conversation->id), ['answers' => ['tribord', 'oui']]);
+
+        self::assertResponseStatusCodeSame(404);
+        self::assertCount(0, $this->asyncTransport()->getSent());
+    }
+
+    private static function card(): QuestionSet
+    {
+        return new QuestionSet([
+            new Question('Bord du bateau jaune', 'le côté d’où vient le vent', QuestionKind::Single, ['tribord', 'bâbord']),
+            new Question('Engagés', null, QuestionKind::Single, ['oui', 'non'], 'non'),
+        ]);
+    }
+
+    /**
+     * A conversation of the user whose last answer is a question card.
+     */
+    private function cardOf(User $owner): Conversation
+    {
+        $conversation = new Conversation($owner);
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        $conversation->answer(self::card()->asText(), self::card());
+        $this->conversations()->save($conversation);
+
+        return $conversation;
     }
 
     private function user(string $name): User
