@@ -17,7 +17,7 @@ All FFVoile race officials: jury (rules interpretation, hearings), race committe
 Usage scenes, all confirmed:
 - phone on a jury or committee boat (glare, wet hands, one hand, short questions);
 - laptop in the jury room or at a desk (long answers, rule citations, hearings);
-- organiser drafting AC/IC (long Markdown documents to copy or download);
+- organiser drafting AC/IC (long Markdown documents to copy, or download as Markdown or PDF, with course diagrams);
 - training and study (referees learning rules and browsing cases).
 
 ## Purpose
@@ -35,7 +35,7 @@ Mechanism: retrieval over the official texts (pgvector) plus tools that read exa
 ## Content and voice
 
 - All UI text in French. Code and identifiers in English.
-- Answers are Markdown: headings, lists, tables, rule citations, a "Sources :" line, race-signal flag images and diagrams served from `/media/`, and full AC/IC documents in a ```markdown block with Copier / Télécharger buttons.
+- Answers are Markdown: headings, lists, tables, rule citations, a "Sources :" line, race-signal flag images and diagrams served from `/media/`, course diagrams drawn by Layline (SVG, owner-only), and full AC/IC documents in a ```markdown block with Copier / Télécharger (.md) / Télécharger (PDF) buttons. The PDF is printed by Gotenberg from the last stored draft, not from the model's copy.
 - Progress steps are shown while tools run (« Lecture de la règle 18… »); answers can take one to two minutes.
 
 ## Constraints

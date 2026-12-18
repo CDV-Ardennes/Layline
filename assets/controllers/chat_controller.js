@@ -22,7 +22,7 @@ export default class extends Controller {
         // history is rendered by Twig as raw Markdown text
         this.messagesTarget.querySelectorAll('.entry--assistant').forEach((entry) => {
             const body = this.#body(entry);
-            renderMarkdown(body, body.textContent);
+            renderMarkdown(body, body.textContent, documents(entry));
             this.#showReferences(entry);
         });
         if (this.messagesTarget.children.length > 0) {
@@ -154,7 +154,9 @@ export default class extends Controller {
             // The full answer also covers deltas published before we subscribed
             const answer = this.#currentAnswer();
             this.#stopProgress();
-            renderMarkdown(this.#body(answer), JSON.parse(event.data).content);
+            const { content, documents: pdfs = [] } = JSON.parse(event.data);
+            answer.dataset.documents = JSON.stringify(pdfs);
+            renderMarkdown(this.#body(answer), content, pdfs);
             this.#showReferences(answer);
             answer.classList.remove('entry--pending');
             this.answer = null;
@@ -334,6 +336,15 @@ export default class extends Controller {
 
     #scroll() {
         window.scrollTo({ top: document.documentElement.scrollHeight });
+    }
+}
+
+// URLs of the PDF of the documents drafted for an answer of the history
+function documents(entry) {
+    try {
+        return JSON.parse(entry.dataset.documents ?? '[]');
+    } catch {
+        return [];
     }
 }
 

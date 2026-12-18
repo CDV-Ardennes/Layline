@@ -25,6 +25,13 @@ class ChatMessage
     #[Column(type: 'datetime_immutable')]
     public private(set) \DateTimeImmutable $createdAt;
 
+    /** @var list<string> templates of the documents drafted for this answer ("ic-type-vl"), which it offers to download */
+    #[Column(type: 'json', options: ['default' => '[]'])]
+    public private(set) array $documents = [];
+
+    /**
+     * @param list<string> $documents
+     */
     public function __construct(
         #[ManyToOne(targetEntity: Conversation::class, inversedBy: 'messages')]
         #[JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -33,7 +40,9 @@ class ChatMessage
         public private(set) Role $role,
         #[Column(type: 'text')]
         public private(set) string $content,
+        array $documents = [],
     ) {
+        $this->documents = $documents;
         $this->id = Uuid::v7();
         $this->createdAt = new \DateTimeImmutable();
     }

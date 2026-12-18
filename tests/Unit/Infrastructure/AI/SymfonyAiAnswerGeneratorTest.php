@@ -7,7 +7,9 @@ use App\Domain\Model\Conversation;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\Lookup;
 use App\Domain\Service\Reasoning;
+use App\Infrastructure\AI\ConversationContext;
 use App\Infrastructure\AI\SymfonyAiAnswerGenerator;
+use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -27,6 +29,7 @@ use Symfony\AI\Platform\Result\ToolCall;
 use Symfony\AI\Platform\Test\InMemoryPlatform;
 
 #[CoversClass(SymfonyAiAnswerGenerator::class)]
+#[CoversClass(ConversationContext::class)]
 final class SymfonyAiAnswerGeneratorTest extends TestCase
 {
     public function testItStreamsTheTextOfTheAnswerToTheWholeHistory(): void
@@ -47,7 +50,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
         $conversation->answer('Port gives way to starboard.');
         $conversation->ask('And rule 11?');
 
-        $chunks = [...new SymfonyAiAnswerGenerator(new Agent($platform, 'mistral-small-latest'))->generate($conversation)];
+        $chunks = [...new SymfonyAiAnswerGenerator(new Agent($platform, 'mistral-small-latest'), self::context())->generate($conversation)];
 
         self::assertEquals([new Reasoning('Analyse de la situation…'), new AnswerChunk('Windward boat '), new AnswerChunk('keeps clear.')], $chunks);
 
@@ -96,7 +99,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
 
         self::assertEquals(
             [new Reasoning('Analyse de la situation…'), new Lookup($label), new Reasoning('Analyse des textes consultés…'), new AnswerChunk('Réponse.')],
-            [...new SymfonyAiAnswerGenerator($agent)->generate($conversation)],
+            [...new SymfonyAiAnswerGenerator($agent, self::context())->generate($conversation)],
         );
     }
 
@@ -114,5 +117,46 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
         yield 'document section' => ['lire_document', ['reference' => 'Manuel du juge F.4.8'], 'Lecture de Manuel du juge F.4.8…'];
         yield 'target time' => ['temps_cible', ['classe' => 'ILCA 7'], 'Calcul du temps de course…'];
         yield 'current' => ['effet_courant', ['vent_noeuds' => 12.0], 'Calcul de l’effet du courant…'];
+        yield 'course' => ['tracer_parcours', ['nom' => 'L2'], 'Tracé du parcours L2…'];
+    }
+
+    public function testTheToolsWorkOnTheConversationUntilTheAnswerIsGenerated(): void
+    {
+        $context = self::context();
+        $seen = [];
+        $agent = new class($context, $seen) implements AgentInterface {
+            /**
+             * @param list<Conversation|null> $seen
+             */
+            public function __construct(private readonly ConversationContext $context, private array &$seen)
+            {
+            }
+
+            public function call(string|MessageBag|UserMessage $input, array $options = []): Execution
+            {
+                return new Execution(function (): \Generator {
+                    yield new Progress('tool_call', 'Executing tool.', new ToolCall('call-1', 'tracer_parcours', ['nom' => 'L2']));
+                    $this->seen[] = $this->context->conversation(); // the tool runs here
+                    yield new Progress('delta', 'Received a streamed delta.', new TextDelta('Réponse.'));
+                }, true);
+            }
+
+            public function getName(): string
+            {
+                return 'referee';
+            }
+        };
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Trace le parcours L2.');
+
+        [...new SymfonyAiAnswerGenerator($agent, $context)->generate($conversation)];
+
+        self::assertSame([$conversation], $seen);
+        self::assertNull($context->conversation());
+    }
+
+    private static function context(): ConversationContext
+    {
+        return new ConversationContext(new InMemoryConversationRepository());
     }
 }

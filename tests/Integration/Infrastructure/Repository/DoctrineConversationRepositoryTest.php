@@ -6,6 +6,8 @@ namespace App\Tests\Integration\Infrastructure\Repository;
 use App\Domain\Exception\ConversationException;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\Role;
+use App\Domain\RaceCourse\CoursePresets;
+use App\Domain\RaceCourse\Shape;
 use App\Domain\Repository\ConversationRepository;
 use App\Domain\ValueObject\Id\ConversationId;
 use App\Tests\Double\TestUsers;
@@ -59,5 +61,44 @@ final class DoctrineConversationRepositoryTest extends KernelTestCase
         $this->expectException(ConversationException::class);
 
         $this->repository->get(ConversationId::create());
+    }
+
+    public function testItKeepsTheCoursesAndTheDraftedDocumentsOfAConversation(): void
+    {
+        $owner = TestUsers::create();
+        $this->em->persist($owner);
+        $conversation = new Conversation($owner);
+        $conversation->ask('Rédige les IC avec le parcours L2.');
+        $l2 = CoursePresets::build(Shape::L, 2);
+        $trapezoid = CoursePresets::build(Shape::Trapezoid, 1, 'Trapèze intérieur', ['1', '4', '1', '2', '3']);
+        $conversation->defineCourse($l2);
+        $conversation->defineCourse($trapezoid);
+        $conversation->draftDocument('ic-type-vl', 'Instructions de course', 'Coupe de printemps', "# IC\n", [$l2]);
+        $conversation->answer('Voici les IC.');
+        $this->repository->save($conversation);
+        $this->em->clear();
+
+        $loaded = $this->repository->get($conversation->id);
+
+        self::assertEquals($l2, $loaded->course('l2'));
+        self::assertEquals($trapezoid, $loaded->course('Trapèze intérieur'));
+        $document = $loaded->document('ic-type-vl');
+        self::assertNotNull($document);
+        self::assertSame(['Instructions de course', 'Coupe de printemps', "# IC\n", false], [$document->type, $document->event, $document->markdown, $document->pending]);
+        self::assertEquals(['l2' => $l2], $document->courses());
+        self::assertSame(['ic-type-vl'], $loaded->history()[1]->documents);
+    }
+
+    public function testTheDraftedDocumentsAreDeletedWithTheirConversation(): void
+    {
+        $owner = TestUsers::create();
+        $this->em->persist($owner);
+        $conversation = new Conversation($owner);
+        $conversation->draftDocument('ac-type-vl', 'Avis de course', null, "# AC\n");
+        $this->repository->save($conversation);
+
+        $this->em->getConnection()->executeStatement('DELETE FROM conversation WHERE id = ?', [(string) $conversation->id]);
+
+        self::assertSame(0, (int) $this->em->getConnection()->fetchOne('SELECT COUNT(*) FROM drafted_document WHERE conversation_id = ?', [(string) $conversation->id]));
     }
 }

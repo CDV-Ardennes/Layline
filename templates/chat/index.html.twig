@@ -109,7 +109,9 @@
             <div class="sheet__scroll">
                 <ol class="sheet__entries" data-chat-target="messages" aria-live="polite" aria-label="Questions et réponses">
                     {% for message in conversation ? conversation.history : [] %}
-                        <li class="entry entry--{{ message.role.value }}">
+                        {#- the PDF of each document drafted for this answer, offered under its Markdown block -#}
+                        <li class="entry entry--{{ message.role.value }}"
+                            {%- if message.documents is not empty %} data-documents="{{ message.documents|map(template => path('race_document_pdf', {id: conversation.id, template: template}))|json_encode }}"{% endif %}>
                             <div class="entry__margin">
                                 <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('H:i', 'Europe/Paris') }}</time>
                                 <span class="entry__kind">{{ message.role.value == 'user' ? 'Question' : 'Réponse' }}</span>

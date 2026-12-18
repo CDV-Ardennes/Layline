@@ -1,0 +1,18 @@
+{#- Repeated at the bottom of each page. Gotenberg fills in .pageNumber and .totalPages. -#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 8pt; color: #555; }
+        /* Chromium lays the header and the footer out in a flex box: take its width, within the page margins */
+        p { flex: 1; margin: 0 20mm; padding-top: 2mm; border-top: 0.5pt solid #999; display: flex; justify-content: space-between; -webkit-print-color-adjust: exact; }
+    </style>
+</head>
+<body>
+    <p>
+        <span>Version du {{ document.draftedAt|date('d/m/Y à H:i', 'Europe/Paris') }}</span>
+        <span>Page <span class="pageNumber"></span>/<span class="totalPages"></span></span>
+    </p>
+</body>
+</html>

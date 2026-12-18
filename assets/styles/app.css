@@ -545,6 +545,14 @@ svg {
     max-width: 16rem;
 }
 
+/* course diagrams are drawn on white, in the light and the dark schemes */
+.entry__body img[src$=".svg"] {
+    width: 100%;
+    max-width: 22.5rem;
+    max-height: none;
+    background: #fff;
+}
+
 /* Copy / download bar of a drafted notice of race or sailing instructions */
 .chat__document-actions {
     display: flex;
@@ -570,6 +578,18 @@ svg {
 
 .chat__document-actions button:hover {
     background: var(--card);
+}
+
+.chat__document-actions button:disabled {
+    cursor: progress;
+    opacity: .7;
+}
+
+/* the PDF could not be made: the button says so, the Markdown stays available */
+.chat__document-actions button.is-failed {
+    border-color: var(--alert);
+    background: var(--alert-wash);
+    color: var(--alert);
 }
 
 .entry__body pre:has(> code.language-markdown) {

@@ -6,9 +6,11 @@ namespace App\Infrastructure\Mercure;
 use App\Application\Chat\AnswerStream;
 use App\Domain\Model\ChatMessage;
 use App\Domain\ValueObject\Id\ConversationId;
+use App\Infrastructure\Controller\RaceDocumentController;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\Mercure\HubInterface;
 use Symfony\Component\Mercure\Update;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Streams the answer of a conversation through the Mercure hub. The updates are private: only the owner of the
@@ -17,8 +19,10 @@ use Symfony\Component\Mercure\Update;
 #[AsAlias(AnswerStream::class)]
 final class MercureAnswerStream implements AnswerStream
 {
-    public function __construct(private readonly HubInterface $hub)
-    {
+    public function __construct(
+        private readonly HubInterface $hub,
+        private readonly UrlGeneratorInterface $urls,
+    ) {
     }
 
     public static function topic(ConversationId $conversationId): string
@@ -38,7 +42,12 @@ final class MercureAnswerStream implements AnswerStream
 
     public function done(ConversationId $conversationId, ChatMessage $answer): void
     {
-        $this->publish($conversationId, 'done', ['id' => $answer->id->toRfc4122(), 'content' => $answer->content]);
+        $this->publish($conversationId, 'done', [
+            'id' => $answer->id->toRfc4122(),
+            'content' => $answer->content,
+            // the PDF of each document drafted for this answer
+            'documents' => array_map(fn (string $template): string => $this->urls->generate(RaceDocumentController::ROUTE, ['id' => (string) $conversationId, 'template' => $template]), $answer->documents),
+        ]);
     }
 
     public function error(ConversationId $conversationId): void
@@ -47,7 +56,7 @@ final class MercureAnswerStream implements AnswerStream
     }
 
     /**
-     * @param array<string, string> $data
+     * @param array<string, string|list<string>> $data
      */
     private function publish(ConversationId $conversationId, string $type, array $data): void
     {

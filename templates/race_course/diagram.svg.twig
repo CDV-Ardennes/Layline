@@ -1,0 +1,54 @@
+{#- A course diagram, not to scale, in the manner of the figures of RCV Annex S. See App\Infrastructure\RaceCourse\CourseDiagram. -#}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ width }} {{ height }}" width="{{ width }}" height="{{ height }}" role="img" aria-labelledby="{{ id }}-title" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+    <title id="{{ id }}-title">{{ title }}</title>
+    <defs>
+        <marker id="{{ id }}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+        </marker>
+    </defs>
+    <rect width="{{ width }}" height="{{ height }}" fill="#ffffff"/>
+
+    {# the wind, from the top #}
+    <g aria-label="Vent">
+        <line x1="24" y1="34" x2="24" y2="96" stroke="#1f2328" stroke-width="2.5" marker-end="url(#{{ id }}-arrow)"/>
+        <text x="24" y="24" text-anchor="middle" font-weight="bold">Vent</text>
+    </g>
+
+    {# the legs, in rounding order #}
+    <g fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 4">
+        {% for leg in legs %}
+            <line x1="{{ leg.x1 }}" y1="{{ leg.y1 }}" x2="{{ leg.x2 }}" y2="{{ leg.y2 }}" marker-end="url(#{{ id }}-arrow)"/>
+        {% endfor %}
+    </g>
+
+    {# the start and the finish lines: a committee boat at the starboard end, a mark at the port end #}
+    {% for line in lines %}
+        <g>
+            <line x1="{{ line.x1 }}" y1="{{ line.y }}" x2="{{ line.x2 }}" y2="{{ line.y }}" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <circle cx="{{ line.x1 }}" cy="{{ line.y }}" r="4" fill="#f0883e" stroke="#1f2328"/>
+            <path d="M{{ line.x2 - 3 }} {{ line.y - 5 }} h14 l-3 9 h-11 z" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+            <text x="{{ (line.x1 + line.x2) / 2 }}" y="{{ line.y + 20 }}" text-anchor="middle" font-weight="bold">{{ line.text }}</text>
+        </g>
+    {% endfor %}
+
+    {# the marks, the gates and the offset marks #}
+    {% for mark in marks %}
+        <g>
+            {% for buoy in mark.buoys %}
+                <circle cx="{{ buoy.x }}" cy="{{ buoy.y }}" r="{{ buoy.r }}" fill="#f0883e" stroke="#1f2328" stroke-width="1.5"/>
+            {% endfor %}
+            {% for label in mark.labels %}
+                <text x="{{ label.x }}" y="{{ label.y }}" text-anchor="middle" font-size="15" font-weight="bold">{{ label.text }}</text>
+            {% endfor %}
+        </g>
+    {% endfor %}
+
+    {# the interior angles #}
+    {% for angle in angles %}
+        <text x="{{ angle.x }}" y="{{ angle.y }}" text-anchor="middle" font-size="12" fill="#57606a">{{ angle.text }}</text>
+    {% endfor %}
+
+    {% if legend %}
+        <text x="{{ width / 2 }}" y="{{ height - 14 }}" text-anchor="middle" font-size="12" fill="#57606a">{{ legend }} · schéma sans échelle</text>
+    {% endif %}
+</svg>

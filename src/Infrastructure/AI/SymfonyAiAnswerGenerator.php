@@ -6,6 +6,7 @@ namespace App\Infrastructure\AI;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\Role;
 use App\Domain\Service\AnswerChunk;
+use App\Domain\Service\AnswerEvent;
 use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
 use App\Domain\Service\Reasoning;
@@ -24,6 +25,7 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
     public function __construct(
         #[Autowire(service: 'ai.agent.referee')]
         private readonly AgentInterface $agent,
+        private readonly ConversationContext $context,
     ) {
     }
 
@@ -37,6 +39,20 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
             });
         }
 
+        // the tools run while the updates are read: the conversation stays open for them until the last one
+        $this->context->open($conversation);
+        try {
+            yield from $this->updates($messages);
+        } finally {
+            $this->context->close();
+        }
+    }
+
+    /**
+     * @return iterable<AnswerEvent>
+     */
+    private function updates(MessageBag $messages): iterable
+    {
         $lookups = 0;
         $writing = false;
         foreach ($this->agent->call($messages, ['stream' => true]) as $update) {
@@ -70,6 +86,7 @@ final class SymfonyAiAnswerGenerator implements AnswerGenerator
             'effet_courant' => 'Calcul de l’effet du courant…',
             'champs_modele' => \sprintf('Lecture du modèle %s…', $arguments['modele'] ?? ''),
             'generer_modele' => \sprintf('Rédaction à partir du modèle %s…', $arguments['modele'] ?? ''),
+            'tracer_parcours' => \sprintf('Tracé du parcours %s…', $arguments['nom'] ?? ''),
             'rechercher' => match ($arguments['type'] ?? null) {
                 'cas' => 'Recherche dans le Livre des cas…',
                 'annexe' => 'Recherche dans les annexes…',

@@ -1,0 +1,36 @@
+{#- The body of the PDF of a drafted document. Gotenberg prints it in A4, with header.html.twig and footer.html.twig. -#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <style>
+        html { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #000; }
+        body { margin: 0; }
+        h1 { font-size: 17pt; text-align: center; margin: 0 0 0.6em; }
+        /* the header of the document: event, dates, place, organising authority, grade */
+        h1 ~ p:not(h2 ~ p) { text-align: center; margin: 0.25em 0; }
+        h2 { font-size: 12.5pt; margin: 1.4em 0 0.5em; break-after: avoid; }
+        h3 { font-size: 11pt; margin: 1.1em 0 0.4em; break-after: avoid; }
+        p, li { orphans: 3; widows: 3; }
+        p { margin: 0.45em 0; text-align: justify; }
+        ul, ol { margin: 0.4em 0; padding-left: 1.4em; }
+        table { width: 100%; border-collapse: collapse; margin: 0.6em 0; break-inside: avoid; }
+        th, td { border: 0.5pt solid #555; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+        blockquote { margin: 0.6em 0; padding-left: 0.8em; border-left: 2pt solid #999; }
+        a { color: inherit; text-decoration: none; }
+        /* the courses of Annexe PARCOURS */
+        .course { display: block; text-align: center; margin: 0.4em 0; break-inside: avoid; }
+        .course svg { max-width: 100%; height: auto; max-height: 105mm; }
+        /* what the organiser has yet to fill in or to choose */
+        mark.to-do { background: #ffe066; color: #000; padding: 0 2pt; outline: 1pt solid #e0a800; }
+        .credit { margin-top: 2.5em; text-align: right; font-size: 8pt; color: #777; }
+    </style>
+</head>
+<body>
+    {{ body|raw }}
+    {# only at the end of the body: the footer repeats on every page #}
+    <p class="credit">Rédigé avec Layline</p>
+</body>
+</html>
