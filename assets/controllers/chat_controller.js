@@ -215,6 +215,10 @@ export default class extends Controller {
             this.#setBusy(false);
             this.#scroll();
         });
+        this.eventSource.addEventListener('title', (event) => {
+            // the title written after the first answer names the browser tab, like a reloaded page
+            document.title = `${JSON.parse(event.data).title} · Layline`;
+        });
         this.eventSource.addEventListener('error', (event) => {
             // Mercure "error" updates carry data; connection errors don't and are retried by EventSource
             if (event.data) {

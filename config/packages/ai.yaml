@@ -53,6 +53,20 @@ ai:
             # drafting IC with their courses: champs_modele, one tracer_parcours per course, then generer_modele
             max_tool_calls: 12
 
+        # The title of a conversation in « Mes feuilles », written after its first answer (App\Application\Chat\GenerateTitleHandler).
+        titler:
+            platform: 'ai.platform.mistral'
+            model:
+                # A pinned Mistral Small, like the referee's model. Without a reasoning_effort it answers directly, without
+                # reasoning: a title needs none.
+                name: 'mistral-small-2603'
+                options:
+                    temperature: 0.3
+                    max_tokens: 40
+            prompt:
+                file: '%kernel.project_dir%/config/prompt/titler.md'
+            # no tools
+
     # Cases, annexes and referee documents (data/divers/md), embedded with mistral-embed (1024 dimensions) in pgvector.
     # Fill: bin/console ai:store:setup ai.store.postgres.rcv && bin/console ai:store:index rcv
     store:

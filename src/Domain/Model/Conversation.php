@@ -11,21 +11,29 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Id;
+use Doctrine\ORM\Mapping\Index;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\ManyToOne;
 use Doctrine\ORM\Mapping\OneToMany;
 use Doctrine\ORM\Mapping\OrderBy;
 use Doctrine\ORM\Mapping\Table;
 
+use function Symfony\Component\Clock\now;
+
 /**
  * @phpstan-import-type CourseData from Course
  */
 #[Entity]
 #[Table(name: 'conversation')]
+// « Mes feuilles »: the owner's conversations, the most recently active first
+#[Index(name: 'conversation_owner_last_message_idx', columns: ['owner_id', 'last_message_at', 'id'])]
 class Conversation
 {
     /** the last line of answers sent with « Générer maintenant » */
     public const string GENERATE_NOW = 'Générer maintenant : ce qui n’a pas de réponse reste à compléter.';
+
+    /** the longest title kept: the model is asked for 3 to 8 words */
+    public const int TITLE_MAX_LENGTH = 120;
 
     #[Id]
     #[Column(type: 'conversation_id')]
@@ -38,6 +46,14 @@ class Conversation
 
     #[Column(type: 'datetime_immutable')]
     public private(set) \DateTimeImmutable $createdAt;
+
+    /** the date of the last message, to list the conversations by last activity */
+    #[Column(type: 'datetime_immutable')]
+    public private(set) \DateTimeImmutable $lastMessageAt;
+
+    /** a short title written by a model after the first answer (titler agent), null until then or if writing it failed */
+    #[Column(length: self::TITLE_MAX_LENGTH, nullable: true)]
+    public private(set) ?string $title = null;
 
     /** @var Collection<int, ChatMessage> */
     #[OneToMany(targetEntity: ChatMessage::class, mappedBy: 'conversation', cascade: ['persist'], orphanRemoval: true)]
@@ -56,7 +72,8 @@ class Conversation
     {
         $this->id = ConversationId::create();
         $this->owner = $owner;
-        $this->createdAt = new \DateTimeImmutable();
+        $this->createdAt = now();
+        $this->lastMessageAt = $this->createdAt;
         $this->messages = new ArrayCollection();
         $this->documents = new ArrayCollection();
     }
@@ -183,6 +200,50 @@ class Conversation
         return $this->documents->findFirst(static fn (int $key, DraftedDocument $d): bool => $d->template === $template);
     }
 
+    /**
+     * Gives the conversation the title written by the model, cleaned of the quotes and of the final punctuation it may
+     * add anyway. An empty title is ignored: the conversation keeps showing its first question.
+     */
+    public function entitle(string $title): void
+    {
+        // multibyte-safe, unlike trim(): the quotes and the ellipsis are several bytes long
+        $title = (string) preg_replace('/\s+/u', ' ', $title);
+        $title = (string) preg_replace('/^[\s"\'«»“”‘’`*]+|[\s"\'«»“”‘’`*.!?…;:,]+$/u', '', $title);
+        if ('' === $title) {
+            return;
+        }
+
+        $this->title = mb_strlen($title) > self::TITLE_MAX_LENGTH
+            ? rtrim(mb_substr($title, 0, self::TITLE_MAX_LENGTH - 1)).'…'
+            : $title;
+    }
+
+    /**
+     * The first question asked: what the conversation is about, until it has a title.
+     */
+    public function firstQuestion(): ?string
+    {
+        $first = $this->messages->first();
+
+        return false === $first ? null : $first->content;
+    }
+
+    /**
+     * What names the conversation: its title, else its first question.
+     */
+    public function label(): string
+    {
+        return $this->title ?? $this->firstQuestion() ?? '';
+    }
+
+    /**
+     * Whether the conversation has exactly one answer: the moment its title is written.
+     */
+    public function hasFirstAnswer(): bool
+    {
+        return 1 === $this->messages->filter(static fn (ChatMessage $m): bool => Role::Assistant === $m->role)->count();
+    }
+
     public function isOwnedBy(User $user): bool
     {
         return $this->owner->id->value->equals($user->id->value);
@@ -206,6 +267,7 @@ class Conversation
     private function append(ChatMessage $message): ChatMessage
     {
         $this->messages->add($message);
+        $this->lastMessageAt = $message->createdAt;
 
         return $message;
     }

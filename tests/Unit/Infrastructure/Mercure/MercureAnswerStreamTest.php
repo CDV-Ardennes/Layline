@@ -71,4 +71,23 @@ final class MercureAnswerStreamTest extends TestCase
             json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR)['questions'],
         );
     }
+
+    public function testTheTitleIsPushedToTheOpenPage(): void
+    {
+        $updates = [];
+        $hub = new MockHub('https://hub.test/.well-known/mercure', new StaticTokenProvider('token'), static function (Update $update) use (&$updates): string {
+            $updates[] = $update;
+
+            return 'id';
+        });
+        $conversation = new Conversation(TestUsers::create());
+
+        (new MercureAnswerStream($hub, new UrlGenerator(new RouteCollection(), new RequestContext())))->title($conversation->id, 'Place à la marque');
+
+        self::assertCount(1, $updates);
+        self::assertSame('title', $updates[0]->getType());
+        self::assertTrue($updates[0]->isPrivate());
+        self::assertSame([\sprintf('conversations/%s', $conversation->id)], $updates[0]->getTopics());
+        self::assertSame(['title' => 'Place à la marque'], json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR));
+    }
 }

@@ -17,12 +17,95 @@ use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 #[CoversClass(Conversation::class)]
 #[CoversClass(ChatMessage::class)]
 #[CoversClass(DraftedDocument::class)]
 final class ConversationTest extends TestCase
 {
+    use ClockSensitiveTrait;
+
+    public function testTheLastMessageDatesTheLastActivity(): void
+    {
+        $clock = self::mockTime('2026-12-18 09:00:00');
+        $conversation = new Conversation(TestUsers::create());
+        self::assertEquals(new \DateTimeImmutable('2026-12-18 09:00:00'), $conversation->lastMessageAt);
+
+        $clock->sleep(60);
+        $conversation->ask('What is rule 10?');
+        self::assertEquals(new \DateTimeImmutable('2026-12-18 09:01:00'), $conversation->lastMessageAt);
+
+        $clock->sleep(60);
+        $conversation->answer('Port gives way to starboard.');
+        self::assertEquals(new \DateTimeImmutable('2026-12-18 09:02:00'), $conversation->lastMessageAt);
+        self::assertEquals(new \DateTimeImmutable('2026-12-18 09:00:00'), $conversation->createdAt);
+    }
+
+    public function testTheLabelIsTheFirstQuestionUntilTheTitle(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        self::assertNull($conversation->firstQuestion());
+        self::assertSame('', $conversation->label());
+
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+        $conversation->ask('And rule 11?');
+        self::assertSame('What is rule 10?', $conversation->label());
+
+        $conversation->entitle('Bâbord et tribord');
+        self::assertSame('Bâbord et tribord', $conversation->label());
+    }
+
+    #[TestWith(['Place à la marque, engagé à l’intérieur', 'Place à la marque, engagé à l’intérieur'])]
+    #[TestWith(['« Place à la marque, engagé à l’intérieur. »', 'Place à la marque, engagé à l’intérieur'])]
+    #[TestWith(['"IC régate 5C dériveurs, Bairon"', 'IC régate 5C dériveurs, Bairon'])]
+    #[TestWith(["  **Pavillon U\n au signal préparatoire** !", 'Pavillon U au signal préparatoire'])]
+    #[TestWith(['Vidéo comme preuve ?', 'Vidéo comme preuve'])]
+    #[TestWith(['Temps cible…', 'Temps cible'])]
+    #[TestWith(['Jauge du mât et de la voile en dû', 'Jauge du mât et de la voile en dû'])]
+    public function testTheTitleIsCleanedOfQuotesAndFinalPunctuation(string $written, string $title): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+
+        $conversation->entitle($written);
+
+        self::assertSame($title, $conversation->title);
+    }
+
+    public function testAnEmptyTitleIsIgnored(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+
+        $conversation->entitle(' « . » ');
+
+        self::assertNull($conversation->title);
+    }
+
+    public function testATooLongTitleIsCut(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+
+        $conversation->entitle(str_repeat('mot ', 50));
+
+        self::assertSame(Conversation::TITLE_MAX_LENGTH, mb_strlen((string) $conversation->title));
+        self::assertStringEndsWith('…', (string) $conversation->title);
+    }
+
+    public function testTheFirstAnswerIsTheMomentOfTheTitle(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+        self::assertFalse($conversation->hasFirstAnswer());
+
+        $conversation->answer('Port gives way to starboard.');
+        self::assertTrue($conversation->hasFirstAnswer());
+
+        $conversation->ask('And rule 11?');
+        $conversation->answer('Windward keeps clear.');
+        self::assertFalse($conversation->hasFirstAnswer());
+    }
+
     public function testANewConversationIsEmpty(): void
     {
         $conversation = new Conversation(TestUsers::create());

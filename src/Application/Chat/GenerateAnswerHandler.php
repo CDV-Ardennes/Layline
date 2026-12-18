@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App\Application\Chat;
 
 use App\Application\Chat\Message\GenerateAnswer;
+use App\Application\Chat\Message\GenerateTitle;
+use App\Domain\Exception\ConversationException;
 use App\Domain\Repository\ConversationRepository;
 use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\AnswerGenerator;
@@ -13,6 +15,7 @@ use App\Domain\Service\Reasoning;
 use App\Domain\ValueObject\Id\ConversationId;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 #[AsMessageHandler]
 final class GenerateAnswerHandler
@@ -26,13 +29,18 @@ final class GenerateAnswerHandler
         private readonly AnswerGenerator $generator,
         private readonly AnswerStream $stream,
         private readonly ClockInterface $clock,
+        private readonly MessageBusInterface $bus,
     ) {
     }
 
     public function __invoke(GenerateAnswer $message): void
     {
         $id = new ConversationId($message->conversationId);
-        $conversation = $this->conversations->get($id);
+        try {
+            $conversation = $this->conversations->get($id);
+        } catch (ConversationException) {
+            return; // deleted while its answer was waiting
+        }
 
         // Redelivered message whose answer was already saved
         if (!$conversation->isAwaitingAnswer()) {
@@ -84,6 +92,11 @@ final class GenerateAnswerHandler
         }
 
         $this->stream->done($id, $reply);
+
+        // the title is written from the first question and its answer, after the answer: it never delays it
+        if (null === $conversation->title && $conversation->hasFirstAnswer()) {
+            $this->bus->dispatch(new GenerateTitle((string) $id));
+        }
     }
 
     private function now(): float
