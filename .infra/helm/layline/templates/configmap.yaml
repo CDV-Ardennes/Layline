@@ -17,9 +17,6 @@ data:
   MERCURE_URL: http://web/.well-known/mercure
   MERCURE_PUBLIC_URL: https://layline.cdv-ardennes.fr/.well-known/mercure
   MERCURE_ISSUER: https://layline.cdv-ardennes.fr
-  # The updates are public: nobody logs in, and the topic holds an unguessable UUIDv7 (MercureAnswerStream). The
-  # browser subscribes without a token.
-  MERCURE_EXTRA_DIRECTIVES: anonymous
   # Scaleway Object Storage. The bucket must exist: nothing here creates it. S3_PREFIX comes from .env.
   S3_ENDPOINT: https://s3.fr-par.scw.cloud
   S3_REGION: fr-par

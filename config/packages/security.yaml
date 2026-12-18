@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema.json
+security:
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        app_users:
+            id: App\Infrastructure\Security\UserProvider
+
+    firewalls:
+        dev:
+            # Ensure dev tools and static assets are always allowed
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        # The readiness probe of Kubernetes: no token, no session.
+        health:
+            pattern: ^/healthz$
+            security: false
+        # The users log in with Coupée, the SSO of the CDV Ardennes, through the native OpenID Connect authenticator of
+        # Symfony (Authorization Code flow with PKCE). Any Coupée account with a verified email may log in: UserProvider
+        # creates the local user from the "sub" claim on the first login.
+        main:
+            lazy: true
+            provider: app_users
+            user_checker_on_refresh: true
+            entry_point: App\Infrastructure\Security\LoginEntryPoint
+            oidc_login:
+                provider_uri: '%env(OIDC_PROVIDER_URI)%'
+                client_id: '%env(OIDC_CLIENT_ID)%'
+                http_client: oidc.client
+                client_authentication:
+                    client_secret_basic: '%env(OIDC_CLIENT_SECRET)%'
+                scope: [openid, email, profile]
+                check_path: /oidc/check
+                default_target_path: chat_new
+                failure_path: login_failed
+                # The logout ends the session of Coupée too, which then comes back to the homepage.
+                enable_end_session: true
+                post_logout_redirect_path: chat_new
+            logout:
+                enable_csrf: true
+                target: chat_new
+
+    # Note: Only the *first* matching rule is applied
+    # The homepage stays public, its form included: asking (POST /conversations) and reading a conversation need a
+    # login. The images of the answers are the public figures of the RCV and of the case book.
+    access_control:
+        - { path: ^/$, roles: PUBLIC_ACCESS }
+        - { path: ^/(login|connexion/echec|oidc/(start|check))$, roles: PUBLIC_ACCESS }
+        - { path: ^/media/, roles: PUBLIC_ACCESS }
+        - { path: ^/, roles: ROLE_USER }
+
+# Every call to Coupée: discovery, keys, token and UserInfo. The tests replace it with tests/Support/FakeOidcProvider.
+framework:
+    http_client:
+        scoped_clients:
+            oidc.client:
+                base_uri: '%env(OIDC_PROVIDER_URI)%'

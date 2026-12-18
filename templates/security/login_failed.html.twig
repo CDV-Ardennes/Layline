@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion impossible · Layline{% endblock %}
+
+{% block body %}
+    <main class="chat chat--home">
+        <header class="band">
+            <a class="band__brand" href="{{ path('chat_new') }}">
+                <span class="band__name">Layline</span>
+                <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
+            </a>
+            <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="CD Voile Ardennes" width="95" height="44">
+        </header>
+
+        <section class="notice" aria-labelledby="notice-title">
+            <h1 id="notice-title">Connexion impossible</h1>
+            {% if email_not_verified %}
+                <p>Votre adresse e-mail n’est pas encore vérifiée dans Coupée. Vérifiez-la, puis réessayez.</p>
+            {% else %}
+                <p>La connexion avec Coupée n’a pas abouti. Réessayez.</p>
+            {% endif %}
+            <p class="notice__actions">
+                <a class="notice__retry" href="{{ path('login') }}">Réessayer</a>
+                <a href="{{ path('chat_new') }}">Retour à l’accueil</a>
+            </p>
+        </section>
+    </main>
+{% endblock %}

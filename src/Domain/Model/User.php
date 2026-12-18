@@ -9,21 +9,54 @@ use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Id;
 use Doctrine\ORM\Mapping\Table;
+use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * A person who logged in with Coupée, the SSO of the CDV Ardennes. Coupée authenticates: the "sub" claim of its
+ * tokens identifies the person, and the email is refreshed at each login.
+ */
 #[Entity]
 #[Table(name: 'app_user')]
-class User
+class User implements UserInterface
 {
     #[Id]
     #[Column(type: 'user_id')]
     public private(set) UserId $id;
 
+    /** the "sub" claim of Coupée: stable, unlike the email */
+    #[Column(length: 255, unique: true)]
+    public private(set) string $subject;
+
     #[Column(type: 'email', length: 180)]
     public private(set) Email $email;
 
-    public function __construct(Email $email)
+    public function __construct(string $subject, Email $email)
     {
+        if ('' === $subject) {
+            throw new \InvalidArgumentException('The subject of a user cannot be empty.');
+        }
         $this->id = UserId::create();
+        $this->subject = $subject;
         $this->email = $email;
+    }
+
+    public function changeEmail(Email $email): void
+    {
+        $this->email = $email;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        \assert('' !== $this->subject, 'The constructor refuses an empty subject.');
+
+        return $this->subject;
+    }
+
+    /**
+     * Layline has no roles: every logged-in person may ask questions.
+     */
+    public function getRoles(): array
+    {
+        return ['ROLE_USER'];
     }
 }

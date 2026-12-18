@@ -10,6 +10,8 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Id;
+use Doctrine\ORM\Mapping\JoinColumn;
+use Doctrine\ORM\Mapping\ManyToOne;
 use Doctrine\ORM\Mapping\OneToMany;
 use Doctrine\ORM\Mapping\OrderBy;
 use Doctrine\ORM\Mapping\Table;
@@ -22,6 +24,11 @@ class Conversation
     #[Column(type: 'conversation_id')]
     public private(set) ConversationId $id;
 
+    /** the person who asked: only them may read the conversation */
+    #[ManyToOne]
+    #[JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    public private(set) User $owner;
+
     #[Column(type: 'datetime_immutable')]
     public private(set) \DateTimeImmutable $createdAt;
 
@@ -30,9 +37,10 @@ class Conversation
     #[OrderBy(['createdAt' => 'ASC', 'id' => 'ASC'])]
     private Collection $messages;
 
-    public function __construct()
+    public function __construct(User $owner)
     {
         $this->id = ConversationId::create();
+        $this->owner = $owner;
         $this->createdAt = new \DateTimeImmutable();
         $this->messages = new ArrayCollection();
     }
@@ -56,6 +64,11 @@ class Conversation
         }
 
         return $this->append(Role::Assistant, $content);
+    }
+
+    public function isOwnedBy(User $user): bool
+    {
+        return $this->owner->id->value->equals($user->id->value);
     }
 
     public function isAwaitingAnswer(): bool

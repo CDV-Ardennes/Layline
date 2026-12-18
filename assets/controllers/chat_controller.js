@@ -1,6 +1,9 @@
 import { Controller } from '@hotwired/stimulus';
 import { renderMarkdown, sources } from '../markdown.js';
 
+// A question asked before logging in, sent once the visitor is back from Coupée on the same page
+const PENDING_QUESTION = 'layline.pendingQuestion';
+
 /*
  * Sends questions to the server and renders the answer streamed through Mercure.
  */
@@ -11,6 +14,8 @@ export default class extends Controller {
         startUrl: String,
         askUrl: String,
         topic: String,
+        loginUrl: String,
+        authenticated: Boolean,
     };
 
     connect() {
@@ -27,6 +32,8 @@ export default class extends Controller {
         if (this.topicValue) {
             this.#subscribe(this.topicValue);
         }
+
+        this.#askPendingQuestion();
     }
 
     disconnect() {
@@ -53,6 +60,10 @@ export default class extends Controller {
         if (!question) {
             return;
         }
+        if (!this.authenticatedValue) {
+            this.#logInToAsk(question);
+            return;
+        }
 
         this.#setBusy(true);
         this.#leaveHome();
@@ -69,6 +80,12 @@ export default class extends Controller {
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({ question }),
             });
+            if (401 === response.status) {
+                // the session has expired
+                this.#progressStep('Connexion avec Coupée…');
+                this.#logInToAsk(question);
+                return;
+            }
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
@@ -84,6 +101,29 @@ export default class extends Controller {
         } catch {
             this.#fail();
         }
+    }
+
+    // asking needs a login: the question waits in this tab while the visitor logs in with Coupée, who comes back here
+    #logInToAsk(question) {
+        const page = window.location.pathname;
+        sessionStorage.setItem(PENDING_QUESTION, JSON.stringify({ question, page }));
+        window.location.assign(`${this.loginUrlValue}?${new URLSearchParams({ _target_path: page })}`);
+    }
+
+    #askPendingQuestion() {
+        let pending;
+        try {
+            pending = JSON.parse(sessionStorage.getItem(PENDING_QUESTION) ?? 'null');
+        } catch {
+            pending = null;
+        }
+        if (!this.authenticatedValue || pending?.page !== window.location.pathname || !pending.question) {
+            return;
+        }
+
+        sessionStorage.removeItem(PENDING_QUESTION);
+        this.inputTarget.value = pending.question;
+        this.formTarget.requestSubmit();
     }
 
     #subscribe(topic) {

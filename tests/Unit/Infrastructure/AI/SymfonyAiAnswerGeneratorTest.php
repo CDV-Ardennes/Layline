@@ -8,6 +8,7 @@ use App\Domain\Service\AnswerChunk;
 use App\Domain\Service\Lookup;
 use App\Domain\Service\Reasoning;
 use App\Infrastructure\AI\SymfonyAiAnswerGenerator;
+use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -41,7 +42,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
             })());
         });
 
-        $conversation = new Conversation();
+        $conversation = new Conversation(TestUsers::create());
         $conversation->ask('What is rule 10?');
         $conversation->answer('Port gives way to starboard.');
         $conversation->ask('And rule 11?');
@@ -90,7 +91,7 @@ final class SymfonyAiAnswerGeneratorTest extends TestCase
             }
         };
 
-        $conversation = new Conversation();
+        $conversation = new Conversation(TestUsers::create());
         $conversation->ask('Que dit le cas 81 ?');
 
         self::assertEquals(

@@ -6,24 +6,32 @@ namespace App\Infrastructure\Controller;
 use App\Application\Chat\AskQuestion;
 use App\Domain\Exception\ConversationException;
 use App\Domain\Exception\ValueObjectException;
+use App\Domain\Model\ChatMessage;
 use App\Domain\Model\Conversation;
+use App\Domain\Model\User;
 use App\Domain\Repository\ConversationRepository;
 use App\Domain\ValueObject\Id\ConversationId;
 use App\Infrastructure\Mercure\MercureAnswerStream;
+use App\Infrastructure\Security\ConversationVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Symfony\Component\Mercure\Authorization;
+use Symfony\Component\Mercure\Jwt\Grant;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class ChatController extends AbstractController
 {
     public function __construct(
         private readonly ConversationRepository $conversations,
         private readonly AskQuestion $askQuestion,
+        private readonly Authorization $mercure,
     ) {
     }
 
@@ -40,25 +48,33 @@ final class ChatController extends AbstractController
     }
 
     #[Route('/conversations', name: 'chat_start', methods: ['POST'])]
-    public function start(#[MapRequestPayload] AskQuestionInput $input): JsonResponse
+    public function start(Request $request, #[MapRequestPayload] AskQuestionInput $input, #[CurrentUser] User $user): JsonResponse
     {
-        return $this->ask(null, $input);
+        $message = $this->ask(null, $input, $user);
+        // the updates of a conversation are private: the browser subscribes to the new topic with this cookie
+        $topic = MercureAnswerStream::topic($message->conversation->id);
+        $this->mercure->setCookie($request, [new Grant([Grant::ACTION_SUBSCRIBE], [$topic])]);
+
+        return $this->accepted($message);
     }
 
     #[Route('/conversations/{id}/messages', name: 'chat_ask', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
-    public function continue(string $id, #[MapRequestPayload] AskQuestionInput $input): JsonResponse
+    public function continue(string $id, #[MapRequestPayload] AskQuestionInput $input, #[CurrentUser] User $user): JsonResponse
     {
-        return $this->ask($this->find($id)->id, $input);
+        return $this->accepted($this->ask($this->find($id)->id, $input, $user));
     }
 
-    private function ask(?ConversationId $conversationId, AskQuestionInput $input): JsonResponse
+    private function ask(?ConversationId $conversationId, AskQuestionInput $input, User $user): ChatMessage
     {
         try {
-            $message = ($this->askQuestion)($conversationId, $input->question);
+            return ($this->askQuestion)($conversationId, $input->question, $user);
         } catch (ConversationException $e) {
             throw new UnprocessableEntityHttpException($e->getMessage(), $e);
         }
+    }
 
+    private function accepted(ChatMessage $message): JsonResponse
+    {
         $conversationId = $message->conversation->id;
 
         return $this->json([
@@ -69,12 +85,20 @@ final class ChatController extends AbstractController
         ], Response::HTTP_ACCEPTED);
     }
 
+    /**
+     * Someone else's conversation is not found either: nobody learns that it exists.
+     */
     private function find(string $id): Conversation
     {
         try {
-            return $this->conversations->get(new ConversationId($id));
+            $conversation = $this->conversations->get(new ConversationId($id));
         } catch (ValueObjectException|ConversationException $e) {
             throw new NotFoundHttpException($e->getMessage(), $e);
         }
+        if (!$this->isGranted(ConversationVoter::ACCESS, $conversation)) {
+            throw new NotFoundHttpException(\sprintf('Conversation "%s" not found.', $id));
+        }
+
+        return $conversation;
     }
 }

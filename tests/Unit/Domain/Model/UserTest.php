@@ -11,24 +11,37 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(User::class)]
 final class UserTest extends TestCase
 {
-    public function testItIsCreatedWithTheGivenEmail(): void
+    public function testItIsIdentifiedByTheSubjectOfCoupee(): void
     {
         $email = new Email('john@example.com');
+        $user = new User('f81d4fae-7dec', $email);
 
-        self::assertSame($email, new User($email)->email);
+        self::assertSame('f81d4fae-7dec', $user->subject);
+        self::assertSame('f81d4fae-7dec', $user->getUserIdentifier());
+        self::assertSame($email, $user->email);
+        self::assertSame(['ROLE_USER'], $user->getRoles());
     }
 
-    public function testItGetsAnIdentityOnCreation(): void
+    public function testItRejectsAnEmptySubject(): void
     {
-        $user = new User(new Email('john@example.com'));
+        $this->expectException(\InvalidArgumentException::class);
 
-        self::assertNotSame('', (string) $user->id);
+        new User('', new Email('john@example.com'));
+    }
+
+    public function testItsEmailChanges(): void
+    {
+        $user = new User('f81d4fae-7dec', new Email('john@example.com'));
+
+        $user->changeEmail(new Email('john@club.example'));
+
+        self::assertSame('john@club.example', $user->email->value);
     }
 
     public function testEachUserGetsADistinctIdentity(): void
     {
-        $first = new User(new Email('john@example.com'));
-        $second = new User(new Email('john@example.com'));
+        $first = new User('first', new Email('john@example.com'));
+        $second = new User('second', new Email('john@example.com'));
 
         self::assertNotEquals((string) $first->id, (string) $second->id);
     }

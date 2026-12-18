@@ -11,8 +11,8 @@ use Symfony\Component\Mercure\HubInterface;
 use Symfony\Component\Mercure\Update;
 
 /**
- * Updates are public for now: there is no authentication yet and the topic contains an unguessable UUIDv7.
- * Make them private (and authorize subscribers) once users log in.
+ * Streams the answer of a conversation through the Mercure hub. The updates are private: only the owner of the
+ * conversation holds a subscriber cookie for its topic (ChatController, templates/chat/index.html.twig).
  */
 #[AsAlias(AnswerStream::class)]
 final class MercureAnswerStream implements AnswerStream
@@ -51,6 +51,6 @@ final class MercureAnswerStream implements AnswerStream
      */
     private function publish(ConversationId $conversationId, string $type, array $data): void
     {
-        $this->hub->publish(new Update(self::topic($conversationId), json_encode($data, \JSON_THROW_ON_ERROR), type: $type));
+        $this->hub->publish(new Update(self::topic($conversationId), json_encode($data, \JSON_THROW_ON_ERROR), private: true, type: $type));
     }
 }

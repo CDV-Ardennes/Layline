@@ -253,6 +253,8 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
           S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
+          # The secret of the client "layline" of Coupée, a secret of the repository.
+          OIDC_CLIENT_SECRET: ${{ secrets.OIDC_CLIENT_SECRET }}
         run: |
           kubectl create namespace layline --dry-run=client -o yaml | kubectl apply -f -
           kubectl create secret generic layline --namespace layline \
@@ -261,6 +263,7 @@ jobs:
             --from-literal=MISTRAL_API_KEY="$MISTRAL_API_KEY" \
             --from-literal=S3_ACCESS_KEY="$S3_ACCESS_KEY" \
             --from-literal=S3_SECRET_KEY="$S3_SECRET_KEY" \
+            --from-literal=OIDC_CLIENT_SECRET="$OIDC_CLIENT_SECRET" \
             --dry-run=client -o yaml | kubectl apply -f -
 
       # 15 minutes: the hooks run within this timeout, and the RAG index embeds every document with Mistral.
