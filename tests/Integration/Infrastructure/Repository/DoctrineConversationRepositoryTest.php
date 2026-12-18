@@ -9,6 +9,7 @@ use App\Domain\Model\Question;
 use App\Domain\Model\QuestionKind;
 use App\Domain\Model\QuestionSet;
 use App\Domain\Model\Role;
+use App\Domain\Model\User;
 use App\Domain\RaceCourse\CoursePresets;
 use App\Domain\RaceCourse\Shape;
 use App\Domain\Repository\ConversationRepository;
@@ -16,9 +17,12 @@ use App\Domain\ValueObject\Id\ConversationId;
 use App\Tests\Double\TestUsers;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 final class DoctrineConversationRepositoryTest extends KernelTestCase
 {
+    use ClockSensitiveTrait;
+
     private ConversationRepository $repository;
     private EntityManagerInterface $em;
 
@@ -123,5 +127,112 @@ final class DoctrineConversationRepositoryTest extends KernelTestCase
         $this->em->getConnection()->executeStatement('DELETE FROM conversation WHERE id = ?', [(string) $conversation->id]);
 
         self::assertSame(0, (int) $this->em->getConnection()->fetchOne('SELECT COUNT(*) FROM drafted_document WHERE conversation_id = ?', [(string) $conversation->id]));
+    }
+
+    public function testItListsTheOwnersConversationsTheMostRecentlyActiveFirst(): void
+    {
+        $john = $this->persistUser('john');
+        $jane = $this->persistUser('jane');
+
+        $clock = self::mockTime('2026-12-01 09:00:00');
+        $older = $this->conversation($john, 'Rule 10?', 'Port gives way.');
+        $clock->sleep(3600);
+        $newer = $this->conversation($john, 'Rule 11?', 'Windward keeps clear.');
+        $clock->sleep(3600);
+        $this->conversation($jane, 'Rule 12?', 'Clear astern keeps clear.');
+        $clock->sleep(3600);
+        // a new question brings the older one back on top
+        $older->ask('And rule 14?');
+        $this->repository->save($older);
+        $newer->entitle('Au vent, sous le vent');
+        $this->repository->save($newer);
+        $this->em->clear();
+
+        $list = $this->repository->listByOwner($john, 0, 30);
+
+        self::assertSame(
+            [[(string) $older->id, null, 'Rule 10?', '2026-12-01 12:00:00'], [(string) $newer->id, 'Au vent, sous le vent', 'Rule 11?', '2026-12-01 10:00:00']],
+            array_map(static fn ($s): array => [(string) $s->id, $s->title, $s->firstQuestion, $s->lastMessageAt->format('Y-m-d H:i:s')], $list),
+        );
+        self::assertSame(['Rule 10?', 'Au vent, sous le vent'], array_map(static fn ($s): string => $s->label(), $list));
+    }
+
+    public function testItListsTheConversationsPageByPage(): void
+    {
+        $john = $this->persistUser('john');
+        $clock = self::mockTime('2026-12-01 09:00:00');
+        $questions = [];
+        for ($i = 1; $i <= 5; ++$i) {
+            $this->conversation($john, "Question $i", 'Answer');
+            $questions[] = "Question $i";
+            $clock->sleep(60);
+        }
+        $questions = array_reverse($questions);
+
+        $label = static fn ($s): string => $s->label();
+        self::assertSame(\array_slice($questions, 0, 2), array_map($label, $this->repository->listByOwner($john, 0, 2)));
+        self::assertSame(\array_slice($questions, 2, 2), array_map($label, $this->repository->listByOwner($john, 2, 2)));
+        self::assertSame(\array_slice($questions, 4), array_map($label, $this->repository->listByOwner($john, 4, 2)));
+        self::assertSame([], $this->repository->listByOwner($john, 6, 2));
+    }
+
+    public function testTheFirstQuestionIsCutForTheList(): void
+    {
+        $john = $this->persistUser('john');
+        $this->conversation($john, str_repeat('a', 500), 'Answer');
+
+        self::assertSame(300, mb_strlen((string) $this->repository->listByOwner($john, 0, 30)[0]->firstQuestion));
+    }
+
+    public function testRemovingAConversationDeletesItsMessages(): void
+    {
+        $john = $this->persistUser('john');
+        $conversation = $this->conversation($john, 'Rule 10?', 'Port gives way.');
+        $id = (string) $conversation->id;
+
+        $this->repository->remove($conversation);
+        $this->em->clear();
+
+        self::assertSame([], $this->repository->listByOwner($john, 0, 30));
+        self::assertSame(0, (int) $this->em->getConnection()->fetchOne('SELECT COUNT(*) FROM chat_message WHERE conversation_id = ?', [$id]));
+        $this->expectException(ConversationException::class);
+        $this->repository->get(new ConversationId($id));
+    }
+
+    public function testTheUntitledConversationsAreTheAnsweredOnesWithoutATitle(): void
+    {
+        $john = $this->persistUser('john');
+        $untitled = $this->conversation($john, 'Rule 10?', 'Port gives way.');
+        $titled = $this->conversation($john, 'Rule 11?', 'Windward keeps clear.');
+        $titled->entitle('Au vent');
+        $this->repository->save($titled);
+        $unanswered = new Conversation($john);
+        $unanswered->ask('Rule 12?');
+        $this->repository->save($unanswered);
+
+        $ids = array_map(strval(...), iterator_to_array($this->repository->untitled(), false));
+
+        self::assertContains((string) $untitled->id, $ids);
+        self::assertNotContains((string) $titled->id, $ids);
+        self::assertNotContains((string) $unanswered->id, $ids);
+    }
+
+    private function persistUser(string $name): User
+    {
+        $user = TestUsers::create($name);
+        $this->em->persist($user);
+        $this->em->flush();
+
+        return $user;
+    }
+
+    private function conversation(User $owner, string $question, string $answer): Conversation
+    {
+        $conversation = new Conversation($owner);
+        $conversation->ask($question);
+        $conversation->answer($answer);
+        $this->repository->save($conversation);
+
+        return $conversation;
     }
 }

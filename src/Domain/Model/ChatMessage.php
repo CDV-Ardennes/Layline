@@ -6,10 +6,13 @@ namespace App\Domain\Model;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Id;
+use Doctrine\ORM\Mapping\Index;
 use Doctrine\ORM\Mapping\JoinColumn;
 use Doctrine\ORM\Mapping\ManyToOne;
 use Doctrine\ORM\Mapping\Table;
 use Symfony\Component\Uid\Uuid;
+
+use function Symfony\Component\Clock\now;
 
 /**
  * Part of the Conversation aggregate: only created through Conversation::ask(), Conversation::answer() and
@@ -21,6 +24,8 @@ use Symfony\Component\Uid\Uuid;
  */
 #[Entity]
 #[Table(name: 'chat_message')]
+// the messages of a conversation in order, and its first question in « Mes feuilles »
+#[Index(name: 'chat_message_conversation_created_idx', columns: ['conversation_id', 'created_at'])]
 class ChatMessage
 {
     #[Id]
@@ -62,7 +67,7 @@ class ChatMessage
         $this->questions = $questions?->toArray();
         $this->answers = $answers;
         $this->id = Uuid::v7();
-        $this->createdAt = new \DateTimeImmutable();
+        $this->createdAt = now();
     }
 
     public function questions(): ?QuestionSet

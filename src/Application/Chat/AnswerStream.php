@@ -21,4 +21,9 @@ interface AnswerStream
     public function done(ConversationId $conversationId, ChatMessage $answer): void;
 
     public function error(ConversationId $conversationId): void;
+
+    /**
+     * The title written for the conversation after its first answer.
+     */
+    public function title(ConversationId $conversationId, string $title): void;
 }

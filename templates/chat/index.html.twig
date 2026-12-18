@@ -1,6 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Layline{% endblock %}
+{#- the title of the conversation, else its first question, names the browser tab -#}
+{% block title %}
+    {%- if conversation and conversation.label is not empty -%}
+        {%- set label = conversation.label -%}
+        {{ label|length > 60 ? label|slice(0, 59)|trim ~ '…' : label }} · Layline
+    {%- else -%}
+        Layline
+    {%- endif -%}
+{% endblock %}
 
 {% set roles = {
     jury: {label: 'Jury', questions: [
@@ -60,7 +68,18 @@
               data-chat-hub-url-value="{{ mercure() }}"
           {% endif %}
     >
-        <header class="band">
+        <header class="band"{% if app.user %} data-controller="drawer"
+                data-drawer-url-value="{{ path('conversation_list') }}"
+                data-drawer-token-value="{{ csrf_token(constant('App\\Infrastructure\\Controller\\ConversationListController::DELETE_TOKEN')) }}"
+                data-drawer-home-url-value="{{ path('chat_new') }}"
+                data-drawer-login-url-value="{{ path('login') }}"{% endif %}>
+            {% if app.user %}
+                <button type="button" class="band__drawer" data-drawer-target="button" data-action="drawer#open"
+                        aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span class="band__drawer-label">Mes feuilles</span>
+                </button>
+            {% endif %}
             <a class="band__brand" href="{{ path('chat_new') }}">
                 <span class="band__name">Layline</span>
                 <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
@@ -72,6 +91,34 @@
             </a>
             {{ include('_account.html.twig') }}
             <img class="band__logo" src="{{ asset('images/logo-cdv-ardennes.svg') }}" alt="CD Voile Ardennes" width="95" height="44">
+
+            {% if app.user %}
+                {#- « Mes feuilles »: a modal dialog over the page, the list fetched each time it opens -#}
+                <dialog id="drawer" class="drawer" aria-labelledby="drawer-title" data-drawer-target="dialog"
+                        data-action="click->drawer#closeOnBackdrop close->drawer#closed">
+                    <div class="drawer__panel">
+                        <div class="drawer__head">
+                            <h2 id="drawer-title">Mes feuilles</h2>
+                            <button type="button" class="drawer__close" data-action="drawer#close" aria-label="Fermer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                            </button>
+                        </div>
+                        <div class="drawer__list" data-drawer-target="list" aria-live="polite" aria-busy="false"></div>
+                    </div>
+
+                    <dialog class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text" data-drawer-target="confirm"
+                            data-action="close->drawer#deleteConfirmed">
+                        <form method="dialog">
+                            <h2 id="confirm-title">Supprimer cette feuille ?</h2>
+                            <p id="confirm-text">Elle ne pourra pas être récupérée.</p>
+                            <div class="confirm__actions">
+                                <button type="submit" value="cancel" class="confirm__cancel" autofocus>Annuler</button>
+                                <button type="submit" value="delete" class="confirm__delete">Supprimer</button>
+                            </div>
+                        </form>
+                    </dialog>
+                </dialog>
+            {% endif %}
         </header>
 
         {% if not conversation %}

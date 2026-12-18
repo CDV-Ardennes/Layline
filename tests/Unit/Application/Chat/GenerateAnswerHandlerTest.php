@@ -5,6 +5,7 @@ namespace App\Tests\Unit\Application\Chat;
 
 use App\Application\Chat\GenerateAnswerHandler;
 use App\Application\Chat\Message\GenerateAnswer;
+use App\Application\Chat\Message\GenerateTitle;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\Question;
 use App\Domain\Model\QuestionKind;
@@ -18,6 +19,7 @@ use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
+use App\Tests\Double\SpyMessageBus;
 use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -29,6 +31,7 @@ final class GenerateAnswerHandlerTest extends TestCase
     private InMemoryConversationRepository $conversations;
     private SpyAnswerStream $stream;
     private MockClock $clock;
+    private SpyMessageBus $bus;
     private Conversation $conversation;
 
     protected function setUp(): void
@@ -36,6 +39,7 @@ final class GenerateAnswerHandlerTest extends TestCase
         $this->conversations = new InMemoryConversationRepository();
         $this->stream = new SpyAnswerStream();
         $this->clock = new MockClock();
+        $this->bus = new SpyMessageBus();
 
         $this->conversation = new Conversation(TestUsers::create());
         $this->conversation->ask('What is rule 10?');
@@ -53,6 +57,46 @@ final class GenerateAnswerHandlerTest extends TestCase
 
         self::assertSame('Port gives way to starboard.', implode('', $this->stream->deltas()));
         self::assertSame(['done', 'Port gives way to starboard.'], end($this->stream->events));
+    }
+
+    public function testTheTitleIsAskedForAfterTheFirstAnswer(): void
+    {
+        $this->handle(['Port gives way to starboard.']);
+
+        self::assertEquals([new GenerateTitle((string) $this->conversation->id)], $this->bus->dispatched);
+    }
+
+    public function testTheTitleIsAskedForOnlyOnce(): void
+    {
+        $this->handle(['Port gives way to starboard.']);
+        $this->conversation->ask('And rule 11?');
+
+        $this->handle(['Windward keeps clear.']);
+
+        self::assertCount(1, $this->bus->dispatched);
+    }
+
+    public function testAFailedAnswerAsksForNoTitle(): void
+    {
+        try {
+            $this->handle((static function (): \Generator {
+                yield 'Port ';
+                throw new \RuntimeException('Mistral is down');
+            })());
+        } catch (\RuntimeException) {
+        }
+
+        self::assertSame([], $this->bus->dispatched);
+    }
+
+    public function testAConversationDeletedBeforeItsAnswerIsSkipped(): void
+    {
+        $this->conversations->remove($this->conversation);
+
+        $this->handle(['Port gives way to starboard.']);
+
+        self::assertSame([], $this->stream->events);
+        self::assertSame([], $this->bus->dispatched);
     }
 
     public function testSmallChunksAreBufferedUntilTheEnd(): void
@@ -173,7 +217,7 @@ final class GenerateAnswerHandlerTest extends TestCase
             }
         };
 
-        $handler = new GenerateAnswerHandler($this->conversations, $generator, $this->stream, $this->clock);
+        $handler = new GenerateAnswerHandler($this->conversations, $generator, $this->stream, $this->clock, $this->bus);
         $handler(new GenerateAnswer((string) $this->conversation->id));
     }
 }
