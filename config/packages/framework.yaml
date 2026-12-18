@@ -3,7 +3,16 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # The sessions are in PostgreSQL (PdoSessionHandler), so that a deploy or a restart of the web pod doesn't log the
+    # users out: files in /tmp of the pod went with it, and PHP's garbage collector purged them after 24 minutes idle.
+    session:
+        handler_id: '%env(DATABASE_URL)%'
+        # A session lasts 7 days idle: the handler renews its expiry at each request. An official reopens Layline
+        # during the week of an event without logging in again.
+        gc_maxlifetime: 604800
+        # Symfony sends the cookie at the login only, so its expiry doesn't move: 30 days, longer than the idle
+        # lifetime, so that the session in the database decides. It survives the restarts of the browser.
+        cookie_lifetime: 2592000
 
     #esi: true
     #fragments: true
@@ -11,5 +20,17 @@ framework:
 when@test:
     framework:
         test: true
+        # The tests use the mock session storage, so this handler never stores a session. The schema listener of
+        # Doctrine adds the "sessions" table only when the handler reaches the database of Doctrine, and DATABASE_URL
+        # has no "_test" suffix: the handler takes the connection of Doctrine instead.
         session:
+            handler_id: test.session.handler
             storage_factory_id: session.storage.factory.mock_file
+
+    services:
+        test.session.handler:
+            class: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
+            arguments:
+                - !service
+                    class: PDO
+                    factory: ['@doctrine.dbal.default_connection', 'getNativeConnection']
