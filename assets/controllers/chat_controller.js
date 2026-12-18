@@ -44,14 +44,14 @@ export default class extends Controller {
     submitOnEnter(event) {
         if (!event.shiftKey) {
             event.preventDefault();
-            this.element.querySelector('form').requestSubmit();
+            this.formTarget.requestSubmit();
         }
     }
 
     // home page: a suggested question is asked as is
     suggest(event) {
         this.inputTarget.value = event.currentTarget.textContent.trim();
-        this.element.querySelector('form').requestSubmit();
+        this.formTarget.requestSubmit();
     }
 
     async ask(event) {
