@@ -65,18 +65,18 @@ final class ConversationListControllerTest extends WebTestCase
 
     public function testTheConversationsAreGroupedByDayTheMostRecentlyActiveFirst(): void
     {
-        self::mockTime('2026-11-18 10:00:00');
+        self::mockTime('2026-11-18 10:00:00 UTC');
         $lastMonth = $this->conversation($this->john, 'Last month?');
-        self::mockTime('2026-12-12 10:00:00');
+        self::mockTime('2026-12-12 10:00:00 UTC');
         $lastWeek = $this->conversation($this->john, 'Last week?');
-        self::mockTime('2026-12-17 10:00:00');
+        self::mockTime('2026-12-17 10:00:00 UTC');
         $yesterday = $this->conversation($this->john, 'Yesterday?');
-        self::mockTime('2026-12-18 08:00:00');
+        self::mockTime('2026-12-18 08:00:00 UTC');
         $today = $this->conversation($this->john, 'Today?', 'Place à la marque, engagé à l’intérieur');
-        self::mockTime('2026-12-18 09:15:00');
+        self::mockTime('2026-12-18 09:15:00 UTC');
         $lastWeek->ask('Again?');
         self::getContainer()->get(ConversationRepository::class)->save($lastWeek);
-        self::mockTime('2026-12-18 10:00:00');
+        self::mockTime('2026-12-18 10:00:00 UTC');
 
         $this->client->loginUser($this->john);
         $crawler = $this->client->request('GET', '/conversations', server: ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
@@ -84,7 +84,7 @@ final class ConversationListControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSame(
             [
-                ['today', 'Aujourd’hui', [['Last week?', '09:15'], ['Place à la marque, engagé à l’intérieur', '08:00']]],
+                ['today', 'Aujourd’hui', [['Last week?', '10:15'], ['Place à la marque, engagé à l’intérieur', '09:00']]],
                 ['yesterday', 'Hier', [['Yesterday?', '17/12']]],
                 ['older', 'Plus anciennes', [['Last month?', '18/11']]],
             ],
