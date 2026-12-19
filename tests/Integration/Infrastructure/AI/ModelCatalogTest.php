@@ -34,4 +34,12 @@ final class ModelCatalogTest extends KernelTestCase
             self::assertTrue($model->supports($capability), \sprintf('%s lacks %s.', $name, $capability->value));
         }
     }
+
+    public function testTheTitlerModelWritesText(): void
+    {
+        $model = self::getContainer()->get('ai.platform.model_catalog.mistral')->getModel('mistral-small-2603');
+
+        self::assertTrue($model->supports(Capability::INPUT_MESSAGES));
+        self::assertTrue($model->supports(Capability::OUTPUT_TEXT));
+    }
 }

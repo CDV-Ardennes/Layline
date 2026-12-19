@@ -37,6 +37,11 @@ final class SpyAnswerStream implements AnswerStream
         $this->events[] = ['error', ''];
     }
 
+    public function title(ConversationId $conversationId, string $title): void
+    {
+        $this->events[] = ['title', $title];
+    }
+
     /**
      * @return list<string>
      */

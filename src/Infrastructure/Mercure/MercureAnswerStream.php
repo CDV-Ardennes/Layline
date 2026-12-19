@@ -57,6 +57,11 @@ final class MercureAnswerStream implements AnswerStream
         $this->publish($conversationId, 'error', ['message' => 'La réponse n’a pas pu être générée.']);
     }
 
+    public function title(ConversationId $conversationId, string $title): void
+    {
+        $this->publish($conversationId, 'title', ['title' => $title]);
+    }
+
     /**
      * @param array<string, mixed> $data
      */

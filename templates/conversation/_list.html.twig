@@ -1,0 +1,30 @@
+{#- The drawer « Mes feuilles »: a page of the user's conversations, grouped by the day of their last message.
+    The drawer appends the next pages to the first one, merging a group cut by the page into the group above. -#}
+{% for group in groups %}
+    <section class="drawer__group" data-group="{{ group.key }}" aria-labelledby="drawer-group-{{ group.key }}-{{ page }}">
+        <h3 class="drawer__heading" id="drawer-group-{{ group.key }}-{{ page }}">{{ group.label }}</h3>
+        <ul class="drawer__entries">
+            {% for entry in group.entries %}
+                {% set summary = entry.summary %}
+                <li class="drawer__entry">
+                    <a class="drawer__link" href="{{ path('chat_show', {id: summary.id}) }}">
+                        <span class="drawer__label{{ summary.title is null ? ' drawer__label--question' }}">{{ summary.label }}</span>
+                        <time datetime="{{ summary.lastMessageAt|date('c') }}">{{ entry.when }}</time>
+                    </a>
+                    <button type="button" class="drawer__delete" data-action="drawer#confirmDelete"
+                            data-url="{{ path('conversation_delete', {id: summary.id}) }}"
+                            aria-label="Supprimer « {{ summary.label|length > 60 ? summary.label|slice(0, 59)|trim ~ '…' : summary.label }} »" title="Supprimer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+                    </button>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% else %}
+    {% if page == 1 %}
+        <p class="drawer__empty">Aucune feuille pour l’instant. Vos questions et leurs réponses s’y retrouveront.</p>
+    {% endif %}
+{% endfor %}
+{% if next %}
+    <button type="button" class="drawer__more" data-action="drawer#more" data-url="{{ next }}">Afficher plus</button>
+{% endif %}

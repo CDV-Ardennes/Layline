@@ -286,6 +286,315 @@ svg {
     }
 }
 
+/* « Mes feuilles »: the button at the left of the header, an outline button like "Nouvelle feuille" */
+.band__drawer {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 .75rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--title);
+    font: 700 .9375rem/1 var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.band__drawer:hover {
+    background: var(--card);
+}
+
+/*
+ * The drawer: a temporary layer over the page, sliding from the left. A white panel with a 1px line on its edge,
+ * no shadow (Flat Slide Rule); a navy scrim dims the page behind it.
+ */
+.drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(24rem, 100%);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateX(-100%);
+    transition: transform .3s var(--ease-out), overlay .3s allow-discrete, display .3s allow-discrete;
+}
+
+.drawer[open] {
+    transform: none;
+}
+
+@starting-style {
+    .drawer[open] {
+        transform: translateX(-100%);
+    }
+}
+
+.drawer::backdrop {
+    background: rgb(11 31 61 / 0);
+    transition: background-color .3s var(--ease-out), overlay .3s allow-discrete, display .3s allow-discrete;
+}
+
+.drawer[open]::backdrop {
+    background: rgb(11 31 61 / .45);
+}
+
+@starting-style {
+    .drawer[open]::backdrop {
+        background: rgb(11 31 61 / 0);
+    }
+}
+
+.drawer__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: .625rem .75rem .625rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.drawer__head h2 {
+    margin: 0;
+    color: var(--title);
+    font-size: 1.25rem;
+}
+
+.drawer__close,
+.drawer__delete {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--title);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out), color .2s var(--ease-out);
+}
+
+.drawer__close:hover {
+    background: var(--card);
+}
+
+.drawer__list {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .5rem .5rem max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.drawer__heading {
+    margin: 1rem .75rem .375rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.drawer__entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.drawer__entry {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    border-radius: var(--radius);
+}
+
+.drawer__entry[aria-busy="true"] {
+    opacity: .55;
+}
+
+.drawer__link {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: .75rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: .625rem .75rem;
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color .2s var(--ease-out);
+}
+
+.drawer__link:hover {
+    background: var(--card);
+}
+
+/* the feuille on screen */
+.drawer__link[aria-current="page"] {
+    background: var(--card);
+    color: var(--title);
+    font-weight: 700;
+}
+
+/* the title, or the first question until the title exists, cut to two lines */
+.drawer__label {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.drawer__link time {
+    flex: none;
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.drawer__delete {
+    color: var(--muted);
+}
+
+.drawer__delete:hover {
+    background: var(--alert-wash);
+    color: var(--alert);
+}
+
+.drawer__empty {
+    margin: 1rem .75rem;
+    color: var(--muted);
+}
+
+.drawer__notice {
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    background: var(--alert-wash);
+    color: var(--alert);
+}
+
+.drawer__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 1.5rem);
+    min-height: 2.75rem;
+    margin: 1rem .75rem 0;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--title);
+    font: 700 .9375rem/1 var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.drawer__more:hover {
+    background: var(--card);
+}
+
+.drawer__more:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* the confirmation before a deletion, over the drawer */
+.confirm {
+    width: min(26rem, 100% - 2rem);
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.confirm::backdrop {
+    background: rgb(11 31 61 / .45);
+}
+
+.confirm h2 {
+    margin: 0 0 .5rem;
+    color: var(--title);
+    font-size: 1.25rem;
+}
+
+.confirm p {
+    margin: 0 0 1.5rem;
+}
+
+.confirm form {
+    margin: 0;
+}
+
+.confirm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .75rem;
+}
+
+.confirm__cancel,
+.confirm__delete {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius);
+    font: 700 .9375rem/1 var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.confirm__cancel {
+    border: 1.5px solid var(--field-edge);
+    background: var(--paper);
+    color: var(--title);
+}
+
+.confirm__cancel:hover {
+    background: var(--card);
+}
+
+.confirm__delete {
+    border: 0;
+    background: var(--alert);
+    color: #fff;
+}
+
+.confirm__delete:hover {
+    background: color-mix(in srgb, var(--alert) 85%, #000);
+}
+
+@media (prefers-color-scheme: dark) {
+    .confirm__delete {
+        color: #0b1f3d;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer,
+    .drawer::backdrop {
+        transition: none;
+    }
+}
+
 /* Conversation: one column of exchanges, questions as navy bands */
 .sheet {
     display: flex;
@@ -1188,6 +1497,30 @@ svg {
     .band__long,
     .band__user {
         display: none;
+    }
+
+    /* the drawer button keeps only its icon (the label stays for screen readers) */
+    .band__drawer {
+        padding: 0 .6875rem;
+    }
+
+    .band__drawer-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    /* full width, the list within reach of the thumb */
+    .drawer {
+        width: 100%;
+        border-right: 0;
+    }
+
+    .drawer__head {
+        min-height: 3.75rem;
+        padding: .5rem .5rem .5rem 1rem;
     }
 
     .sheet__scroll {

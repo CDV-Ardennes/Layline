@@ -212,6 +212,18 @@ components:
   colophon-link:
     textColor: "{colors.deck-blue}"
     typography: "{typography.meta}"
+  drawer:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.deck-ink}"
+    width: "24rem"
+  drawer-entry:
+    textColor: "{colors.deck-ink}"
+    rounded: "{rounded.card}"
+    padding: "0.625rem 0.75rem"
+    height: "2.75rem"
+  drawer-entry-current:
+    backgroundColor: "{colors.card-blue}"
+    textColor: "{colors.deck-navy}"
 ---
 
 # Design System: Layline
@@ -298,7 +310,7 @@ Under `prefers-color-scheme: dark` the roles swap to `night-page`, `night-ink` (
 
 ## Layout
 
-The page is a flex column: header, then either the home or the conversation. The header spans the viewport with a gutter of `max(1rem, (100% - 62.5rem) / 2)`, so its content aligns with a 62.5rem sheet: the wordmark over its tagline on the left, the sheet date and "Nouvelle feuille" next, the colour logo (2.75rem tall) at the right, a 1px line under it. On the home the date and the button are hidden.
+The page is a flex column: header, then either the home or the conversation. The header spans the viewport with a gutter of `max(1rem, (100% - 62.5rem) / 2)`, so its content aligns with a 62.5rem sheet: for a logged-in user the « Mes feuilles » outline button first, then the wordmark over its tagline, the sheet date and "Nouvelle feuille" next, the colour logo (2.75rem tall) at the right, a 1px line under it. On the home the date and the button are hidden.
 
 **Home (the cover slide).** The hero sets the sail curves (`houle.svg`, traced from the deck cover) 15rem wide at the top left edge, with no margin; its min-height (28.25rem) is the sail's height, and the text starts 2.5rem clear of it (padding-left 17.5rem). Heading, lede 2rem above the field, then the field and Envoyer in one 0.75rem-gapped row. Below, four role cards on a four-column grid inside the gutter, 1rem apart, 2.5rem below the hero. Each card spans four rows of one shared grid (title plus three questions) with `grid-template-rows: subgrid`, so the questions line up across cards. Then the caution note (60ch, 2rem margins) and the colophon pushed to the bottom: a 1px line, committee name and web address spread on one baseline.
 
@@ -311,7 +323,7 @@ Tablet (max-width 64rem): role cards fold to two by two, the second pair 1rem be
 Phone (max-width 45rem): the gutter drops to 0 and content sits 1rem from the edges. The header shrinks to 3.75rem, the logo to 2.25rem, the wordmark to 26px; the tagline, date and the word "feuille" drop. The hero pads 2rem 1rem 2.25rem 4.25rem and the sail slides left so only a 3rem sliver shows on the edge. Role cards stack to one column, 1rem apart. The send button keeps only its arrow (the label stays for screen readers). Composer and colophon bottom padding respect the safe-area inset.
 
 ### Named Rules
-**The Single Column Rule.** The conversation is one centred column, read top to bottom like a slide. Metadata goes on the entry line above the content, not in a side column.
+**The Single Column Rule.** The conversation is one centred column, read top to bottom like a slide. Metadata goes on the entry line above the content, not in a side column. The « Mes feuilles » drawer is no second column: it is a temporary layer over the page, opened on demand and closed to read, and the conversation under it stays one column.
 
 ## Elevation & Depth
 
@@ -350,7 +362,10 @@ Firm and labelled: an icon (1.25rem stroked SVG, 1.75 stroke) plus text.
 - **Focus:** the global 2px Focus Blue outline, offset 2px (1px on the composer field).
 
 ### Navigation
-- **Header:** white, 4.5rem, 1px Line under it. "Layline" in the wordmark style over the tagline "Assistant des arbitres de voile · RCV 2025-2028" (14px, Slate Muted); the whole brand links to a new conversation. The colour logo closes the row on the right; at night it sits on a white plate 3.125rem tall. The favicon is the logo's sail alone.
+- **Header:** white, 4.5rem, 1px Line under it. "Layline" in the wordmark style over the tagline "Assistant des arbitres de voile · RCV 2025-2028" (14px, Slate Muted); the whole brand links to a new conversation. The colour logo closes the row on the right; at night it sits on a white plate 3.125rem tall.
+- **« Mes feuilles » button:** logged-in users only, at the left of the header on the home and in a conversation. An outline button (three-line icon and « Mes feuilles »); on a phone the icon alone, the label kept for screen readers.
+- **Drawer (« Mes feuilles »):** a modal `<dialog>` sliding from the left over the page (0.3s on `cubic-bezier(.16, 1, .3, 1)`, none with reduced motion), 24rem wide, full width on a phone. A white panel with a 1px Line on its right edge and no shadow; a Deck Navy scrim at 45% dims the page. Its head repeats the header's height with « Mes feuilles » (20px, 700, Deck Navy) and a 2.75rem close button. The list is fetched each time it opens. It groups the feuilles under « Aujourd'hui », « Hier », « 7 derniers jours » and « Plus anciennes » (14px, 700, Slate Muted). Each entry is a 2.75rem row: the title, or the first question until the title exists, clamped to two lines, then the time (today) or the date in 13px Slate Muted, and a 2.75rem delete icon that turns Alert Red on an Alert Wash. The feuille on screen is filled Card Blue, in bold Deck Navy. « Afficher plus » is a full-width outline button under the list. It closes on Escape, on a tap outside and on its close button, and gives the focus back to the header button.
+- **Delete confirmation:** a native modal `<dialog>` over the drawer, white with a 1px Line and 8px corners: « Supprimer cette feuille ? », « Elle ne pourra pas être récupérée. », then « Annuler » (outline, focused first) and « Supprimer » (Alert Red fill). The favicon is the logo's sail alone.
 
 ### Question band (signature)
 The deck's exam question: Deck Navy band, 8px corners, white 600 18px text, padded 1.125rem 1.5rem (1rem 1.125rem on phone), full column width, line breaks preserved.
