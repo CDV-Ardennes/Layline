@@ -88,6 +88,9 @@
                 <span class="band__tagline">Assistant des arbitres de voile · RCV 2025-2028</span>
             </a>
             <p class="band__date">Feuille du {{ (conversation ? conversation.createdAt : 'now')|date('d/m/Y', 'Europe/Paris') }}</p>
+            {% if conversation and app.user and conversation.isOwnedBy(app.user) %}
+                {{ include('chat/_share.html.twig', {conversation: conversation, share: share ?? null}) }}
+            {% endif %}
             <a class="band__new" href="{{ path('chat_new') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 Nouvelle<span class="band__long"> feuille</span>
@@ -162,28 +165,7 @@
         <div class="sheet" data-chat-target="sheet" {{ conversation ? '' : 'hidden' }}>
             <div class="sheet__scroll">
                 <ol class="sheet__entries" data-chat-target="messages" aria-live="polite" aria-label="Questions et réponses">
-                    {% for message in conversation ? conversation.history : [] %}
-                        {% set questions = message.questions %}
-                        {#- the PDF of each document drafted for this answer, offered under its Markdown block -#}
-                        <li class="entry entry--{{ message.role.value }}{{ questions ? ' entry--questions' }}"
-                            {%- if message.documents is not empty %} data-documents="{{ message.documents|map(template => path('race_document_pdf', {id: conversation.id, template: template}))|json_encode }}"{% endif %}>
-                            <div class="entry__margin">
-                                <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('H:i', 'Europe/Paris') }}</time>
-                                <span class="entry__kind">{{ questions ? 'Questions' : (message.role.value == 'user' ? 'Question' : 'Réponse') }}</span>
-                            </div>
-                            {% if questions and loop.last %}
-                                {#- the card waits for its answers: shown again from its first question -#}
-                                <div class="entry__body"><section id="card-{{ message.id }}" data-controller="questions" data-questions-set-value="{{ questions.toArray|json_encode }}"></section></div>
-                            {% elseif questions %}
-                                {#- answered: the recap is in the next entry -#}
-                                <div class="entry__body"><p class="entry__collapsed">{{ questions.questions|length }} question{{ questions.questions|length > 1 ? 's' }}</p></div>
-                            {% elseif message.answers is not null %}
-                                <div class="entry__body">{{ include('chat/_recap.html.twig', {answers: message.answers, generateNow: message.content ends with constant('App\\Domain\\Model\\Conversation::GENERATE_NOW')}) }}</div>
-                            {% else %}
-                                <div class="entry__body">{{ message.content }}</div>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
+                    {{ include('chat/_entries.html.twig', {messages: conversation ? conversation.history : [], conversation: conversation, readonly: false}) }}
                 </ol>
 
                 {#- « Résumé de la feuille (PDF) »: once the conversation has an answer, while no answer is being written -#}

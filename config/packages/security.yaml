@@ -41,9 +41,11 @@ security:
 
     # Note: Only the *first* matching rule is applied
     # The homepage stays public, its form included: asking (POST /conversations) and reading a conversation need a
-    # login. The images of the answers are the public figures of the RCV and of the case book.
+    # login. The images of the answers are the public figures of the RCV and of the case book. A shared feuille
+    # (/partage/{token}) is read by anyone with its link.
     access_control:
         - { path: ^/$, roles: PUBLIC_ACCESS }
+        - { path: ^/partage/, roles: PUBLIC_ACCESS }
         - { path: ^/(login|connexion/echec|oidc/(start|check))$, roles: PUBLIC_ACCESS }
         - { path: ^/media/, roles: PUBLIC_ACCESS }
         - { path: ^/, roles: ROLE_USER }

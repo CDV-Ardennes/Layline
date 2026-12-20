@@ -9,6 +9,7 @@ use App\Domain\Exception\ConversationException;
 use App\Domain\Model\ChatMessage;
 use App\Domain\Model\Conversation;
 use App\Domain\Model\User;
+use App\Domain\Repository\ConversationShareRepository;
 use App\Domain\ValueObject\Id\ConversationId;
 use App\Infrastructure\Mercure\MercureAnswerStream;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -30,6 +31,7 @@ final class ChatController extends AbstractController
         private readonly AskQuestion $askQuestion,
         private readonly AnswerQuestions $answerQuestions,
         private readonly Authorization $mercure,
+        private readonly ConversationShareRepository $shares,
     ) {
     }
 
@@ -42,7 +44,13 @@ final class ChatController extends AbstractController
     #[Route('/conversations/{id}', name: 'chat_show', requirements: ['id' => Requirement::UUID], methods: ['GET'])]
     public function show(string $id): Response
     {
-        return $this->render('chat/index.html.twig', ['conversation' => $this->find($id)]);
+        $conversation = $this->find($id);
+
+        return $this->render('chat/index.html.twig', [
+            'conversation' => $conversation,
+            // « Partager » shows the link of the feuille once it has one
+            'share' => $this->shares->findByConversation($conversation),
+        ]);
     }
 
     #[Route('/conversations', name: 'chat_start', methods: ['POST'])]

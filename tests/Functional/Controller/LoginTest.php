@@ -78,6 +78,32 @@ final class LoginTest extends WebTestCase
         self::assertSame(1, $this->em->getRepository(User::class)->count());
     }
 
+    public function testTheNameOfCoupeeIsStoredAtTheFirstLogin(): void
+    {
+        $this->coupee->logIn($this->client, 'john@example.com', ['sub' => 'sub-john', 'name' => 'John Doe']);
+
+        self::assertSame('John Doe', $this->users()->findBySubject('sub-john')?->name);
+    }
+
+    public function testALaterLoginRefreshesTheName(): void
+    {
+        $this->users()->save(TestUsers::create('john', 'John Doe'));
+
+        $this->coupee->logIn($this->client, 'john@example.com', ['sub' => 'sub-john', 'name' => 'John R. Doe']);
+
+        self::assertSame('John R. Doe', $this->users()->findBySubject('sub-john')?->name);
+    }
+
+    public function testAnAccountWithoutNameHasNone(): void
+    {
+        $john = TestUsers::create('john', 'John Doe');
+        $this->users()->save($john);
+
+        $this->coupee->logIn($this->client, 'john@example.com', ['sub' => 'sub-john']);
+
+        self::assertNull($this->users()->findBySubject('sub-john')?->name);
+    }
+
     public function testTheLoginComesBackToThePageOfTheQuestion(): void
     {
         $this->client->request('GET', '/login?_target_path=/conversations/01a27ba3-7046-7c44-9756-a052f0658bba');

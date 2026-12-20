@@ -45,4 +45,20 @@ final class UserTest extends TestCase
 
         self::assertNotEquals((string) $first->id, (string) $second->id);
     }
+
+    public function testItsNameIsTheOneOfCoupeeTrimmed(): void
+    {
+        $user = new User('f81d4fae-7dec', new Email('john@example.com'));
+        self::assertNull($user->name);
+
+        $user->rename("  John \n Doe ");
+        self::assertSame('John Doe', $user->name);
+
+        $user->rename('  ');
+        self::assertNull($user->name);
+
+        $user->rename('Jane');
+        $user->rename(null);
+        self::assertNull($user->name);
+    }
 }

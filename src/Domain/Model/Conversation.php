@@ -304,6 +304,28 @@ class Conversation
     }
 
     /**
+     * The date of the last answer: what a share of the conversation shows up to. An answer still being written is not
+     * a message yet.
+     */
+    public function lastAnswerAt(): ?\DateTimeImmutable
+    {
+        $answers = $this->messages->filter(static fn (ChatMessage $m): bool => Role::Assistant === $m->role);
+        $last = $answers->last();
+
+        return false === $last ? null : $last->createdAt;
+    }
+
+    /**
+     * The messages up to a date, that one included: the snapshot of a share.
+     *
+     * @return list<ChatMessage>
+     */
+    public function historyUntil(\DateTimeImmutable $cutOff): array
+    {
+        return array_values(array_filter($this->history(), static fn (ChatMessage $m): bool => $m->createdAt <= $cutOff));
+    }
+
+    /**
      * @return list<ChatMessage>
      */
     public function history(): array

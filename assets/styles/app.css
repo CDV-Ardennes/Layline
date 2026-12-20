@@ -306,6 +306,187 @@ svg {
     background: var(--card);
 }
 
+/* « Partager »: an outline button in the header of an answered feuille, like « Nouvelle feuille » */
+.band__share[hidden] {
+    display: none;
+}
+
+.band__share-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 .75rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--title);
+    font: 700 .9375rem/1 var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.band__share-button:hover {
+    background: var(--card);
+}
+
+/* the share dialog: the warning, then the link and what to do with it; a white card over a navy scrim, like .confirm */
+.share {
+    width: min(30rem, 100% - 2rem);
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.share::backdrop {
+    background: rgb(11 31 61 / .45);
+}
+
+.share__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .75rem;
+}
+
+.share__head h2 {
+    margin: 0;
+    color: var(--title);
+    font-size: 1.25rem;
+}
+
+.share__close {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -.625rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--title);
+    cursor: pointer;
+}
+
+.share__close:hover {
+    background: var(--card);
+}
+
+/* what anyone with the link will read: set apart, before any action */
+.share__warning {
+    margin: 0 0 1.25rem;
+    padding: .75rem 1rem;
+    border-left: 3px solid var(--alert);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    background: var(--alert-wash);
+    font-size: .9375rem;
+}
+
+.share__label {
+    display: block;
+    margin-bottom: .375rem;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.share__link {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 .75rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: .9375rem var(--text);
+    text-overflow: ellipsis;
+}
+
+.share__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.share__actions[hidden],
+.share__shared[hidden],
+.share__update[hidden],
+.share__secondary[hidden] {
+    display: none;
+}
+
+.share__primary,
+.share__secondary {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius);
+    font: 700 .9375rem/1 var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.share__primary {
+    border: 0;
+    background: var(--navy);
+    color: var(--navy-ink);
+}
+
+.share__primary:hover {
+    background: var(--navy-hover);
+}
+
+.share__secondary {
+    border: 1.5px solid var(--field-edge);
+    background: var(--paper);
+    color: var(--title);
+}
+
+.share__secondary:hover {
+    background: var(--card);
+}
+
+.share__primary:disabled,
+.share__secondary:disabled {
+    cursor: progress;
+    opacity: .7;
+}
+
+.share__expiry {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.share__update {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.share__update p {
+    margin: 0 0 .75rem;
+    font-size: .9375rem;
+}
+
+.share__status {
+    margin: .75rem 0 0;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.share__status:empty {
+    display: none;
+}
+
+.share__status.is-failed {
+    color: var(--alert);
+}
+
 /*
  * The drawer: a temporary layer over the page, sliding from the left. A white panel with a 1px line on its edge,
  * no shadow (Flat Slide Rule); a navy scrim dims the page behind it.
@@ -869,6 +1050,40 @@ svg {
 
 .term:hover {
     color: var(--blue);
+}
+
+/* a shared feuille: the references stay marked, but opening them needs a login, so they open nothing */
+.entry__body span.ref,
+.entry__refs span.ref,
+span.term {
+    cursor: default;
+}
+
+.entry__body span.ref:hover {
+    background: var(--card);
+}
+
+.entry__refs span.ref:hover {
+    background: var(--navy);
+}
+
+span.term:hover {
+    color: inherit;
+}
+
+span.ref::after,
+span.term::after {
+    content: none;
+}
+
+/* a question card of a shared feuille, never answered: its questions, nothing to fill in */
+.entry__questions {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.entry__questions li + li {
+    margin-top: .375rem;
 }
 
 /* a target larger than the word, for a thumb on the water */
@@ -1949,5 +2164,76 @@ svg {
         flex-direction: column;
         margin: auto 1rem 0;
         padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* A shared feuille: its title and who shared it, then the exchanges, then the way to ask Layline */
+.snapshot {
+    max-width: var(--column);
+    margin: 1.5rem auto 0;
+}
+
+.snapshot__title {
+    margin: 0;
+    color: var(--title);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.snapshot__byline {
+    margin: .5rem 0 0;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.snapshot__end {
+    max-width: var(--column);
+    margin: 2rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.snapshot__note {
+    max-width: 60ch;
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.snapshot__ask {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 3.5rem;
+    padding: 0 1.375rem 0 1.25rem;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--navy-ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .2s var(--ease-out);
+}
+
+.snapshot__ask:hover {
+    background: var(--navy-hover);
+}
+
+@media (max-width: 45rem) {
+    /* the share button keeps only its icon (the label stays for screen readers) */
+    .band__share-button {
+        padding: 0 .6875rem;
+    }
+
+    .band__share-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .snapshot {
+        margin-top: 1rem;
     }
 }
