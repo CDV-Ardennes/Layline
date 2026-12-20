@@ -12,7 +12,9 @@ use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
 use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
+use App\Domain\Service\ReferenceCheck;
 use App\Domain\ValueObject\Id\ConversationId;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -30,6 +32,8 @@ final class GenerateAnswerHandler
         private readonly AnswerStream $stream,
         private readonly ClockInterface $clock,
         private readonly MessageBusInterface $bus,
+        private readonly ReferenceCheck $references,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -93,9 +97,26 @@ final class GenerateAnswerHandler
 
         $this->stream->done($id, $reply);
 
+        if (null === $questions) {
+            $this->logUnknownReferences($id, $answer);
+        }
+
         // the title is written from the first question and its answer, after the answer: it never delays it
         if (null === $conversation->title && $conversation->hasFirstAnswer()) {
             $this->bus->dispatch(new GenerateTitle((string) $id));
+        }
+    }
+
+    /**
+     * The page shows an unknown reference as plain text; the log lists them, so the prompt can be fixed.
+     */
+    private function logUnknownReferences(ConversationId $id, string $answer): void
+    {
+        foreach ($this->references->unknown($answer) as $reference) {
+            $this->logger->warning('Unknown reference "{reference}" cited in the answer of conversation {conversation}.', [
+                'reference' => $reference,
+                'conversation' => (string) $id,
+            ]);
         }
     }
 

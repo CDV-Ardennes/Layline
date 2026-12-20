@@ -17,6 +17,7 @@ use App\Domain\Service\AnswerGenerator;
 use App\Domain\Service\Lookup;
 use App\Domain\Service\Questions;
 use App\Domain\Service\Reasoning;
+use App\Domain\Service\ReferenceCheck;
 use App\Tests\Double\InMemoryConversationRepository;
 use App\Tests\Double\SpyAnswerStream;
 use App\Tests\Double\SpyMessageBus;
@@ -24,6 +25,7 @@ use App\Tests\Double\TestUsers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
+use Symfony\Component\ErrorHandler\BufferingLogger;
 
 #[CoversClass(GenerateAnswerHandler::class)]
 final class GenerateAnswerHandlerTest extends TestCase
@@ -32,6 +34,7 @@ final class GenerateAnswerHandlerTest extends TestCase
     private SpyAnswerStream $stream;
     private MockClock $clock;
     private SpyMessageBus $bus;
+    private BufferingLogger $logger;
     private Conversation $conversation;
 
     protected function setUp(): void
@@ -40,6 +43,7 @@ final class GenerateAnswerHandlerTest extends TestCase
         $this->stream = new SpyAnswerStream();
         $this->clock = new MockClock();
         $this->bus = new SpyMessageBus();
+        $this->logger = new BufferingLogger();
 
         $this->conversation = new Conversation(TestUsers::create());
         $this->conversation->ask('What is rule 10?');
@@ -183,6 +187,29 @@ final class GenerateAnswerHandlerTest extends TestCase
         self::assertSame([], $this->stream->deltas());
     }
 
+    public function testTheUnknownReferencesOfTheAnswerAreLoggedWithTheConversation(): void
+    {
+        $this->handle(['Selon la RCV 99.9 et la RCV 10, ', 'le Cas 999 tranche.']);
+
+        self::assertSame([
+            ['warning', 'Unknown reference "{reference}" cited in the answer of conversation {conversation}.', ['reference' => 'RCV 99.9', 'conversation' => (string) $this->conversation->id]],
+            ['warning', 'Unknown reference "{reference}" cited in the answer of conversation {conversation}.', ['reference' => 'Cas 999', 'conversation' => (string) $this->conversation->id]],
+        ], $this->logger->cleanLogs());
+        // logged once the answer is out
+        $last = end($this->stream->events);
+        self::assertIsArray($last);
+        self::assertSame('done', $last[0]);
+    }
+
+    public function testAQuestionCardChecksNoReference(): void
+    {
+        $set = new QuestionSet([new Question('Règle 99.9 ou Cas 999 ?', null, QuestionKind::Single, ['RCV 99.9', 'Cas 999'])]);
+
+        $this->handle([new Questions($set)]);
+
+        self::assertSame([], $this->logger->cleanLogs());
+    }
+
     public function testEmptyChunksAreNeverPublished(): void
     {
         $clock = $this->clock;
@@ -217,7 +244,17 @@ final class GenerateAnswerHandlerTest extends TestCase
             }
         };
 
-        $handler = new GenerateAnswerHandler($this->conversations, $generator, $this->stream, $this->clock, $this->bus);
+        // the references of the test answers that do not exist
+        $references = new class implements ReferenceCheck {
+            public function unknown(string $answer): array
+            {
+                preg_match_all('/RCV 99\.9|Cas 999/', $answer, $unknown);
+
+                return $unknown[0];
+            }
+        };
+
+        $handler = new GenerateAnswerHandler($this->conversations, $generator, $this->stream, $this->clock, $this->bus, $references, $this->logger);
         $handler(new GenerateAnswer((string) $this->conversation->id));
     }
 }

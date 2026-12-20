@@ -670,14 +670,30 @@ svg {
 
 .entry__refs li {
     max-width: 100%;
+}
+
+/* each badge opens the text of its reference */
+.entry__refs .ref {
+    position: relative;
+    display: block;
+    max-width: 100%;
     padding: .1875rem .5rem;
+    border: 0;
     border-radius: var(--radius-s);
     background: var(--navy);
     color: var(--navy-ink);
+    font: inherit;
     font-size: .8125rem;
     font-weight: 700;
     line-height: 1.2;
+    text-align: left;
     overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.entry__refs .ref:hover {
+    background: var(--navy-hover);
 }
 
 .entry__body {
@@ -820,13 +836,48 @@ svg {
     text-underline-offset: .2em;
 }
 
-/* rule numbers the answer cites, boxed like the deck's answer letters */
-.entry__body mark.rule {
+/* references the answer cites, boxed like the deck's answer letters: a tap opens their official text */
+.entry__body .ref {
+    position: relative;
     padding: .05em .3em;
+    border: 0;
     border-radius: 4px;
     background: var(--card);
     color: var(--blue);
+    font: inherit;
     font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.entry__body .ref:hover {
+    background: var(--card-edge);
+}
+
+/* a defined term set in italics, as in the RCV: opens its definition */
+.term {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted var(--blue) 1.5px;
+    text-underline-offset: .2em;
+    cursor: pointer;
+}
+
+.term:hover {
+    color: var(--blue);
+}
+
+/* a target larger than the word, for a thumb on the water */
+.entry__body .ref::after,
+.entry__refs .ref::after,
+.term::after {
+    content: '';
+    position: absolute;
+    inset: -.5rem -.25rem;
 }
 
 /* the "Sources :" line closes the answer, like a slide footer */
@@ -1472,8 +1523,250 @@ svg {
     }
 }
 
+/*
+ * The official text of a cited reference: a popover next to it (placed by reference_controller.js), a bottom sheet
+ * on a phone. Its text is the book's: running text, the lead-in it completes in muted ink, the sub-rules as rows.
+ */
+.reference {
+    position: fixed;
+    inset: auto;
+    top: 15vh;
+    left: calc(50% - min(30rem, 100vw - 1rem) / 2);
+    width: min(30rem, 100vw - 1rem);
+    max-width: none;
+    max-height: min(34rem, 100dvh - 1rem);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 .75rem 2rem rgb(11 31 61 / .18);
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity .15s var(--ease-out), translate .3s var(--ease-out), overlay .3s allow-discrete, display .3s allow-discrete;
+}
+
+@starting-style {
+    .reference[open] {
+        opacity: 0;
+    }
+}
+
+.reference::backdrop {
+    background: transparent;
+}
+
+.reference__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+}
+
+.reference__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: .25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.reference__back,
+.reference__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--title);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.reference__back {
+    padding: 0 .875rem 0 .625rem;
+}
+
+.reference__back[hidden] {
+    display: none;
+}
+
+.reference__close {
+    margin-left: auto;
+}
+
+.reference__back:hover,
+.reference__close:hover {
+    background: var(--card);
+}
+
+.reference__content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .75rem 1.25rem 1.25rem;
+    line-height: 1.55;
+}
+
+.reference__content:focus,
+.reference__title:focus {
+    outline: none;
+}
+
+.reference__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .125rem .375rem;
+    margin: 0 0 .375rem;
+    padding: 0;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.35;
+    list-style: none;
+}
+
+.reference__crumbs li + li::before {
+    content: '›';
+    margin-right: .375rem;
+}
+
+.reference__title {
+    margin: 0 0 .75rem;
+    color: var(--title);
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.reference__title span {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.reference__lead {
+    color: var(--muted);
+}
+
+.reference__lead p,
+.reference__block p {
+    margin: 0 0 .625rem;
+}
+
+.reference__block--depth-1 {
+    padding-left: 1.25rem;
+}
+
+.reference__block--depth-2 {
+    padding-left: 2.5rem;
+}
+
+.reference__block img {
+    display: block;
+    max-width: 100%;
+    max-height: 16rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.reference__children {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reference__children li + li {
+    border-top: 1px solid var(--line);
+}
+
+.reference__children a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border-radius: var(--radius);
+    color: var(--blue);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.reference__children a:hover {
+    background: var(--card);
+}
+
+.reference__source,
+.reference__note {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: .8125rem;
+}
+
+.reference__note {
+    margin: 0;
+    font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reference {
+        transition: none;
+    }
+}
+
 /* Phone: one column, the sail kept as a sliver on the left edge of the home */
 @media (max-width: 45rem) {
+    /* the reference opens in a bottom sheet, its buttons at the bottom, within reach of the thumb */
+    .reference {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 85dvh;
+        border-width: 1px 0 0;
+        border-radius: 12px 12px 0 0;
+        box-shadow: none;
+    }
+
+    .reference::before {
+        content: '';
+        display: block;
+        width: 2.5rem;
+        height: 4px;
+        margin: .5rem auto 0;
+        border-radius: 2px;
+        background: var(--line);
+    }
+
+    @starting-style {
+        .reference[open] {
+            opacity: 1;
+            translate: 0 100%;
+        }
+    }
+
+    .reference::backdrop {
+        background: rgb(11 31 61 / .45);
+    }
+
+    .reference__panel {
+        flex-direction: column-reverse;
+        max-height: calc(85dvh - 1rem);
+    }
+
+    .reference__bar {
+        border-top: 1px solid var(--line);
+        border-bottom: 0;
+        padding-bottom: max(.25rem, env(safe-area-inset-bottom));
+    }
+
+    .reference__content {
+        padding: .5rem 1rem 1rem;
+    }
+
     :root {
         --gutter: 0px;
     }

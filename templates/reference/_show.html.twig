@@ -1,0 +1,30 @@
+{#- the cited part of a reference, opened in the popover of the answers (assets/controllers/reference_controller.js) -#}
+<article class="reference__text" aria-labelledby="reference-title">
+    {% if text.breadcrumb is not empty %}
+        <ol class="reference__crumbs" aria-label="Emplacement">
+            {% for crumb in text.breadcrumb %}
+                <li>{{ crumb }}</li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    <h2 id="reference-title" class="reference__title" tabindex="-1">
+        {{ text.label }}{% if text.title is not empty %} <span>{{ text.title }}</span>{% endif %}
+    </h2>
+    {% for html in leadIns %}
+        <div class="reference__lead">{{ html|raw }}</div>
+    {% endfor %}
+    {% for block in blocks %}
+        <div class="reference__block reference__block--depth-{{ block.depth }}">{{ block.html|raw }}</div>
+    {% endfor %}
+    {% if text.children is not empty %}
+        <ul class="reference__children">
+            {% for child in text.children %}
+                <li>
+                    <a href="{{ path('reference_show', {key: child.key}) }}" data-reference="{{ child.key }}"
+                       data-action="reference#open" aria-haspopup="dialog">{{ child.label }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <p class="reference__source">{{ text.source }}</p>
+</article>

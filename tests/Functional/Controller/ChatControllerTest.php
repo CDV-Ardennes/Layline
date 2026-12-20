@@ -46,7 +46,7 @@ final class ChatControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('[data-controller="chat"][data-chat-authenticated-value="false"][data-chat-login-url-value="/login"]');
+        self::assertSelectorExists('[data-controller~="chat"][data-chat-authenticated-value="false"][data-chat-login-url-value="/login"]');
         self::assertCount(0, $crawler->filter('.entry'));
         self::assertCount(4, $crawler->filter('.home__role'));
         self::assertCount(1, $crawler->filter('.home form.composer textarea'));
