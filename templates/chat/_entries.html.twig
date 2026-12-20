@@ -1,0 +1,35 @@
+{#-
+ # The messages of a conversation, as the chat shows them. Read-only (a shared feuille, share/show.html.twig): no PDF,
+ # and a question card left unanswered is a plain list of its questions instead of a form.
+ #}
+{% for message in messages %}
+    {% set questions = message.questions %}
+    {#- the PDF of each document drafted for this answer, offered under its Markdown block -#}
+    <li class="entry entry--{{ message.role.value }}{{ questions ? ' entry--questions' }}"
+        {%- if message.documents is not empty and not readonly %} data-documents="{{ message.documents|map(template => path('race_document_pdf', {id: conversation.id, template: template}))|json_encode }}"{% endif %}>
+        <div class="entry__margin">
+            <time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('H:i', 'Europe/Paris') }}</time>
+            <span class="entry__kind">{{ questions ? 'Questions' : (message.role.value == 'user' ? 'Question' : 'Réponse') }}</span>
+        </div>
+        {% if questions and loop.last and readonly %}
+            {#- never answered: the questions, nothing to fill in -#}
+            <div class="entry__body">
+                <ol class="entry__questions">
+                    {%- for question in questions.questions %}
+                        <li>{{ question.label }}</li>
+                    {%- endfor %}
+                </ol>
+            </div>
+        {% elseif questions and loop.last %}
+            {#- the card waits for its answers: shown again from its first question -#}
+            <div class="entry__body"><section id="card-{{ message.id }}" data-controller="questions" data-questions-set-value="{{ questions.toArray|json_encode }}"></section></div>
+        {% elseif questions %}
+            {#- answered: the recap is in the next entry -#}
+            <div class="entry__body"><p class="entry__collapsed">{{ questions.questions|length }} question{{ questions.questions|length > 1 ? 's' }}</p></div>
+        {% elseif message.answers is not null %}
+            <div class="entry__body">{{ include('chat/_recap.html.twig', {answers: message.answers, generateNow: message.content ends with constant('App\\Domain\\Model\\Conversation::GENERATE_NOW')}) }}</div>
+        {% else %}
+            <div class="entry__body">{{ message.content }}</div>
+        {% endif %}
+    </li>
+{% endfor %}

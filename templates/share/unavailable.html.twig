@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{#- the link of a share that expired, of a deleted feuille, or a link that never existed: nothing tells which -#}
+{% block title %}Partage indisponible · Layline{% endblock %}
+
+{% block head %}
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+{% endblock %}
+
+{% block body %}
+    <main class="chat chat--home">
+        {{ include('share/_band.html.twig') }}
+
+        <section class="notice" aria-labelledby="notice-title">
+            <h1 id="notice-title">Ce partage n’est plus disponible</h1>
+            <p>Le lien a expiré, ou la feuille a été supprimée par la personne qui l’avait partagée.</p>
+            <p class="notice__actions">
+                <a class="notice__retry" href="{{ path('chat_new') }}">Posez votre question à Layline</a>
+            </p>
+        </section>
+    </main>
+{% endblock %}

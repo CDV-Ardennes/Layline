@@ -41,4 +41,9 @@ final class ConversationException extends \DomainException implements Exception
     {
         return new self('A conversation can only be summarised once it has an answer, and while no answer is pending.');
     }
+
+    public static function nothingToShare(): self
+    {
+        return new self('A conversation can only be shared once it has an answer.');
+    }
 }

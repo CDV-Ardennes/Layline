@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { citedReferences, referenceButton, renderMarkdown } from '../markdown.js';
+import { renderMarkdown, showReferences } from '../markdown.js';
 
 // A question asked before logging in, sent once the visitor is back from Coupée on the same page
 const PENDING_QUESTION = 'layline.pendingQuestion';
@@ -309,7 +309,7 @@ export default class extends Controller {
     #showAnswer(entry, markdown, pdfs) {
         this.answers.set(entry, { markdown, pdfs });
         renderMarkdown(this.#body(entry), markdown, pdfs, this.references);
-        this.#showReferences(entry);
+        showReferences(entry, this.references);
     }
 
     /*
@@ -336,24 +336,6 @@ export default class extends Controller {
                 this.#showAnswer(entry, markdown, pdfs);
             }
         });
-    }
-
-    // the cited references, repeated as badges next to the time
-    #showReferences(entry) {
-        const references = citedReferences(this.#body(entry), this.references);
-        entry.querySelector('.entry__refs')?.remove();
-        if (references.length === 0) {
-            return;
-        }
-        const list = document.createElement('ul');
-        list.className = 'entry__refs';
-        list.setAttribute('aria-label', 'Références citées');
-        references.slice(0, 6).forEach(({ key, label }) => {
-            const chip = document.createElement('li');
-            chip.append(referenceButton(label, key));
-            list.append(chip);
-        });
-        entry.querySelector('.entry__margin').append(list);
     }
 
     /*

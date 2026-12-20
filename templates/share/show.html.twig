@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{#-
+ # A feuille shared by its owner (ShareController::show): read-only, as it was when it was shared. Anyone with the link
+ # reads it without a login; it is listed nowhere and not indexed.
+ #}
+{% set label = conversation.label %}
+{% set first = conversation.firstQuestion ?? '' %}
+
+{% block title %}{{ label|length > 60 ? label|slice(0, 59)|trim ~ '…' : label }} · Layline{% endblock %}
+
+{% block head %}
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    {#- the preview of the link in WhatsApp, Signal or a mail client -#}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Layline">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="{{ label }}">
+    <meta property="og:description" content="{{ first|length > 200 ? first|slice(0, 199)|trim ~ '…' : first }}">
+    <meta property="og:url" content="{{ url('share_show', {token: share.token}) }}">
+    <meta property="og:image" content="{{ absolute_url(asset('images/voile-og.png')) }}">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Layline">
+{% endblock %}
+
+{% block body %}
+    <main class="chat chat--shared">
+        {{ include('share/_band.html.twig') }}
+
+        <div class="sheet">
+            <div class="sheet__scroll">
+                <header class="snapshot">
+                    <h1 class="snapshot__title">{{ label }}</h1>
+                    {#- the name given by Coupée, never the email: a public page showing an email invites spam -#}
+                    <p class="snapshot__byline">
+                        {%- if conversation.owner.name -%}
+                            Partagée par {{ conversation.owner.name }} le {{ share.updatedAt|date('d/m/Y', 'Europe/Paris') }}
+                        {%- else -%}
+                            Partagée le {{ share.updatedAt|date('d/m/Y', 'Europe/Paris') }}
+                        {%- endif %} · lecture seule</p>
+                </header>
+
+                <ol class="sheet__entries" aria-label="Questions et réponses" data-controller="snapshot"
+                    data-snapshot-references-value="{{ references|json_encode }}"
+                    data-snapshot-share-value="{{ share.token }}">
+                    {{ include('chat/_entries.html.twig', {messages: messages, conversation: conversation, readonly: true}) }}
+                </ol>
+
+                <footer class="snapshot__end">
+                    <p class="snapshot__note">Les réponses s’appuient sur les textes officiels, mais restent générées : vérifiez toujours la règle citée avant de décider.</p>
+                    <a class="snapshot__ask" href="{{ path('chat_new') }}">
+                        Posez votre question à Layline
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </footer>
+            </div>
+        </div>
+    </main>
+{% endblock %}

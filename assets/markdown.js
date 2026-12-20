@@ -27,24 +27,59 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     }
 });
 
+// a course diagram of the conversation, which a shared feuille opens with the token of its link
+const DIAGRAM = /^\/media\/conversations\/[0-9a-f-]{36}\/parcours\/[a-z0-9-]+\.svg$/i;
+
 /*
  * documents: URLs of the PDF of the documents drafted for this answer, in drafting order.
  * index: the references that exist (GET /references); without it, nothing is marked yet.
+ * share: the token of a shared feuille, read without a login: its references are marked but open nothing, and its
+ * course diagrams are fetched with the token.
  */
-export function renderMarkdown(element, markdown, documents = [], index = null) {
+export function renderMarkdown(element, markdown, documents = [], index = null, { share = null } = {}) {
     element.innerHTML = DOMPurify.sanitize(marked.parse(markdown), {
         FORBID_TAGS: ['style', 'form', 'input', 'button', 'picture', 'source'],
         // data-* attributes are ours: the model can't make an element open a reference
         ALLOW_DATA_ATTR: false,
     });
+    if (share) {
+        element.querySelectorAll('img').forEach((img) => {
+            const src = img.getAttribute('src') ?? '';
+            if (DIAGRAM.test(src)) {
+                img.setAttribute('src', `${src}?${new URLSearchParams({ share })}`);
+            }
+        });
+    }
     const blocks = [...element.querySelectorAll('pre > code.language-markdown')];
     // one block per document, in order; otherwise every block is the last document drafted
     blocks.forEach((code, index) => addDocumentActions(code, documents.length === blocks.length ? documents[index] : documents.at(-1)));
-    markSources(element, index);
+    const mark = share ? referenceMark : referenceButton;
+    markSources(element, index, mark);
     if (index) {
-        markReferences(element, index);
-        markTerms(element, index);
+        markReferences(element, index, mark);
+        markTerms(element, index, mark);
     }
+}
+
+/*
+ * The cited references of an answer, repeated as badges next to its time. interactive: false on a shared feuille,
+ * where they open nothing.
+ */
+export function showReferences(entry, index, { interactive = true } = {}) {
+    const references = citedReferences(entry.querySelector('.entry__body'), index);
+    entry.querySelector('.entry__refs')?.remove();
+    if (references.length === 0) {
+        return;
+    }
+    const list = document.createElement('ul');
+    list.className = 'entry__refs';
+    list.setAttribute('aria-label', 'Références citées');
+    references.slice(0, 6).forEach(({ key, label }) => {
+        const chip = document.createElement('li');
+        chip.append((interactive ? referenceButton : referenceMark)(label, key));
+        list.append(chip);
+    });
+    entry.querySelector('.entry__margin').append(list);
 }
 
 const SOURCES = /^\s*Sources?\s*:\s*/i;
@@ -67,7 +102,7 @@ export function citedReferences(element, index) {
 }
 
 // the closing "Sources :" line, each reference that exists opening its text
-function markSources(element, index) {
+function markSources(element, index, mark) {
     const line = [...element.querySelectorAll(':scope > p')].reverse().find((p) => SOURCES.test(p.textContent));
     if (!line) {
         return;
@@ -83,7 +118,7 @@ function markSources(element, index) {
         // odd positions are the separators
         const key = position % 2 === 0 && item.length <= 40 ? resolveReference(item.replace(/\.$/, ''), index) : null;
         if (key) {
-            line.append(referenceButton(item.replace(/\.$/, ''), key), item.endsWith('.') ? '.' : '');
+            line.append(mark(item.replace(/\.$/, ''), key), item.endsWith('.') ? '.' : '');
         } else {
             line.append(item);
         }
@@ -94,7 +129,7 @@ function markSources(element, index) {
 // Sources line). Same patterns as App\Infrastructure\Reference\CitedReferences, which logs the unknown ones.
 const REFERENCE = /\b(?:(?:[Rr]ègles?|RCV)\s+[A-Z]?\d{1,2}(?:\.\d+)*(?:\s*\([a-z0-9]+\))*|[Aa]nnexe\s+[A-Z](?![\p{L}'’])(?:\d+(?:\.\d+)*)?(?:\s*\([a-z0-9]+\))*|[Cc]as\s+\d{1,3}\b)/gu;
 
-function markReferences(element, index) {
+function markReferences(element, index, mark) {
     textNodes(element).forEach((node) => {
         const text = node.nodeValue;
         REFERENCE.lastIndex = 0;
@@ -110,7 +145,7 @@ function markReferences(element, index) {
             if (!key) {
                 return match;
             }
-            fragment.append(text.slice(last, offset), referenceButton(match, key));
+            fragment.append(text.slice(last, offset), mark(match, key));
             last = offset + match.length;
             marked = true;
 
@@ -124,16 +159,16 @@ function markReferences(element, index) {
 }
 
 // the defined terms the answer writes in italics, as the RCV do: *engagés*, *place à la marque*
-function markTerms(element, index) {
+function markTerms(element, index, mark) {
     element.querySelectorAll('em').forEach((em) => {
-        if (em.closest('pre, code, a, button, .chat__progress')) {
+        if (em.closest('pre, code, a, button, .ref, .term, .chat__progress')) {
             return;
         }
         const key = index.terms[normalizeTerm(em.textContent)];
         if (!key) {
             return;
         }
-        const button = referenceButton('', key);
+        const button = mark('', key);
         button.className = 'term';
         em.replaceWith(button);
         button.append(em);
@@ -142,7 +177,7 @@ function markTerms(element, index) {
 
 function textNodes(element) {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
-        acceptNode: (node) => (node.parentElement.closest('pre, code, a, button, .entry__sources, .chat__progress')
+        acceptNode: (node) => (node.parentElement.closest('pre, code, a, button, .ref, .term, .entry__sources, .chat__progress')
             ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const nodes = [];
@@ -166,6 +201,19 @@ export function referenceButton(label, key) {
     button.textContent = label;
 
     return button;
+}
+
+/*
+ * A reference marked like referenceButton(), but that opens nothing: on a shared feuille, opening a reference needs a
+ * login.
+ */
+export function referenceMark(label, key) {
+    const mark = document.createElement('span');
+    mark.className = 'ref';
+    mark.dataset.reference = key;
+    mark.textContent = label;
+
+    return mark;
 }
 
 // how App\Infrastructure\Reference\References::resolve() reads a reference

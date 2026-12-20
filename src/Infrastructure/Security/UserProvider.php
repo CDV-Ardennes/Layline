@@ -16,7 +16,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 /**
  * Loads the users by the "sub" claim of Coupée. At a login, the OIDC authenticator passes the claims of the person as
  * attributes: any Coupée account may use Layline, so the first login creates the user, and each login refreshes the
- * email. CoupeePassportListener has already refused an unverified email. A session only reloads an existing user.
+ * email and the name. CoupeePassportListener has already refused an unverified email. A session only reloads an existing user.
  *
  * @implements AttributesBasedUserProviderInterface<User>
  */
@@ -47,6 +47,8 @@ final readonly class UserProvider implements AttributesBasedUserProviderInterfac
         } else {
             $user->changeEmail($email);
         }
+        // shown on the feuilles they share, instead of the email; an account without a name has none anymore
+        $user->rename(\is_string($attributes['name'] ?? null) ? $attributes['name'] : null);
         $this->users->save($user);
 
         return $user;

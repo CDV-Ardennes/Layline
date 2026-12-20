@@ -1,0 +1,55 @@
+{#-
+ # « Partager »: the owner shares a read-only snapshot of the feuille by link (ShareController). Offered once the feuille
+ # has an answer. The dialog warns first, then gives the link, its expiry, and « Mettre à jour le partage » when the
+ # feuille has answers the link doesn't show yet.
+ #}
+<div class="band__share" data-controller="share"
+     data-action="chat:answered@window->share#answered"
+     data-share-url-value="{{ path('share_create', {id: conversation.id}) }}"
+     data-share-token-value="{{ csrf_token(constant('App\\Infrastructure\\Controller\\ShareController::CSRF_TOKEN')) }}"
+     data-share-login-url-value="{{ path('login') }}"
+     data-share-title-value="{{ conversation.label }}"
+     {%- if share %}
+     data-share-link-value="{{ url('share_show', {token: share.token}) }}"
+     data-share-expires-at-value="{{ share.expiresAt|date('c') }}"
+     data-share-stale-value="{{ share.isExpired or share.isBehind ? 'true' : 'false' }}"
+     {%- endif %}
+     {{ conversation.lastAnswerAt ? '' : 'hidden' }}>
+    <button type="button" class="band__share-button" data-action="share#open" aria-haspopup="dialog" aria-controls="share-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        <span class="band__share-label">Partager</span>
+    </button>
+
+    <dialog id="share-dialog" class="share" aria-labelledby="share-title" aria-describedby="share-warning" data-share-target="dialog"
+            data-action="click->share#closeOnBackdrop">
+        <div class="share__head">
+            <h2 id="share-title">Partager la feuille</h2>
+            <button type="button" class="share__close" data-action="share#close" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <p id="share-warning" class="share__warning">Toute personne ayant le lien pourra lire cette feuille, jusqu’à l’expiration du partage. Seule la suppression de la feuille y met fin avant. Vérifiez qu’elle ne contient pas de données personnelles (noms, numéros de voile…).</p>
+
+        {#- before the first share: the owner reads the warning, then creates the link -#}
+        <div class="share__actions" data-share-target="intro">
+            <button type="button" class="share__primary" data-action="share#create">Créer le lien</button>
+        </div>
+
+        <div class="share__shared" data-share-target="shared" hidden>
+            <label class="share__label" for="share-link">Lien de lecture seule</label>
+            <input id="share-link" class="share__link" type="text" readonly data-share-target="link" data-action="focus->share#select">
+            <div class="share__actions">
+                <button type="button" class="share__primary" data-share-target="copy" data-action="share#copy">Copier le lien</button>
+                <button type="button" class="share__secondary" data-share-target="native" data-action="share#nativeShare" hidden>Partager…</button>
+            </div>
+            <p class="share__expiry" data-share-target="expiry"></p>
+            <div class="share__update" data-share-target="update" hidden>
+                <p data-share-target="updateText">La feuille a de nouvelles réponses depuis le partage : le lien ne les montre pas encore.</p>
+                <button type="button" class="share__secondary" data-action="share#update">Mettre à jour le partage</button>
+            </div>
+        </div>
+
+        <p class="share__status" role="status" data-share-target="status"></p>
+    </dialog>
+</div>
