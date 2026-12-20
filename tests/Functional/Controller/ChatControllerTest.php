@@ -187,6 +187,52 @@ final class ChatControllerTest extends WebTestCase
         );
     }
 
+    public function testAnAnsweredConversationOffersItsSummary(): void
+    {
+        $conversation = $this->conversationOf($this->john);
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        $digest = $crawler->filter('.sheet [data-controller="digest"]');
+        self::assertCount(1, $digest);
+        self::assertNull($digest->attr('hidden'));
+        self::assertSame(\sprintf('/conversations/%s/digest', $conversation->id), $digest->attr('data-digest-url-value'));
+        self::assertSame('true', $digest->attr('data-digest-answered-value'));
+        self::assertSame('false', $digest->attr('data-digest-busy-value'));
+        self::assertSame('Résumé de la feuille (PDF)', $digest->filter('button')->text());
+        // under the last answer, above the composer
+        self::assertCount(1, $crawler->filter('.sheet__entries + [data-controller="digest"]'));
+    }
+
+    public function testAConversationWithoutAnswerDoesNotOfferItsSummaryYet(): void
+    {
+        $conversation = new Conversation($this->john);
+        $conversation->ask('What is rule 10?');
+        $this->conversations()->save($conversation);
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', \sprintf('/conversations/%s', $conversation->id));
+
+        $digest = $crawler->filter('[data-controller="digest"]');
+        self::assertNotNull($digest->attr('hidden'));
+        self::assertSame('false', $digest->attr('data-digest-answered-value'));
+    }
+
+    public function testThePageOfANewConversationLearnsWhereToAskForItsSummary(): void
+    {
+        $this->client->loginUser($this->john);
+
+        $crawler = $this->client->request('GET', '/');
+
+        $digest = $crawler->filter('[data-controller="digest"]');
+        self::assertNotNull($digest->attr('hidden'));
+        self::assertNull($digest->attr('data-digest-url-value'));
+        // the first answer and the conversation created by the first question show it (chat_controller)
+        self::assertStringContainsString('chat:started@window->digest#start', (string) $digest->attr('data-action'));
+        self::assertStringContainsString('chat:answered@window->digest#answer', (string) $digest->attr('data-action'));
+    }
+
     public function testAPendingQuestionCardIsShownAgainAndTheComposerWaitsForIt(): void
     {
         $conversation = $this->cardOf($this->john);
@@ -201,6 +247,8 @@ final class ChatControllerTest extends WebTestCase
         self::assertSelectorTextSame('.entry--questions .entry__kind', 'Questions');
         self::assertSelectorExists('.composer textarea[disabled]');
         self::assertSelectorExists('.composer button[type="submit"][disabled]');
+        // the summary waits too
+        self::assertSelectorExists('[data-controller="digest"][hidden][data-digest-busy-value="true"]');
         self::assertSelectorExists(\sprintf('[data-chat-answer-url-value="/conversations/%s/answers"]', $conversation->id));
         self::assertSelectorExists('[data-action~="questions:answered->chat#answerQuestions"]');
     }

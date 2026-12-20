@@ -36,4 +36,9 @@ final class ConversationException extends \DomainException implements Exception
     {
         return new self('Every question needs an answer, unless the document is generated now.');
     }
+
+    public static function nothingToDigest(): self
+    {
+        return new self('A conversation can only be summarised once it has an answer, and while no answer is pending.');
+    }
 }

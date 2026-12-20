@@ -1,0 +1,33 @@
+{#- The body of the PDF of the summary of a conversation. Gotenberg prints it in A4, with header.html.twig and footer.html.twig. -#}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <style>
+        html { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000; }
+        body { margin: 0; }
+        h1 { font-size: 16pt; margin: 0 0 0.2em; }
+        .meta { margin: 0 0 1.2em; color: #555; font-size: 9pt; }
+        h2 { font-size: 12.5pt; margin: 1.3em 0 0.45em; padding-bottom: 2pt; border-bottom: 0.5pt solid #999; break-after: avoid; }
+        h3 { font-size: 11pt; margin: 1em 0 0.4em; break-after: avoid; }
+        p, li { orphans: 3; widows: 3; }
+        p { margin: 0.45em 0; }
+        ul, ol { margin: 0.4em 0; padding-left: 1.4em; }
+        li { margin: 0.2em 0; }
+        table { width: 100%; border-collapse: collapse; margin: 0.6em 0; break-inside: avoid; }
+        th, td { border: 0.5pt solid #555; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+        blockquote { margin: 0.6em 0; padding-left: 0.8em; border-left: 2pt solid #999; }
+        a { color: inherit; text-decoration: none; }
+        .warning { margin-top: 2em; padding-top: 0.6em; border-top: 0.5pt solid #999; font-size: 8.5pt; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>{{ conversation.label is empty ? 'Résumé de la feuille' : conversation.label }}</h1>
+    <p class="meta">Feuille du {{ conversation.createdAt|date('d/m/Y', 'Europe/Paris') }}</p>
+    {{ body|raw }}
+    {# only at the end of the body: the footer repeats on every page #}
+    <p class="warning">Résumé rédigé par Layline à partir de la feuille : vérifiez les règles citées avant de décider.</p>
+</body>
+</html>

@@ -107,6 +107,7 @@ export default class extends Controller {
                 this.answerUrlValue = `${data.url}/answers`;
                 history.replaceState({}, '', data.url);
                 this.#subscribe(data.topic);
+                this.dispatch('started', { detail: { url: data.url } });
             }
         } catch {
             this.#fail();
@@ -214,12 +215,20 @@ export default class extends Controller {
             }
             answer.dataset.documents = JSON.stringify(pdfs);
             this.#showAnswer(answer, content, pdfs);
+            this.dispatch('answered');
             this.#setBusy(false);
             this.#scroll();
         });
         this.eventSource.addEventListener('title', (event) => {
             // the title written after the first answer names the browser tab, like a reloaded page
             document.title = `${JSON.parse(event.data).title} · Layline`;
+        });
+        // the summary of the conversation (digest_controller), asked from this page or another one
+        this.eventSource.addEventListener('digest', (event) => {
+            this.dispatch('digest', { detail: JSON.parse(event.data) });
+        });
+        this.eventSource.addEventListener('digest-failed', () => {
+            this.dispatch('digest-failed');
         });
         this.eventSource.addEventListener('error', (event) => {
             // Mercure "error" updates carry data; connection errors don't and are retried by EventSource
@@ -428,6 +437,8 @@ export default class extends Controller {
     }
 
     #setBusy(busy) {
+        // the summary button waits too (digest_controller)
+        this.dispatch('busy', { detail: { busy } });
         if (!this.hasSubmitTarget) {
             return;
         }

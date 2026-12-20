@@ -90,4 +90,30 @@ final class MercureAnswerStreamTest extends TestCase
         self::assertSame([\sprintf('conversations/%s', $conversation->id)], $updates[0]->getTopics());
         self::assertSame(['title' => 'Place à la marque'], json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR));
     }
+
+    public function testTheSummaryIsPushedWithTheUrlOfItsPdf(): void
+    {
+        $updates = [];
+        $hub = new MockHub('https://hub.test/.well-known/mercure', new StaticTokenProvider('token'), static function (Update $update) use (&$updates): string {
+            $updates[] = $update;
+
+            return 'id';
+        });
+        $routes = new RouteCollection();
+        $routes->add('digest_pdf', new Route('/conversations/{id}/digest.pdf'));
+        $conversation = new Conversation(TestUsers::create());
+        $stream = new MercureAnswerStream($hub, new UrlGenerator($routes, new RequestContext()));
+
+        $stream->digest($conversation->id);
+        $stream->digestFailed($conversation->id);
+
+        self::assertCount(2, $updates);
+        self::assertSame('digest', $updates[0]->getType());
+        self::assertTrue($updates[0]->isPrivate());
+        self::assertSame([\sprintf('conversations/%s', $conversation->id)], $updates[0]->getTopics());
+        self::assertSame(['url' => \sprintf('/conversations/%s/digest.pdf', $conversation->id)], json_decode($updates[0]->getData(), true, flags: \JSON_THROW_ON_ERROR));
+        // not "error", which the page takes for a failed answer
+        self::assertSame('digest-failed', $updates[1]->getType());
+        self::assertTrue($updates[1]->isPrivate());
+    }
 }

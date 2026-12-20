@@ -952,6 +952,60 @@ svg {
     color: var(--alert);
 }
 
+/* « Résumé de la feuille (PDF) »: under the last answer, in the column of the sheet */
+.digest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: var(--column);
+    margin: 2rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.digest[hidden] {
+    display: none;
+}
+
+.digest__button {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 .75rem;
+    border: 1.5px solid var(--field-edge);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--title);
+    font: 700 .9375rem var(--text);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-out);
+}
+
+.digest__button:hover {
+    background: var(--card);
+}
+
+.digest__button:disabled {
+    cursor: progress;
+    opacity: .7;
+}
+
+.digest__status {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+.digest__status:empty {
+    display: none;
+}
+
+.digest__status.is-failed {
+    color: var(--alert);
+}
+
 .entry__body pre:has(> code.language-markdown) {
     max-height: 24rem;
     white-space: pre-wrap;

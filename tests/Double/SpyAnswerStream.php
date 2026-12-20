@@ -42,6 +42,16 @@ final class SpyAnswerStream implements AnswerStream
         $this->events[] = ['title', $title];
     }
 
+    public function digest(ConversationId $conversationId): void
+    {
+        $this->events[] = ['digest', (string) $conversationId];
+    }
+
+    public function digestFailed(ConversationId $conversationId): void
+    {
+        $this->events[] = ['digest-failed', (string) $conversationId];
+    }
+
     /**
      * @return list<string>
      */
