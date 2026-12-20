@@ -29,73 +29,195 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
 
 /*
  * documents: URLs of the PDF of the documents drafted for this answer, in drafting order.
+ * index: the references that exist (GET /references); without it, nothing is marked yet.
  */
-export function renderMarkdown(element, markdown, documents = []) {
+export function renderMarkdown(element, markdown, documents = [], index = null) {
     element.innerHTML = DOMPurify.sanitize(marked.parse(markdown), {
         FORBID_TAGS: ['style', 'form', 'input', 'button', 'picture', 'source'],
+        // data-* attributes are ours: the model can't make an element open a reference
+        ALLOW_DATA_ATTR: false,
     });
     const blocks = [...element.querySelectorAll('pre > code.language-markdown')];
     // one block per document, in order; otherwise every block is the last document drafted
     blocks.forEach((code, index) => addDocumentActions(code, documents.length === blocks.length ? documents[index] : documents.at(-1)));
-    markSources(element);
-    markRules(element);
+    markSources(element, index);
+    if (index) {
+        markReferences(element, index);
+        markTerms(element, index);
+    }
 }
 
 const SOURCES = /^\s*Sources?\s*:\s*/i;
 
 /*
- * References of the closing "Sources :" line ("RCV 18.3", "Cas 133", "Manuel du juge F.4.8").
+ * References cited by an answer, once: those of the closing "Sources :" line first, then those of the text.
+ * Definitions are not listed.
  */
-export function sources(element, marks = []) {
-    const line = element.querySelector('.entry__sources');
-    const listed = line ? line.textContent.replace(SOURCES, '').split(/\s*[;,]\s*/) : [];
-    // rules cited in the text but missing from the Sources line: "règle 32.1(b)" becomes "RCV 32.1(b)"
-    const cited = [...marks].map((mark) => mark.textContent.replace(/^(?:[Rr]ègles?|RCV)\s+/, 'RCV ').replace(/^annexe/, 'Annexe'));
-    const references = [...listed, ...cited]
-        .map((reference) => reference.replace(/\.$/, '').replace(/\s+/g, ' ').trim())
-        .filter((reference) => reference !== '' && reference.length <= 40);
+export function citedReferences(element, index) {
+    if (!index) {
+        return [];
+    }
+    const buttons = [
+        ...element.querySelectorAll('.entry__sources [data-reference]'),
+        ...element.querySelectorAll('[data-reference]:not(.term)'),
+    ];
+    const keys = [...new Set(buttons.map((button) => button.dataset.reference))];
 
-    return [...new Map(references.map((reference) => [reference.toLowerCase(), reference])).values()];
+    return keys.map((key) => ({ key, label: index.references[key] ?? key }));
 }
 
-function markSources(element) {
+// the closing "Sources :" line, each reference that exists opening its text
+function markSources(element, index) {
     const line = [...element.querySelectorAll(':scope > p')].reverse().find((p) => SOURCES.test(p.textContent));
-    line?.classList.add('entry__sources');
+    if (!line) {
+        return;
+    }
+    line.classList.add('entry__sources');
+    if (!index) {
+        return;
+    }
+    const [prefix] = line.textContent.match(SOURCES);
+    const items = line.textContent.slice(prefix.length).split(/(\s*[;,]\s*)/);
+    line.replaceChildren(prefix);
+    items.forEach((item, position) => {
+        // odd positions are the separators
+        const key = position % 2 === 0 && item.length <= 40 ? resolveReference(item.replace(/\.$/, ''), index) : null;
+        if (key) {
+            line.append(referenceButton(item.replace(/\.$/, ''), key), item.endsWith('.') ? '.' : '');
+        } else {
+            line.append(item);
+        }
+    });
 }
 
-// "règle 18.2(b)", "règles 31 et 44", "RCV 61.1" in the text of the answer (not in code or the Sources line)
-const RULE = /\b(?:(?:[Rr]ègles?|RCV)\s+\d{1,2}(?:\.\d+)*(?:\s*\([a-z0-9]+\))*|[Aa]nnexe\s+[A-Z](?![\p{L}'’])(?:\d+(?:\.\d+)*)?)/gu;
+// "règle 18.2(b)", "RCV 61.1", "Annexe M", "Annexe C2.3", "cas 2" in the text of the answer (not in code, links or the
+// Sources line). Same patterns as App\Infrastructure\Reference\CitedReferences, which logs the unknown ones.
+const REFERENCE = /\b(?:(?:[Rr]ègles?|RCV)\s+[A-Z]?\d{1,2}(?:\.\d+)*(?:\s*\([a-z0-9]+\))*|[Aa]nnexe\s+[A-Z](?![\p{L}'’])(?:\d+(?:\.\d+)*)?(?:\s*\([a-z0-9]+\))*|[Cc]as\s+\d{1,3}\b)/gu;
 
-function markRules(element) {
+function markReferences(element, index) {
+    textNodes(element).forEach((node) => {
+        const text = node.nodeValue;
+        REFERENCE.lastIndex = 0;
+        if (!REFERENCE.test(text)) {
+            return;
+        }
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        let marked = false;
+        text.replace(REFERENCE, (match, offset) => {
+            // an invented reference (« RCV 99.9 », « Cas 999 ») stays plain text
+            const key = resolveReference(match, index);
+            if (!key) {
+                return match;
+            }
+            fragment.append(text.slice(last, offset), referenceButton(match, key));
+            last = offset + match.length;
+            marked = true;
+
+            return match;
+        });
+        if (marked) {
+            fragment.append(text.slice(last));
+            node.replaceWith(fragment);
+        }
+    });
+}
+
+// the defined terms the answer writes in italics, as the RCV do: *engagés*, *place à la marque*
+function markTerms(element, index) {
+    element.querySelectorAll('em').forEach((em) => {
+        if (em.closest('pre, code, a, button, .chat__progress')) {
+            return;
+        }
+        const key = index.terms[normalizeTerm(em.textContent)];
+        if (!key) {
+            return;
+        }
+        const button = referenceButton('', key);
+        button.className = 'term';
+        em.replaceWith(button);
+        button.append(em);
+    });
+}
+
+function textNodes(element) {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
-        acceptNode: (node) => (node.parentElement.closest('pre, code, a, mark, .entry__sources, .chat__progress')
+        acceptNode: (node) => (node.parentElement.closest('pre, code, a, button, .entry__sources, .chat__progress')
             ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const nodes = [];
     while (walker.nextNode()) {
         nodes.push(walker.currentNode);
     }
-    nodes.forEach((node) => {
-        const text = node.nodeValue;
-        RULE.lastIndex = 0;
-        if (!RULE.test(text)) {
-            return;
-        }
-        const fragment = document.createDocumentFragment();
-        let last = 0;
-        text.replace(RULE, (match, offset) => {
-            fragment.append(text.slice(last, offset));
-            const mark = document.createElement('mark');
-            mark.className = 'rule';
-            mark.textContent = match;
-            fragment.append(mark);
-            last = offset + match.length;
 
-            return match;
-        });
-        fragment.append(text.slice(last));
-        node.replaceWith(fragment);
-    });
+    return nodes;
+}
+
+/*
+ * A reference that opens its official text in a popover (reference_controller).
+ */
+export function referenceButton(label, key) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ref';
+    button.dataset.reference = key;
+    button.dataset.action = 'reference#open';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.textContent = label;
+
+    return button;
+}
+
+// how App\Infrastructure\Reference\References::resolve() reads a reference
+const RULE_CITED = /^(?:r[eè]gles?|rcv)\s+([a-z]?\d+(?:\.\d+)*)((?:\s*\([a-z0-9]+\))*)$/iu;
+const APPENDIX_CITED = /^annexe\s+([a-z])(\d+(?:\.\d+)*)?((?:\s*\([a-z0-9]+\))*)$/iu;
+const CASE_CITED = /^cas\s+(\d+)$/iu;
+
+/*
+ * The key of a reference written loosely, « règle 18.2 (a) », « Annexe C2.3 », « Cas 2 », « Manuel du juge F.4.8 »;
+ * null when the index doesn't know it.
+ */
+export function resolveReference(cited, index) {
+    const text = cited.replace(/\s+/g, ' ').trim();
+    const path = (value = '') => value.replace(/\s+/g, '').toLowerCase();
+    let key;
+    let match;
+    if ((match = RULE_CITED.exec(text))) {
+        key = `rcv-${match[1].charAt(0).toUpperCase()}${match[1].slice(1)}${path(match[2])}`;
+    } else if ((match = APPENDIX_CITED.exec(text))) {
+        key = match[2] ? `rcv-${match[1].toUpperCase()}${match[2]}${path(match[3])}` : `rcv-annexe-${match[1].toLowerCase()}`;
+    } else if ((match = CASE_CITED.exec(text))) {
+        key = `cas-${Number(match[1])}`;
+    } else {
+        key = documentKey(text, index);
+    }
+
+    return key && index.references[key] ? key : null;
+}
+
+// « Manuel du juge F.4.8 »: the longest document name it starts with, then a section of it by number or title
+function documentKey(text, index) {
+    const wanted = normalizeName(text);
+    const names = Object.keys(index.documents).sort((a, b) => b.length - a.length);
+    const name = names.find((candidate) => wanted === candidate || wanted.startsWith(`${candidate} `));
+    if (!name) {
+        return null;
+    }
+    const document = index.documents[name];
+    const rest = wanted.slice(name.length).trim();
+
+    return rest === '' ? document : (index.sections[document]?.[rest] ?? null);
+}
+
+// as App\Infrastructure\AI\Rag\DocumentCorpus::normalize(): ASCII lower case words, "§" and quotes don't matter
+function normalizeName(text) {
+    return text.replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/Œ/g, 'OE').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/['’§]/g, ' ').replace(/[^a-z0-9.()]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// as App\Infrastructure\Reference\DefinedTerms::normalize(): letters and digits, « l’écart » reads as « l'écart »
+function normalizeTerm(text) {
+    return text.replace(/[*_]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 // static icons of the document actions (drawn like the rest of the interface)

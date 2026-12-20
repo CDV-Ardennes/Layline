@@ -193,6 +193,17 @@ final class DocumentCorpus
     }
 
     /**
+     * @return array<string, list<string>> document slug => normalized names it can be called by ("manuel du juge",
+     *                                     "manuel"…)
+     */
+    public function names(): array
+    {
+        $this->sections();
+
+        return $this->names;
+    }
+
+    /**
      * Documents whose name starts the reference, longest name first, with the rest of the reference.
      *
      * @return list<array{string, string}> document slug, normalized rest
@@ -217,7 +228,7 @@ final class DocumentCorpus
     /**
      * Lower case ASCII words: accents, "§", dashes, quotes and punctuation do not matter.
      */
-    private static function normalize(string $text): string
+    public static function normalize(string $text): string
     {
         $text = u($text)->ascii()->lower()->toString();
         $text = (string) preg_replace('/[^a-z0-9.()]+/', ' ', str_replace(["'", '§'], ' ', $text));

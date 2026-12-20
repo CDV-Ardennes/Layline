@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { renderMarkdown, sources } from '../markdown.js';
+import { citedReferences, referenceButton, renderMarkdown } from '../markdown.js';
 
 // A question asked before logging in, sent once the visitor is back from Coupée on the same page
 const PENDING_QUESTION = 'layline.pendingQuestion';
@@ -16,16 +16,19 @@ export default class extends Controller {
         answerUrl: String,
         topic: String,
         loginUrl: String,
+        referencesUrl: String,
         authenticated: Boolean,
     };
 
     connect() {
+        // the Markdown of each answer shown, to render it again once the references are known
+        this.answers = new Map();
+        this.references = null;
         // history is rendered by Twig as raw Markdown text
         this.messagesTarget.querySelectorAll('.entry--assistant:not(.entry--questions)').forEach((entry) => {
-            const body = this.#body(entry);
-            renderMarkdown(body, body.textContent, documents(entry));
-            this.#showReferences(entry);
+            this.#showAnswer(entry, this.#body(entry).textContent, documents(entry));
         });
+        this.#loadReferences();
         if (this.messagesTarget.children.length > 0) {
             this.#scroll();
         }
@@ -193,7 +196,7 @@ export default class extends Controller {
             const answer = this.#currentAnswer();
             this.#stopProgress();
             this.answerMarkdown += JSON.parse(event.data).text;
-            renderMarkdown(this.#body(answer), this.answerMarkdown);
+            renderMarkdown(this.#body(answer), this.answerMarkdown, [], this.references);
             this.#scroll();
         });
         this.eventSource.addEventListener('done', (event) => {
@@ -210,8 +213,7 @@ export default class extends Controller {
                 return;
             }
             answer.dataset.documents = JSON.stringify(pdfs);
-            renderMarkdown(this.#body(answer), content, pdfs);
-            this.#showReferences(answer);
+            this.#showAnswer(answer, content, pdfs);
             this.#setBusy(false);
             this.#scroll();
         });
@@ -295,9 +297,41 @@ export default class extends Controller {
         return entry.querySelector('.entry__body');
     }
 
-    // the references of the "Sources :" line, repeated as badges next to the time
+    #showAnswer(entry, markdown, pdfs) {
+        this.answers.set(entry, { markdown, pdfs });
+        renderMarkdown(this.#body(entry), markdown, pdfs, this.references);
+        this.#showReferences(entry);
+    }
+
+    /*
+     * The references that exist, to make them open their text (reference_controller). Kept by the browser: the texts
+     * only change with a deploy. Without them, the answers stay as they are.
+     */
+    async #loadReferences() {
+        if (!this.authenticatedValue || !this.referencesUrlValue) {
+            return;
+        }
+        try {
+            const response = await fetch(this.referencesUrlValue, {
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            });
+            if (!response.ok) {
+                return;
+            }
+            this.references = await response.json();
+        } catch {
+            return;
+        }
+        this.answers.forEach(({ markdown, pdfs }, entry) => {
+            if (entry.isConnected) {
+                this.#showAnswer(entry, markdown, pdfs);
+            }
+        });
+    }
+
+    // the cited references, repeated as badges next to the time
     #showReferences(entry) {
-        const references = sources(this.#body(entry), this.#body(entry).querySelectorAll('mark.rule'));
+        const references = citedReferences(this.#body(entry), this.references);
         entry.querySelector('.entry__refs')?.remove();
         if (references.length === 0) {
             return;
@@ -305,9 +339,9 @@ export default class extends Controller {
         const list = document.createElement('ul');
         list.className = 'entry__refs';
         list.setAttribute('aria-label', 'Références citées');
-        references.slice(0, 6).forEach((reference) => {
+        references.slice(0, 6).forEach(({ key, label }) => {
             const chip = document.createElement('li');
-            chip.textContent = reference;
+            chip.append(referenceButton(label, key));
             list.append(chip);
         });
         entry.querySelector('.entry__margin').append(list);
