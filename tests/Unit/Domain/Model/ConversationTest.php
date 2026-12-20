@@ -315,6 +315,89 @@ final class ConversationTest extends TestCase
         $conversation->answerQuestions(['tribord']);
     }
 
+    public function testAConversationIsSummarisedOnceItHasAnAnswer(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        self::assertFalse($conversation->canBeDigested());
+
+        $conversation->ask('What is rule 10?');
+        self::assertFalse($conversation->canBeDigested(), 'no answer yet');
+
+        $conversation->answer('Port gives way to starboard.');
+        self::assertTrue($conversation->canBeDigested());
+
+        $conversation->ask('And rule 11?');
+        self::assertFalse($conversation->canBeDigested(), 'its answer is being written');
+    }
+
+    public function testAConversationWaitingForTheAnswersOfACardCanBeSummarised(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('Jaune et bleu se touchent : qui est en faute ?');
+        $conversation->answer('Questions : …', self::card());
+
+        self::assertTrue($conversation->canBeDigested());
+    }
+
+    public function testTheSummaryIsFreshUntilTheNextMessage(): void
+    {
+        $clock = self::mockTime('2026-12-20 09:00:00');
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+        self::assertFalse($conversation->hasFreshDigest());
+
+        $conversation->digest("  ## Situation\n\nDeux bateaux.  \n", $conversation->lastMessageAt);
+        self::assertSame("## Situation\n\nDeux bateaux.", $conversation->digest);
+        self::assertEquals(new \DateTimeImmutable('2026-12-20 09:00:00'), $conversation->digestUpTo);
+        self::assertTrue($conversation->hasFreshDigest());
+
+        $clock->sleep(60);
+        $conversation->ask('And rule 11?');
+        self::assertFalse($conversation->hasFreshDigest());
+        // the stale summary stays, for its PDF, until the next one
+        self::assertSame("## Situation\n\nDeux bateaux.", $conversation->digest);
+    }
+
+    public function testASummaryWrittenBeforeTheLastMessageIsStale(): void
+    {
+        $clock = self::mockTime('2026-12-20 09:00:00');
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+        $upTo = $conversation->lastMessageAt;
+
+        // a question and its answer while the model was writing
+        $clock->sleep(60);
+        $conversation->ask('And rule 11?');
+        $conversation->answer('Windward keeps clear.');
+        $conversation->digest('## Situation', $upTo);
+
+        self::assertFalse($conversation->hasFreshDigest());
+    }
+
+    public function testAnEmptySummaryIsIgnored(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+        $conversation->answer('Port gives way to starboard.');
+
+        $conversation->digest(" \n ", $conversation->lastMessageAt);
+
+        self::assertNull($conversation->digest);
+        self::assertFalse($conversation->hasFreshDigest());
+    }
+
+    public function testAConversationAwaitingAnAnswerCantBeSummarised(): void
+    {
+        $conversation = new Conversation(TestUsers::create());
+        $conversation->ask('What is rule 10?');
+
+        $this->expectException(ConversationException::class);
+
+        $conversation->digest('## Situation', $conversation->lastMessageAt);
+    }
+
     private static function card(): QuestionSet
     {
         return new QuestionSet([

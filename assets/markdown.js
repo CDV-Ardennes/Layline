@@ -284,15 +284,7 @@ function pdfButton(url, text) {
         button.classList.remove('is-failed');
         label.textContent = 'Préparation du PDF…';
         try {
-            const response = await fetch(url, { headers: { Accept: 'application/pdf' } });
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-            const link = document.createElement('a');
-            link.download = attachmentName(response) ?? `${fileName(text)}.pdf`;
-            link.href = URL.createObjectURL(await response.blob());
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            await downloadPdf(url, fileName(text));
             label.textContent = 'Télécharger (PDF)';
         } catch {
             button.classList.add('is-failed');
@@ -303,6 +295,22 @@ function pdfButton(url, text) {
     });
 
     return button;
+}
+
+/*
+ * Fetches a PDF made by the server, then saves it through a link: a failure throws instead of opening an error page,
+ * and the download works the same on a phone. The server names the file; fallbackName is used without its name.
+ */
+export async function downloadPdf(url, fallbackName) {
+    const response = await fetch(url, { headers: { Accept: 'application/pdf' } });
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+    const link = document.createElement('a');
+    link.download = attachmentName(response) ?? `${fallbackName}.pdf`;
+    link.href = URL.createObjectURL(await response.blob());
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 // 'attachment; filename="ic-coupe-de-printemps.pdf"'

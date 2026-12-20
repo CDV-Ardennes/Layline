@@ -185,6 +185,21 @@
                         </li>
                     {% endfor %}
                 </ol>
+
+                {#- « Résumé de la feuille (PDF) »: once the conversation has an answer, while no answer is being written -#}
+                <div class="digest" data-controller="digest"
+                     data-action="chat:digest@window->digest#ready chat:digest-failed@window->digest#failed chat:busy@window->digest#setBusy chat:answered@window->digest#answer chat:started@window->digest#start"
+                     data-digest-login-url-value="{{ path('login') }}"
+                     {%- if conversation %} data-digest-url-value="{{ path('digest_request', {id: conversation.id}) }}"{% endif %}
+                     data-digest-answered-value="{{ conversation and conversation.canBeDigested ? 'true' : 'false' }}"
+                     data-digest-busy-value="{{ waiting ? 'true' : 'false' }}"
+                     {{ conversation and conversation.canBeDigested and not waiting ? '' : 'hidden' }}>
+                    <button type="button" class="digest__button" data-digest-target="button" data-action="digest#request">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+                        <span>Résumé de la feuille (PDF)</span>
+                    </button>
+                    <p class="digest__status" role="status" data-digest-target="status"></p>
+                </div>
             </div>
 
             {% if conversation %}

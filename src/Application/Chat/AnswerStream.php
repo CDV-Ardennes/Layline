@@ -26,4 +26,14 @@ interface AnswerStream
      * The title written for the conversation after its first answer.
      */
     public function title(ConversationId $conversationId, string $title): void;
+
+    /**
+     * The summary of the conversation is written: its PDF can be downloaded.
+     */
+    public function digest(ConversationId $conversationId): void;
+
+    /**
+     * The summary of the conversation could not be written.
+     */
+    public function digestFailed(ConversationId $conversationId): void;
 }

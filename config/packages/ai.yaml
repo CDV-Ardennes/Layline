@@ -67,6 +67,21 @@ ai:
                 file: '%kernel.project_dir%/config/prompt/titler.md'
             # no tools
 
+        # The summary of a conversation, printed as « Résumé de la feuille (PDF) » (App\Application\Chat\GenerateDigestHandler).
+        digester:
+            platform: 'ai.platform.mistral'
+            model:
+                # The titler's pinned Mistral Small: it restates what the conversation says, without looking anything up,
+                # so it needs no reasoning. A low temperature keeps it close to the answers and to their citations.
+                name: 'mistral-small-2603'
+                options:
+                    temperature: 0.2
+                    # about one page
+                    max_tokens: 1500
+            prompt:
+                file: '%kernel.project_dir%/config/prompt/digester.md'
+            # no tools
+
     # Cases, annexes and referee documents (data/divers/md), embedded with mistral-embed (1024 dimensions) in pgvector.
     # Fill: bin/console ai:store:setup ai.store.postgres.rcv && bin/console ai:store:index rcv
     store:

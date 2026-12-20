@@ -6,6 +6,7 @@ namespace App\Infrastructure\Mercure;
 use App\Application\Chat\AnswerStream;
 use App\Domain\Model\ChatMessage;
 use App\Domain\ValueObject\Id\ConversationId;
+use App\Infrastructure\Controller\DigestController;
 use App\Infrastructure\Controller\RaceDocumentController;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\Mercure\HubInterface;
@@ -60,6 +61,17 @@ final class MercureAnswerStream implements AnswerStream
     public function title(ConversationId $conversationId, string $title): void
     {
         $this->publish($conversationId, 'title', ['title' => $title]);
+    }
+
+    public function digest(ConversationId $conversationId): void
+    {
+        $this->publish($conversationId, 'digest', ['url' => $this->urls->generate(DigestController::PDF_ROUTE, ['id' => (string) $conversationId])]);
+    }
+
+    public function digestFailed(ConversationId $conversationId): void
+    {
+        // not "error": the page takes it for a failed answer
+        $this->publish($conversationId, 'digest-failed', ['message' => 'Le résumé n’a pas pu être rédigé.']);
     }
 
     /**

@@ -55,6 +55,14 @@ class Conversation
     #[Column(length: self::TITLE_MAX_LENGTH, nullable: true)]
     public private(set) ?string $title = null;
 
+    /** the summary written by a model (digester agent) in Markdown, for « Résumé de la feuille (PDF) »; null until asked for */
+    #[Column(type: 'text', nullable: true)]
+    public private(set) ?string $digest = null;
+
+    /** the last activity the digest covers: a later message makes it stale */
+    #[Column(type: 'datetime_immutable', nullable: true)]
+    public private(set) ?\DateTimeImmutable $digestUpTo = null;
+
     /** @var Collection<int, ChatMessage> */
     #[OneToMany(targetEntity: ChatMessage::class, mappedBy: 'conversation', cascade: ['persist'], orphanRemoval: true)]
     #[OrderBy(['createdAt' => 'ASC', 'id' => 'ASC'])]
@@ -242,6 +250,45 @@ class Conversation
     public function hasFirstAnswer(): bool
     {
         return 1 === $this->messages->filter(static fn (ChatMessage $m): bool => Role::Assistant === $m->role)->count();
+    }
+
+    /**
+     * Whether the conversation can be summarised: it has an answer, and none is being generated.
+     */
+    public function canBeDigested(): bool
+    {
+        return !$this->isAwaitingAnswer()
+            && $this->messages->exists(static fn (int $key, ChatMessage $m): bool => Role::Assistant === $m->role);
+    }
+
+    /**
+     * Whether the digest covers every message of the conversation.
+     */
+    public function hasFreshDigest(): bool
+    {
+        return null !== $this->digest && $this->digestUpTo == $this->lastMessageAt;
+    }
+
+    /**
+     * Keeps the summary written by the model. An empty summary is ignored.
+     *
+     * @param \DateTimeImmutable $upTo the last activity of the conversation when the model read it: a message asked
+     *                                 while the summary was written makes it stale
+     *
+     * @throws ConversationException when the conversation can't be summarised
+     */
+    public function digest(string $markdown, \DateTimeImmutable $upTo): void
+    {
+        if (!$this->canBeDigested()) {
+            throw ConversationException::nothingToDigest();
+        }
+        $markdown = trim($markdown);
+        if ('' === $markdown) {
+            return;
+        }
+
+        $this->digest = $markdown;
+        $this->digestUpTo = $upTo;
     }
 
     public function isOwnedBy(User $user): bool
