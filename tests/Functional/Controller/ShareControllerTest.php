@@ -402,8 +402,10 @@ final class ShareControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
 
-        /** @var array{url: string, expiresAt: string, expired: bool, behind: bool} */
-        return json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        /** @var array{url: string, expiresAt: string, expired: bool, behind: bool} $state */
+        $state = json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+
+        return $state;
     }
 
     /**
