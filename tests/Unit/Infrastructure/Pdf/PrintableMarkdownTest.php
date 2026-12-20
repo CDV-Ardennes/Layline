@@ -5,7 +5,9 @@ namespace App\Tests\Unit\Infrastructure\Pdf;
 
 use App\Domain\RaceCourse\CoursePresets;
 use App\Domain\RaceCourse\Shape;
+use App\Infrastructure\Pdf\CourseImageRenderer;
 use App\Infrastructure\Pdf\PrintableMarkdown;
+use App\Infrastructure\Pdf\ToDoRenderer;
 use App\Infrastructure\RaceCourse\CourseDiagram;
 use App\Infrastructure\RaceCourse\CourseDiagramUrls;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -14,6 +16,8 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
 #[CoversClass(PrintableMarkdown::class)]
+#[CoversClass(CourseImageRenderer::class)]
+#[CoversClass(ToDoRenderer::class)]
 #[CoversClass(CourseDiagram::class)]
 #[CoversClass(CourseDiagramUrls::class)]
 final class PrintableMarkdownTest extends TestCase
