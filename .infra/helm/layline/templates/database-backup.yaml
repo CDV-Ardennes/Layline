@@ -1,0 +1,62 @@
+# The backups of layline-db. The Barman Cloud plugin does the work: the cluster repository (cdv-kubernetes-cluster)
+# installs it, with the ObjectStore kind. The Secret layline-db-backup comes from the deploy job of the CI.
+#
+# A restore is never done in place, and this chart doesn't do it: an operator applies a new Cluster by hand, with
+# bootstrap.recovery from this ObjectStore (serverName: layline-db), at the latest state or at a chosen time
+# (recoveryTarget.targetTime), then points the app to it.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: layline-db-backup
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+spec:
+  # PostgreSQL can be restored at any time of the last 2 weeks. The plugin deletes the older backups and WAL.
+  retentionPolicy: 2w
+  configuration:
+    # The bucket that the apps of the cluster share. The plugin adds a folder with the name of the Cluster.
+    destinationPath: s3://cdv08-terraform-state/postgres-backups/
+    endpointURL: https://s3.fr-par.scw.cloud
+    s3Credentials:
+      accessKeyId:
+        name: layline-db-backup
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: layline-db-backup
+        key: SECRET_ACCESS_KEY
+      region:
+        name: layline-db-backup
+        key: REGION
+    # A WAL segment is 16 MB, and PostgreSQL closes one every 5 minutes while it writes.
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+  # The sidecar that the plugin adds to the pod of the database.
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: layline-db-daily
+  labels:
+    {{- include "layline.labels" . | nindent 4 }}
+spec:
+  # 6 fields, the seconds first: every day at 01:30 UTC, half an hour after the backup of Bosco.
+  schedule: "0 30 1 * * *"
+  # A first base backup at the creation: the WAL archive alone can't be restored. It works for a new database only. On
+  # one that runs already, this backup starts before the pod has the sidecar, fails, and isn't retried: an operator
+  # creates the first Backup by hand.
+  immediate: true
+  backupOwnerReference: self
+  cluster:
+    name: layline-db
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io

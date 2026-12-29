@@ -1,6 +1,6 @@
 # The PostgreSQL of Layline, run by the CloudNativePG operator of the cluster. The operator creates the Service
 # layline-db-rw and the Secret layline-db-app (the credentials of the owner), which gives DATABASE_URL. One instance on
-# longhorn-cnpg: no standby and no backup yet.
+# longhorn-cnpg: no standby. database-backup.yaml makes the backups.
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
@@ -25,6 +25,12 @@ spec:
   storage:
     storageClass: longhorn-cnpg
     size: 2Gi
+  # The Barman Cloud plugin archives the WAL to the object store of database-backup.yaml.
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: layline-db-backup
   postgresql:
     # The defaults of PostgreSQL and CloudNativePG keep up to 1.5 GB of WAL, most of the volume.
     parameters:

@@ -191,8 +191,8 @@ jobs:
     name: Deploy
     if: github.event_name == 'push'
     needs: [ code-quality, tests, docker, helm ]
-    # The secrets of the app are secrets of the environment "prod". MISTRAL_API_KEY, OKE_KUBECONFIG and OCI_* are
-    # secrets of the organisation (cdv-kubernetes-cluster writes the last two).
+    # The secrets of the app are secrets of the environment "prod". MISTRAL_API_KEY, SCW_*, OKE_KUBECONFIG and OCI_*
+    # are secrets of the organisation (cdv-kubernetes-cluster writes the last two).
     environment:
       name: prod
       url: https://layline.cdv-ardennes.fr
@@ -255,6 +255,9 @@ jobs:
           S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
           # The secret of the client "layline" of Coupée, a secret of the repository.
           OIDC_CLIENT_SECRET: ${{ secrets.OIDC_CLIENT_SECRET }}
+          # The key of the bucket of the database backups: secrets of the organisation.
+          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
         run: |
           kubectl create namespace layline --dry-run=client -o yaml | kubectl apply -f -
           kubectl create secret generic layline --namespace layline \
@@ -264,6 +267,16 @@ jobs:
             --from-literal=S3_ACCESS_KEY="$S3_ACCESS_KEY" \
             --from-literal=S3_SECRET_KEY="$S3_SECRET_KEY" \
             --from-literal=OIDC_CLIENT_SECRET="$OIDC_CLIENT_SECRET" \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+          # Its own Secret: the pods of the app load every key of "layline" in their environment, and this key can also
+          # delete the state of the infrastructure. With an empty key, PostgreSQL can't archive its WAL and keeps it on
+          # its volume until the volume is full, so the job stops here.
+          : "${SCW_ACCESS_KEY:?is empty}" "${SCW_SECRET_KEY:?is empty}"
+          kubectl create secret generic layline-db-backup --namespace layline \
+            --from-literal=ACCESS_KEY_ID="$SCW_ACCESS_KEY" \
+            --from-literal=SECRET_ACCESS_KEY="$SCW_SECRET_KEY" \
+            --from-literal=REGION=fr-par \
             --dry-run=client -o yaml | kubectl apply -f -
 
       # 15 minutes: the hooks run within this timeout, and the RAG index embeds every document with Mistral.
